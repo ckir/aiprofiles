@@ -1,7 +1,7 @@
 custody: ci
-run-id: 42654070717
-run-url: https://github.com/ckir/aiprofiles/actions/runs/42654070717
-harness-commit: 96c66274332c4054bab8794f8715ccc2e33604e1
+run-id: 46489228396
+run-url: https://github.com/ckir/aiprofiles/actions/runs/46489228396
+harness-commit: dd5a3a722cbfd198ac9a91f940dab9242826d111
 ---
 install:
   npm install --global @opencode/cli
@@ -15,8 +15,8 @@ exit-codes:
   service-stop-file 0
 probe-exit: 0
 version:
-  opencode v2.2.6
-version-extracted: v2.2.6
+  opencode v2.4.3
+version-extracted: v2.4.3
 help:
   DESCRIPTION
     OpenCode command line interface
@@ -59,11 +59,12 @@ help:
     session            Manage sessions
     service            Manage the background server
     reload             Reload configuration
+    machine            Manage remote machines
     pair               Print one-time links to connect a browser or app
     serve              Start the v2 API and web server
 strings:
   # /home/agent/.local/bin/opencode2 -> /home/agent/.local/lib/node_modules/@opencode/cli/bin/opencode.exe
-  # scanned 11 file(s), 1298495538 byte(s) under /home/agent/.local/lib/node_modules/@opencode/cli
+  # scanned 11 file(s), 1376028722 byte(s) under /home/agent/.local/lib/node_modules/@opencode/cli
   documented ANTHROPIC_API_KEY: present
   documented OPENAI_API_KEY: present
   documented OPENCODE_CONFIG_DIR: present
@@ -71,21 +72,47 @@ strings:
   documented XDG_DATA_HOME: present
   #
   # variable-shaped tokens that name a credential or a location, documented or not
+  ABACUS_API_KEY
+  ABLITERATEDLLM_API_KEY
+  ABLIT_KEY
   ABORT_ERRERR_ACCESS_DENIEDERR_AMBIGUOUS_ARGUMENTERR_ARG_NOT_ITERABLEERR_ASSERTIONERR_ASYNC_CALLBACKERR_ASYNC_TYPEERR_BODY_ALREADY_USEDERR_BORINGSSLERR_BROTLI_INVALID_PARAMERR_BUFFER_OUT_OF_BOUNDSERR_BUFFER_TOO_LARGEERR_CHILD_PROCESS_IPC_REQUIREDERR_CHILD_PROCESS_STDIO_MAXBUFFERERR_CLOSED_MESSAGE_PORTERR_CONSOLE_WRITABLE_STREAMERR_CONSTRUCT_CALL_INVALIDERR_CONSTRUCT_CALL_REQUIREDERR_CRYPTO_CUSTOM_ENGINE_NOT_SUPPORTEDERR_CRYPTO_ECDH_INVALID_FORMATERR_CRYPTO_ECDH_INVALID_PUBLIC_KEYERR_CRYPTO_HASH_F  [line truncated]
+  ABOVE_API_KEY
   ACCESS_KEY_ID
+  ACKACK_FREQUENCYCRYPTODATA_BLOCKEDHANDSHAKE_DONEIMMEDIATE_ACKMAX_PATH_IDMAX_STREAM_DATAMAX_STREAMS_UNINEW_CONNECTION_IDNEW_TOKENPATHS_BLOCKEDPATH_ABANDONPATH_STATUS_AVAILABLEPATH_STATUS_BACKUPPATH_CHALLENGEPATH_CIDS_BLOCKEDPATH_NEW_CONNECTION_IDPATH_RESPONSEPATH_RETIRE_CONNECTION_IDRESET_STREAMRETIRE_CONNECTION_IDSTREAM_DATA_BLOCKEDSTREAMS_BLOCKED_BIDISTREAMS_BLOCKED_UNISTOP_SENDINGSTREAMADD_ADDRESSREACH_OUTREMOVE_ADDRESSC
   ACTIONS_ID_TOKEN_REQUEST_TOKEN
   ACTIONS_ID_TOKEN_REQUEST_URL
+  ADAPTION_API_KEY
   ADDRCONFIG
+  ADZUKI_API_KEY
   AES_KEY_SETUP_FAILED
   AFTER_DOCTYPE_PUBLIC_KEYWORD
   AFTER_DOCTYPE_SYSTEM_KEYWORD
+  AGENTROUTER_API_KEY
   AGENT_PROXY_AUTH_TOKEN
+  AGNES_API_KEY
+  AI21_API_KEY
+  AIAND_API_KEY
   AICORE_SERVICE_KEY
+  AIGROW_API_KEY
+  AIHUBMIX_API_KEY
+  AIMLAPI_API_KEY
+  AINETCAFE_API_KEY
+  AIPG_API_KEY
+  AISTUPIDLEVEL_API_KEY
+  AIXY_API_KEY
+  AI_API_KEY
   AI_GATEWAY_API_KEY
+  AI_ROUTER_API_KEY
+  AKI_IO_API_KEY
   ALIAS_KEYS
   ALIBABA_API_KEY
+  ALIBABA_CODING_PLAN_API_KEY
+  ALIBABA_TOKEN_PLAN_API_KEY
   ALLUSERSPROFILE
+  AMBIENT_API_KEY
+  AMD_API_KEY
   ANDROID_HOME
+  ANONROUTER_API_KEY
   ANTHROPIC_API_KEY
   ANTHROPIC_AUTH_TOKEN
   ANTHROPIC_AWS_API_KEY
@@ -95,10 +122,19 @@ strings:
   ANTHROPIC_IDENTITY_TOKEN
   ANTHROPIC_IDENTITY_TOKEN_FILE
   ANTHROPIC_PROFILE
+  ANYAPI_API_KEY
   ANY_KEY__
+  APIKO_API_KEY
   API_KEY_URL
   API_KEY_WITH_CREDENTIALS
+  ARCEE_API_KEY
+  ARK_API_KEY
+  ARK_CODING_PLAN_API_KEY
+  ATOMIC_CHAT_API_KEY
   ATTR_ASPNETCORE_USER_IS_AUTHENTICATED
+  AUGURE_API_KEY
+  AURIKO_API_KEY
+  AUTARCHO_API_KEY
   AUTH
   AUTHCODE_EXPIRED
   AUTHORITY
@@ -130,15 +166,25 @@ strings:
   AZURE_API_KEY
   AZURE_COGNITIVE_SERVICES_API_KEY
   AZURE_OPENAI_API_KEY
+  B38_14THREAD_RNG_KEY27___
+  B5_6DNSKEYN
+  B6_8IPSECKEYN
   BABEL_SHOW_CONFIG_FOR
   BAD_KEY_LENGTH
   BAD_PASSWORD_READ
   BAD_SRTP_PROTECTION_PROFILE_LIST
   BAD_TOKEN
   BAGGAGE_KEY_PAIR_SEPARATOR
+  BAILING_API_TOKEN
   BASETEN_API_KEY
+  BEE_API_KEY
+  BERGET_API_KEY
+  BLUECLAW_API_KEY
+  BOTHUB_API_KEY
+  BOUNDLESS_API_KEY
   BROWSERSLIST_CONFIG
   BUILDER_KEYS
+  BUMO_API_KEY
   BUN_CONFIG_DISABLE_
   BUN_CONFIG_DISABLE_COPY_FILE_RANGE
   BUN_CONFIG_DNS_TIME_TO_LIVE_SECONDS
@@ -158,17 +204,25 @@ strings:
   BUN_WORKER_MESSAGING_KEY
   BUN_WORKER_PARENT_PORT_KEY
   BUN_WORKER_STDIO_KEY
+  BUTLER_API_KEY
+  BYTEPLUS_API_KEY
   BZMPOPCONFIGF
   CANNOT_HAVE_BOTH_PRIVKEY_AND_METHOD
   CANNOT_RECOVER_MULTI_PRIME_KEY
   CANT_CHECK_DH_KEY
   CCR_AGENT_PROXY_TOKEN_FILE_DESCRIPTOR
   CCR_SESSION_PROFILE
+  CEDARLLM_API_KEY
   CEREBRAS_API_KEY
   CERTIFICATE_AND_PRIVATE_KEY_MISMATCH
   CERTIFICATE_CONFIGURATION_ENV_VARIABLE
   CERTIFICATE_HAS_NO_KEYID
   CF_AIG_TOKEN
+  CHATGPT_ACCESS_TOKEN
+  CHEAPAIMODEL_API_KEY
+  CHEAPEST_TOKEN_API_KEY
+  CHEAPLLM_API_KEY
+  CHUTES_API_KEY
   CLAUDE_AI_AUTHORIZE_URL
   CLAUDE_BG_AUTH_SNAPSHOT_PATH
   CLAUDE_BG_CLAIM_AUTH
@@ -209,59 +263,6 @@ strings:
   CLAUDE_CODE_MCP_SERVE_AUTH_TOKEN
   CLAUDE_CODE_MEMORY_API_TOKEN
   CLAUDE_CODE_MOCK_REMOTE_SETTINGS
-  CLAUDE_CODE_OAUTH_401_WAIT_MS
-  CLAUDE_CODE_OAUTH_CLIENT_ID
-  CLAUDE_CODE_OAUTH_REFRESH_TOKEN
-  CLAUDE_CODE_OAUTH_SCOPES
-  CLAUDE_CODE_OAUTH_TOKEN
-  CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR
-  CLAUDE_CODE_POST_TURN_MEMORY_CONFIG
-  CLAUDE_CODE_PROFILE_STARTUP
-  CLAUDE_CODE_PROXY_AUTH_HELPER_TTL_MS
-  CLAUDE_CODE_RELAUNCH_HOME_TRUST
-  CLAUDE_CODE_REMOTE_MCP_CONFIG
-  CLAUDE_CODE_REMOTE_SETTINGS_PATH
-  CLAUDE_CODE_REMOTE_SETTINGS_POLL_MS
-  CLAUDE_CODE_RESTRICT_PERSONAL_CONFIG
-  CLAUDE_CODE_RESUME_TOKEN_THRESHOLD
-  CLAUDE_CODE_SDK_HAS_HOST_AUTH_REFRESH
-  CLAUDE_CODE_SDK_HAS_OAUTH_REFRESH
-  CLAUDE_CODE_SESSION_ACCESS_TOKEN
-  CLAUDE_CODE_SKIP_ANTHROPIC_AWS_AUTH
-  CLAUDE_CODE_SKIP_ANTHROPIC_GOOGLE_CLOUD_AUTH
-  CLAUDE_CODE_SKIP_BEDROCK_AUTH
-  CLAUDE_CODE_SKIP_FOUNDRY_AUTH
-  CLAUDE_CODE_SKIP_MANTLE_AUTH
-  CLAUDE_CODE_SKIP_VERTEX_AUTH
-  CLAUDE_CODE_SLACK_TAG_TOKEN
-  CLAUDE_CODE_SUBAGENT_CONFIG_WARNING
-  CLAUDE_CODE_TOTAL_TOKENS_REMINDER
-  CLAUDE_CODE_TOTAL_TOKENS_REMINDER_AFTER_USER_TURN
-  CLAUDE_CODE_TOTAL_TOKENS_REMINDER_BUDGET
-  CLAUDE_CODE_WEBSOCKET_AUTH_FILE_DESCRIPTOR
-  CLAUDE_CODE_WORKFLOW_SIZE_WARNING_TOKENS
-  CLAUDE_CONFIG_DIR
-  CLAUDE_LOCAL_OAUTH_API_BASE
-  CLAUDE_LOCAL_OAUTH_APPS_BASE
-  CLAUDE_LOCAL_OAUTH_CONSOLE_BASE
-  CLAUDE_SECURESTORAGE_CONFIG_DIR
-  CLAUDE_SESSION_INGRESS_TOKEN_FILE
-  CLAUDE_TRUSTED_DEVICE_TOKEN
-  CLIENT_EARLY_TRAFFIC_SECRET
-  CLIENT_HANDSHAKE_TRAFFIC_SECRET
-  CLIENT_HTTP_AUTHENTICATION
-  CLIENT_KEY
-  CLIENT_TRAFFIC_SECRET_0
-  CLOUDFLARE_API_KEY
-  CLOUDFLARE_API_TOKEN
-  CLOUDFLARE_WORKERS_AI_TOKEN
-  CLOUDSDK_ACTIVE_CONFIG_NAME
-  CLOUDSDK_AUTH_ACCESS_TOKEN
-  CLOUDSDK_CONFIG
-  CLOUDSDK_PROXY_PASSWORD
-  CMAKE_CXX_COMPILER_LAUNCHERCMAKE_C_COMPILER_LAUNCHERNODE_TLS_REJECT_UNAUTHORIZEDBUN_CONFIG_NO_CLEAR_TERMINAL_ON_RELOADCITDDIUMGITHUB_ACTIONSJENKINS_URL
-  COHERE_API_KEY
-  COMMENT_KEYS
     [truncated: more than 200 lines]
 baseline-env-OPENCODE_CONFIG_DIR:
   # /home/agent/probe-target
@@ -276,8 +277,6 @@ baseline-env-OPENCODE_CONFIG_DIR:
   # /home/agent/.local/state/opencode
   d /home/agent/.local/state/opencode
 delta-env-OPENCODE_CONFIG_DIR:
-  + d /home/agent/.local/share/opencode/shell
-  + d /home/agent/.local/share/opencode/shell/29d2f91ec979d68549ed8a21d25ee466922e3638
   + f /home/agent/.local/share/opencode/opencode.db
   + f /home/agent/.local/share/opencode/opencode.db-shm
   + f /home/agent/.local/share/opencode/opencode.db-wal
@@ -297,8 +296,6 @@ baseline-envfile-OPENCODE_CONFIG:
   # /home/agent/.local/state/opencode
   d /home/agent/.local/state/opencode
 delta-envfile-OPENCODE_CONFIG:
-  + d /home/agent/.local/share/opencode/shell
-  + d /home/agent/.local/share/opencode/shell/29d2f91ec979d68549ed8a21d25ee466922e3638
   + f /home/agent/.config/opencode/service.json
   + f /home/agent/.local/share/opencode/opencode.db
   + f /home/agent/.local/share/opencode/opencode.db-shm
@@ -350,107 +347,105 @@ container-delta:
   A /home/agent/.local/share/opencode/log/opencode.log
   A /home/agent/.local/share/opencode/opencode.db
   A /home/agent/.local/share/opencode/repos
-  A /home/agent/.local/share/opencode/shell
-  A /home/agent/.local/share/opencode/shell/29d2f91ec979d68549ed8a21d25ee466922e3638
   A /home/agent/.local/state
   A /home/agent/.local/state/opencode
   A /home/agent/.npm
   A /home/agent/.npm/_cacache
   A /home/agent/.npm/_cacache/content-v2
   A /home/agent/.npm/_cacache/content-v2/sha512
-  A /home/agent/.npm/_cacache/content-v2/sha512/18
-  A /home/agent/.npm/_cacache/content-v2/sha512/18/0e
-  A /home/agent/.npm/_cacache/content-v2/sha512/18/0e/db9ebbdf2473875d6b288862f3cedd9229c2f6a0c0f92e11c8c9f4143f5e0bd975e9c731bf4bc42810ca2bd66feaf7deb57fd9efe1d4ea62bf6fb8c3928c
+  A /home/agent/.npm/_cacache/content-v2/sha512/04
+  A /home/agent/.npm/_cacache/content-v2/sha512/04/56
+  A /home/agent/.npm/_cacache/content-v2/sha512/04/56/6a3b8c4a13680babf792cc318172d590e56cbfbe980c2f2d9c9017fc4b6e595d3e0753374b0e059eee18765df7890c11dcf5ac065207be64edc6025a8a8f
+  A /home/agent/.npm/_cacache/content-v2/sha512/08
+  A /home/agent/.npm/_cacache/content-v2/sha512/08/b9
+  A /home/agent/.npm/_cacache/content-v2/sha512/08/b9/518fe1fbca6fde7d5b5ed965b84fae45aa38dfe55b5b1cc2a9cf730efc3957a7f008d1bc1250d664e3cde298dfea8c014b23123e88605ee22556129374d1
   A /home/agent/.npm/_cacache/content-v2/sha512/1a
-  A /home/agent/.npm/_cacache/content-v2/sha512/1a/6a
-  A /home/agent/.npm/_cacache/content-v2/sha512/1a/6a/a26808f1b8cba98cc443f0655353db9ae32a4e3caa1a11c073a93b66d50e9a5e5d5213352e08be93225f5431e383b39a4561f6f4b31f65351190b539ea05
-  A /home/agent/.npm/_cacache/content-v2/sha512/1b
-  A /home/agent/.npm/_cacache/content-v2/sha512/1b/65
-  A /home/agent/.npm/_cacache/content-v2/sha512/1b/65/5542b352a86f2e25d23c2d72e69b2f9795c0445f88ffd05c93a7aa6cc9ad71b8e01ed74ef400f0dd8036acb534ffde8f58516fa8fc953bd54a983b1e7285
-  A /home/agent/.npm/_cacache/content-v2/sha512/30
-  A /home/agent/.npm/_cacache/content-v2/sha512/30/2c
-  A /home/agent/.npm/_cacache/content-v2/sha512/30/2c/5600a892fae8b8fc937e3688b0db3e863d848ca87665a5931d2fdeb82a9631d488745b2c3c9241f44d09fb53c4e09a8dd04dee633ae8d669354975e3ee6d
-  A /home/agent/.npm/_cacache/content-v2/sha512/41
-  A /home/agent/.npm/_cacache/content-v2/sha512/41/36
-  A /home/agent/.npm/_cacache/content-v2/sha512/41/36/b8301194493944e358ee040311671ca36595979bfa8aba5d5924c60ac6badd0b2ab902c9f7222c975170d00caf7b038059e4b42ec87cfce8a169f3903391
-  A /home/agent/.npm/_cacache/content-v2/sha512/45
-  A /home/agent/.npm/_cacache/content-v2/sha512/45/be
-  A /home/agent/.npm/_cacache/content-v2/sha512/45/be/b76e512bf45b2a73035f4e7844e1b1d1da2aef34193135bcf28d7a993f08a667c2c13cb9c504555c79ec0b59492832c6fd98aebd87f7263c6b2b9228978b
-  A /home/agent/.npm/_cacache/content-v2/sha512/47
-  A /home/agent/.npm/_cacache/content-v2/sha512/47/c9
-  A /home/agent/.npm/_cacache/content-v2/sha512/47/c9/92b18b1815958b8dde4c537c2a842ae9cca96ba7169e0b119ebbd63ab56a8e08b493916d9a96f3533eec1000887573464a0c27c7d43f31439ab29955eb02
-  A /home/agent/.npm/_cacache/content-v2/sha512/57
-  A /home/agent/.npm/_cacache/content-v2/sha512/57/86
-  A /home/agent/.npm/_cacache/content-v2/sha512/57/86/daeee8b8657b715927b4664af910ef761de83ceddfa77f4c7d2632dcd6f7eca7af27162223c36045bc226e93c1aa2eadcdb5b4d39d198a9cd8536af51f77
-  A /home/agent/.npm/_cacache/content-v2/sha512/61
-  A /home/agent/.npm/_cacache/content-v2/sha512/61/54
-  A /home/agent/.npm/_cacache/content-v2/sha512/61/54/d17b949ebe7eaa2760f85152102a0fe1d20d1c0f50d9daada2ec08c12bdec6abda4d2fdda33c8a9b58eb8b926b1e29916d4a137f1652905375dd3dc24ef3
-  A /home/agent/.npm/_cacache/content-v2/sha512/68
-  A /home/agent/.npm/_cacache/content-v2/sha512/68/9b
-  A /home/agent/.npm/_cacache/content-v2/sha512/68/9b/7d66acaf490dc4217849d776b7b4f97522d1788c8f5bc2fd4dea69ecbe759d553cb7b1875a0d4cb82c6f07f88d823db8f23b14a03f83339da27f8890c5a4
-  A /home/agent/.npm/_cacache/content-v2/sha512/6f
-  A /home/agent/.npm/_cacache/content-v2/sha512/6f/cd
-  A /home/agent/.npm/_cacache/content-v2/sha512/6f/cd/830a5be9ccd591c0e1f00f0503878ebed5632bddc0c619fec3c809771f79e6ffe3a18e8e37e934032a71651eb4b1a7504647e247a5f66d1029049b3adb95
-  A /home/agent/.npm/_cacache/content-v2/sha512/7e
-  A /home/agent/.npm/_cacache/content-v2/sha512/7e/b8
-  A /home/agent/.npm/_cacache/content-v2/sha512/7e/b8/2ce0e65cd6b6b31a4c0434b04f700483b0d4d93eecb38a8f5cf5491f4ca06359059d7a603dcc0b9a394abea94a2811c53ce42ec6756be640fecfb19787eb
-  A /home/agent/.npm/_cacache/content-v2/sha512/80
-  A /home/agent/.npm/_cacache/content-v2/sha512/80/4b
-  A /home/agent/.npm/_cacache/content-v2/sha512/80/4b/f86664f3f94b236276899f5257e8786ee75f546729fb21ff686f9eca69bdd6ecff4cdc6c73d99a719ae5eb9e7fad768b43e32fd1eb3d2d7193d2acfc5151
-  A /home/agent/.npm/_cacache/content-v2/sha512/83
-  A /home/agent/.npm/_cacache/content-v2/sha512/83/53
-  A /home/agent/.npm/_cacache/content-v2/sha512/83/53/52846b7edb4cbfee7cd0bea0273bb6d0b210bc9d919acfc582ec9f2f8e05c8399d6ece8c73e4e88b9c26d459eaed7f608cdc3961f6dceb99925fd2273d03
-  A /home/agent/.npm/_cacache/content-v2/sha512/86
-  A /home/agent/.npm/_cacache/content-v2/sha512/86/ac
-  A /home/agent/.npm/_cacache/content-v2/sha512/86/ac/8e99d01bf03f89a3e9a08108760e1d9f27571e07198e7023ad33e27c8090634e5dda29196fda7d02ff9ec7618a4ef71e7cf2255a6de4f4da3c446e4cd521
-  A /home/agent/.npm/_cacache/content-v2/sha512/a7
-  A /home/agent/.npm/_cacache/content-v2/sha512/a7/40
-  A /home/agent/.npm/_cacache/content-v2/sha512/a7/40/720956251c1ff2a4e576603c68e8b90d0a969eeea6de75c31c1a180b9776fd4eb28f12a5b7ade613b60bc1385db4be08ca50d9a0747b8bced03ae0bbc0f8
-  A /home/agent/.npm/_cacache/content-v2/sha512/ab
-  A /home/agent/.npm/_cacache/content-v2/sha512/ab/16
-  A /home/agent/.npm/_cacache/content-v2/sha512/ab/16/a4d1a64c9f9088129cc1c8e040a1ef89dc89ca077a471c8f30d3900f40a65fe5576a3e40cad9d3347a89a2b852318780b7d39b74e649120cb01309c7dd8e
-  A /home/agent/.npm/_cacache/content-v2/sha512/c4
-  A /home/agent/.npm/_cacache/content-v2/sha512/c4/d5
-  A /home/agent/.npm/_cacache/content-v2/sha512/c4/d5/a3d049746bfcfda514f312cc78804a7d1318eee3bc5bdf45cc5c37d8c93cf85d8e03ee0d766aa8426de1dd09f054e41b40e6ff1d563fff561ec06835bbd3
+  A /home/agent/.npm/_cacache/content-v2/sha512/1a/13
+  A /home/agent/.npm/_cacache/content-v2/sha512/1a/13/611b1f0fa9be4a038523c0b12432ade4438f90c535dcd963ea9e4d05987dc072760465f2f5d9f140502a5811199b76542b34ad8cc3b1fbb87ed13a6bd442
+  A /home/agent/.npm/_cacache/content-v2/sha512/1c
+  A /home/agent/.npm/_cacache/content-v2/sha512/1c/e4
+  A /home/agent/.npm/_cacache/content-v2/sha512/1c/e4/57ac1bd0abdefc6c8d69507f9d99f5e78ce656ca30d1c5e626eb8d8047928fa213bc2f5ed504a5ddf634adb817adb4ff6d0d9168aa90a73730c57bc6d92c
+  A /home/agent/.npm/_cacache/content-v2/sha512/28
+  A /home/agent/.npm/_cacache/content-v2/sha512/28/ca
+  A /home/agent/.npm/_cacache/content-v2/sha512/28/ca/7c9ec58e524689afb00a9d884eef6251cba0a10fb20197a7daa88c96483352186e778fb737e941384d31f563ae114bbc4847c8beea999c4b5338f54a5ce1
+  A /home/agent/.npm/_cacache/content-v2/sha512/56
+  A /home/agent/.npm/_cacache/content-v2/sha512/56/df
+  A /home/agent/.npm/_cacache/content-v2/sha512/56/df/5d5b0d77ea6754c6fdadb5b4e126a3e77bedc69a2eef5883010b0e0ddaad9797d95b20421ae1823ccd7f4f9c3c09b1f37403e6efe3453b2f85d892ce0d25
+  A /home/agent/.npm/_cacache/content-v2/sha512/5b
+  A /home/agent/.npm/_cacache/content-v2/sha512/5b/74
+  A /home/agent/.npm/_cacache/content-v2/sha512/5b/74/15d697a3ed018c1c63b7f46b57e3782ed52423fd29042ff65253c12ba6a0385050d9fa5940d40879e4b95d1c70f2789be68b5ac5949f97045b340728b462
+  A /home/agent/.npm/_cacache/content-v2/sha512/5c
+  A /home/agent/.npm/_cacache/content-v2/sha512/5c/80
+  A /home/agent/.npm/_cacache/content-v2/sha512/5c/80/6ef6244de495691e3327c8d73b546e3230bf3b1e214604501f7af2c0ed81daa207935c7bda7b0343208115e5670b8b26cbaccf073fca6c2e6b6e54fc18fc
+  A /home/agent/.npm/_cacache/content-v2/sha512/5e
+  A /home/agent/.npm/_cacache/content-v2/sha512/5e/df
+  A /home/agent/.npm/_cacache/content-v2/sha512/5e/df/80f56cda379430356cb2687b5c223e2e7d5a9313c49230e013faffefcc8d5cd330855d203f1f2daaa09c258e7b531db850674b0c7bb46423c517ebf90acc
+  A /home/agent/.npm/_cacache/content-v2/sha512/62
+  A /home/agent/.npm/_cacache/content-v2/sha512/62/b5
+  A /home/agent/.npm/_cacache/content-v2/sha512/62/b5/728afb44c29b7c1446ef0bbc5f36612ec61b4285995de27e811d7b3455ffaad8a0098c86dcde48b6c08cb32734c5a51ec1076307667ae8d9fd2980c0fe24
+  A /home/agent/.npm/_cacache/content-v2/sha512/88
+  A /home/agent/.npm/_cacache/content-v2/sha512/88/d7
+  A /home/agent/.npm/_cacache/content-v2/sha512/88/d7/d1ad13f11e4388213264cccf732b76efa7452d19558a4f8e62b0e28065d44de1e6cd58abfaa7af11fcccb17ce82e1d0f9582ae7d566b80dbe100e2ca7c2c
+  A /home/agent/.npm/_cacache/content-v2/sha512/8b
+  A /home/agent/.npm/_cacache/content-v2/sha512/8b/dc
+  A /home/agent/.npm/_cacache/content-v2/sha512/8b/dc/641773299b1ddf5637956001d1c93bd6bc2c5af02fd6c979ba534a79aba2975cc71d22be2305bdbe108d1e49e2b2594ae2f42d713dfe15e456dca3e74bf5
+  A /home/agent/.npm/_cacache/content-v2/sha512/93
+  A /home/agent/.npm/_cacache/content-v2/sha512/93/74
+  A /home/agent/.npm/_cacache/content-v2/sha512/93/74/95ce80e5659f28b51806c2b8498dc5964fc833da031582044b8419b8865930b5dc030b570e849447c3b8fe21e9858991a44c0a3368ff6ceef0bd37d7222a
+  A /home/agent/.npm/_cacache/content-v2/sha512/a2
+  A /home/agent/.npm/_cacache/content-v2/sha512/a2/6a
+  A /home/agent/.npm/_cacache/content-v2/sha512/a2/6a/a6c3139a69cc5dc3b86c1d167677b317ea2bd7d22514057dd6c5422b097c1c962156f71727923f3a327f827783cc9dcd400aa30a0dc3892a354420ef0d68
+  A /home/agent/.npm/_cacache/content-v2/sha512/ae
+  A /home/agent/.npm/_cacache/content-v2/sha512/ae/ee
+  A /home/agent/.npm/_cacache/content-v2/sha512/ae/ee/13b308b043fb814a2f94a3034c7222a2b839684c52b08fd459f97268a6e94e4bf3e81eb87f793ab3c0791310495f0a1766a96ef0e8a285d517035ecd8f73
+  A /home/agent/.npm/_cacache/content-v2/sha512/af
+  A /home/agent/.npm/_cacache/content-v2/sha512/af/46
+  A /home/agent/.npm/_cacache/content-v2/sha512/af/46/27cf2d624ab926a9ea019240f2f2ee5dac2e64bb2c97273eaad4b6c7706742431312bc166aae47ee1248b301a17d3d2606b427df60bfc6671e0ffd651314
+  A /home/agent/.npm/_cacache/content-v2/sha512/af/6e
+  A /home/agent/.npm/_cacache/content-v2/sha512/af/6e/8a6e7504bf50e0adeece4895413838dda5bde146360c6dba520006a117b89ac6df504697e92a87939abe742c22f82da6a1a0b2c9fd7c73fe8b65f90deba1
+  A /home/agent/.npm/_cacache/content-v2/sha512/ff
+  A /home/agent/.npm/_cacache/content-v2/sha512/ff/c4
+  A /home/agent/.npm/_cacache/content-v2/sha512/ff/c4/1a9c656d9d5ba3400d592daf301a7c745102396793e7a8fce4f0f9a4d7afeac54bad127e78cae0ba4b94f320a0f7166c392ab19f785dae507daa7cb72148
   A /home/agent/.npm/_cacache/index-v5
-  A /home/agent/.npm/_cacache/index-v5/08
-  A /home/agent/.npm/_cacache/index-v5/08/2e
-  A /home/agent/.npm/_cacache/index-v5/08/2e/52a9f97fb647545c790e500dc51191c5e4c375a60142eae254dbcee9f504
+  A /home/agent/.npm/_cacache/index-v5/1b
+  A /home/agent/.npm/_cacache/index-v5/1b/b6
+  A /home/agent/.npm/_cacache/index-v5/1b/b6/8f8a5036e00aefd9629f31a57e72b63139384cd638cd3468029bd4273503
   A /home/agent/.npm/_cacache/index-v5/2b
   A /home/agent/.npm/_cacache/index-v5/2b/1b
   A /home/agent/.npm/_cacache/index-v5/2b/1b/0c9622df0e8a899a5033b8c363f97d16b249f6fe51364d4c1ed795c3c32e
   A /home/agent/.npm/_cacache/index-v5/31
   A /home/agent/.npm/_cacache/index-v5/31/b9
   A /home/agent/.npm/_cacache/index-v5/31/b9/6f4765b4224cd87e72db0fc90b9753fb93d45bc031435734154a050ba0b3
-  A /home/agent/.npm/_cacache/index-v5/31/e5
-  A /home/agent/.npm/_cacache/index-v5/31/e5/c44684fe4e0650c556e2d92f198e3c19dbcf4a1f8bbd6a82e48aa540218f
   A /home/agent/.npm/_cacache/index-v5/3f
   A /home/agent/.npm/_cacache/index-v5/3f/b5
   A /home/agent/.npm/_cacache/index-v5/3f/b5/768f077b96e18c9b12ce33096ce1fcff6a8970754561449cb62722e93644
-  A /home/agent/.npm/_cacache/index-v5/57
-  A /home/agent/.npm/_cacache/index-v5/57/62
-  A /home/agent/.npm/_cacache/index-v5/57/62/ff540f909bd36357226821ab0c99d3c6f7bfc4f0d94bd1ec3ced68f080cb
-  A /home/agent/.npm/_cacache/index-v5/71
-  A /home/agent/.npm/_cacache/index-v5/71/a3
-  A /home/agent/.npm/_cacache/index-v5/71/a3/764f8d526ca8497debb8c4dd3ef5b08248a4e6e34b214f3265dcba3b41e2
+  A /home/agent/.npm/_cacache/index-v5/48
+  A /home/agent/.npm/_cacache/index-v5/48/86
+  A /home/agent/.npm/_cacache/index-v5/48/86/14d08256bdd8207c58f81c781729cdd5eb3a2e4a1443ccb2d073952cc6ae
   A /home/agent/.npm/_cacache/index-v5/89
   A /home/agent/.npm/_cacache/index-v5/89/a0
   A /home/agent/.npm/_cacache/index-v5/89/a0/bfa29b6f6dd6d076e5be806eebca32586b46f4a7adcba9ab76bfc03e7ad1
+  A /home/agent/.npm/_cacache/index-v5/8d
+  A /home/agent/.npm/_cacache/index-v5/8d/2c
+  A /home/agent/.npm/_cacache/index-v5/8d/2c/a08a047e7c4be2db1525a42464bd5cc98cabb0fff8f2091bfe3f5de7f057
+  A /home/agent/.npm/_cacache/index-v5/a5
+  A /home/agent/.npm/_cacache/index-v5/a5/db
+  A /home/agent/.npm/_cacache/index-v5/a5/db/bc96978f3d2548c2cd29677fe3ca2cd2f0d76eae1c7084d3d95545459ab3
   A /home/agent/.npm/_cacache/index-v5/ad
   A /home/agent/.npm/_cacache/index-v5/ad/a0
   A /home/agent/.npm/_cacache/index-v5/ad/a0/12100d721273755db112241301dc2706902c4935ccd229956104de4e4fe7
   A /home/agent/.npm/_cacache/index-v5/bf
   A /home/agent/.npm/_cacache/index-v5/bf/53
   A /home/agent/.npm/_cacache/index-v5/bf/53/c643f047d385e390e4b7b4d29f5957a6bb84e9e3fdf1fa5f09c8fef4450c
+  A /home/agent/.npm/_cacache/index-v5/cc
+  A /home/agent/.npm/_cacache/index-v5/cc/ad
+  A /home/agent/.npm/_cacache/index-v5/cc/ad/4e4638701a24bc9a0474e34db1d604403c2c5d9efd8a5d6f5fc2cd9a5b3a
   A /home/agent/.npm/_cacache/index-v5/d7
   A /home/agent/.npm/_cacache/index-v5/d7/d8
   A /home/agent/.npm/_cacache/index-v5/d7/d8/99ffef73c1f258a8d4f453aadefa5299c73fbd07ae424d0b69429eedbe71
   A /home/agent/.npm/_cacache/index-v5/de
   A /home/agent/.npm/_cacache/index-v5/de/ff
   A /home/agent/.npm/_cacache/index-v5/de/ff/f7fb4442679371dd78cf820d55414fba9b114c21da5fa074dddaaefb1024
-  A /home/agent/.npm/_cacache/index-v5/e2
-  A /home/agent/.npm/_cacache/index-v5/e2/57
-  A /home/agent/.npm/_cacache/index-v5/e2/57/e80f7eea239bdb863d3bbd8ef2852d0c8921ee18d17928671d8fdae0a748
   A /home/agent/.npm/_cacache/index-v5/f2
   A /home/agent/.npm/_cacache/index-v5/f2/15
   A /home/agent/.npm/_cacache/index-v5/f2/15/47ecc4de437d6a4b8dd58e43ddd37bc7909a7aa5ceb92126ccbb1ac5e733
@@ -466,7 +461,7 @@ container-delta:
   A /home/agent/.npm/_cacache/index-v5/fb/82/5df1718069e939cc0241a011755c5af560f9bb680f9c61593c9c9017a8e7
   A /home/agent/.npm/_cacache/tmp
   A /home/agent/.npm/_logs
-  A /home/agent/.npm/_logs/2026-11-09T16_23_27_911Z-debug-0.log
+  A /home/agent/.npm/_logs/2026-11-30T18_54_57_792Z-debug-0.log
   A /home/agent/.npm/_update-notifier-last-checked
   A /home/agent/probe-target
   A /home/agent/probe-target/opencode.json
@@ -513,7 +508,7 @@ container-delta:
   C /tmp
   A /tmp/.bun-1001-71b650bef1b3e52c.node
   A /tmp/.bun-1001-89812e6e6a68aaeb.so
-  A /tmp/.bun-1001-a2b2948027b90162.so
+  A /tmp/.bun-1001-c37e6ad65dd70039.so
   A /tmp/node-compile-cache
   A /tmp/node-compile-cache/v24.21.0-x64-964aae3f-1001
   A /tmp/node-compile-cache/v24.21.0-x64-964aae3f-1001/00bf0630
@@ -605,4 +600,6 @@ container-delta:
   A /tmp/node-compile-cache/v24.21.0-x64-964aae3f-1001/2f8c9e26
   A /tmp/node-compile-cache/v24.21.0-x64-964aae3f-1001/2fc52dda
   A /tmp/node-compile-cache/v24.21.0-x64-964aae3f-1001/30838e72
+  A /tmp/node-compile-cache/v24.21.0-x64-964aae3f-1001/30909de6
+  A /tmp/node-compile-cache/v24.21.0-x64-964aae3f-1001/312d1339
     [truncated: more than 300 lines]

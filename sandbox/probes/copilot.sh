@@ -14,6 +14,11 @@
 # GITHUB_TOKEN -- so all three defeat isolation and D11 makes the adapter declare each.
 . sandbox/probes/common.sh
 
+# Registered BEFORE the install and the version/help steps: copilot 1.0.117 creates ~/.copilot/logs on a bare
+# `--version`, so a baseline taken later is not pristine and the `~/.copilot (absent)` the adapter's basis quotes
+# could not be measured (the same defect as kiro 3.x, fixed there the same way).
+probe_pristine "$PROBE_AGENT_HOME/.copilot"
+
 probe_npm_install @github/copilot
 
 # BEGIN npm-race retry
