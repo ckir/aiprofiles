@@ -1,7 +1,7 @@
 custody: ci
-run-id: 42654070717
-run-url: https://github.com/ckir/aiprofiles/actions/runs/42654070717
-harness-commit: 96c66274332c4054bab8794f8715ccc2e33604e1
+run-id: 46489228396
+run-url: https://github.com/ckir/aiprofiles/actions/runs/46489228396
+harness-commit: dd5a3a722cbfd198ac9a91f940dab9242826d111
 ---
 install:
   npm install --global --ignore-scripts @earendil-works/pi-coding-agent
@@ -12,9 +12,12 @@ exit-codes:
   behaviour-env-PI_CODING_AGENT_DIR 1
 probe-exit: 0
 version:
-  1.5.0
-version-extracted: 1.5.0
+  1.7.0
+version-extracted: 1.7.0
 help:
+  Warning: No models available. Use /login to log into a provider via OAuth or API key. See:
+    /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/docs/providers.md
+    /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/docs/models.md
   pi - AI coding assistant with read, bash, edit, write tools
   
   Usage:
@@ -27,7 +30,7 @@ help:
     pi update [source|self|pi]   Update pi, extensions, or model catalogs
     pi list                      List installed extensions from settings
     pi config [-l]               Open TUI to enable/disable package resources (Tab switches scope)
-    pi auth <command>            Print credentials or check provider readiness
+    pi auth <command>            Log in or out, print credentials, or check provider readiness
     pi mcp <command>             Manage MCP servers
     pi <command> --help          Show help for install/remove/uninstall/update/list/config/auth/mcp
   
@@ -44,7 +47,8 @@ help:
     --session <path|id>            Open a session by file path or full/partial ID
     --session-id <id>              Use the current directory's existing session with the ID, creating it otherwise
     --fork <path|id>               Fork a session by file path or full/partial ID into the current directory
-    --session-dir <dir>            Directory for session storage and lookup
+    --session-dir <dir>            Directory for session storage and lookup (overrides PI_CODING_AGENT_SESSION_DIR and the sessionDir setting)
+    --agent-dir <dir>              Config directory for settings, auth, and resources (overrides PI_CODING_AGENT_DIR)
     --no-session                   Don't save session (ephemeral)
     --name, -n <name>              Set session display name
     --models <patterns>            Comma-separated model patterns for Ctrl+P cycling
@@ -182,8 +186,10 @@ help:
     CLOUDFLARE_API_KEY               - Cloudflare API token (Workers AI and AI Gateway)
     CLOUDFLARE_ACCOUNT_ID            - Cloudflare account id (required for both)
     CLOUDFLARE_GATEWAY_ID            - Cloudflare AI Gateway slug (required for AI Gateway)
-    QWEN_TOKEN_PLAN_API_KEY          - Qwen Token Plan API key (international region)
-    QWEN_TOKEN_PLAN_CN_API_KEY       - Qwen Token Plan API key (China region)
+    QWEN_TOKEN_PLAN_TEAM_API_KEY     - Qwen Token Plan Team API key (international region)
+    QWEN_TOKEN_PLAN_TEAM_CN_API_KEY  - Qwen Token Plan Team API key (China region)
+    QWEN_TOKEN_PLAN_INDIVIDUAL_API_KEY - Qwen Token Plan Individual API key (international region)
+    QWEN_TOKEN_PLAN_INDIVIDUAL_CN_API_KEY - Qwen Token Plan Individual API key (China region)
     XIAOMI_API_KEY                   - Xiaomi MiMo API key (api.xiaomimimo.com billing)
     XIAOMI_TOKEN_PLAN_CN_API_KEY     - Xiaomi MiMo Token Plan API key (China region)
     XIAOMI_TOKEN_PLAN_AMS_API_KEY    - Xiaomi MiMo Token Plan API key (Amsterdam region)
@@ -193,12 +199,11 @@ help:
     AWS_SECRET_ACCESS_KEY            - AWS secret key for Amazon Bedrock
     AWS_BEARER_TOKEN_BEDROCK         - Bedrock API key (bearer token)
     AWS_REGION                       - AWS region for Amazon Bedrock (e.g., us-east-1)
-    PI_CODING_AGENT_DIR              - Config directory (default: ~/.pi/agent)
+    PI_CODING_AGENT_DIR              - Config directory (default: ~/.pi/agent, overridden by --agent-dir)
     PI_CODING_AGENT_SESSION_DIR      - Session storage directory (overridden by --session-dir)
     PI_PACKAGE_DIR                   - Override package directory (for Nix/Guix store paths)
     PI_OFFLINE                       - Disable startup network operations when set to 1/true/yes
     PI_SELF_UPDATE_COMMAND           - Command pi update runs to update pi itself ({packageName}, {version}, {installSpec})
-    PI_TELEMETRY                     - Override install telemetry when set to 1/true/yes or 0/false/no
     PI_SHARE_VIEWER_URL              - Base URL for /share command (default: https://pi.dev/session/)
   
   Built-in Tool Names:
@@ -210,10 +215,10 @@ help:
     grep       - Search file contents (read-only, off by default)
     find       - Find files by glob pattern (read-only, off by default)
     ls         - List directory contents (read-only, off by default)
-  
+    [truncated: more than 200 lines]
 strings:
   # /home/agent/.local/bin/pi -> /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
-  # scanned 15363 file(s), 114208977 byte(s) under /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent
+  # scanned 16151 file(s), 124553652 byte(s) under /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent
   documented ANTHROPIC_API_KEY: present
   documented OPENAI_API_KEY: present
   documented PI_CODING_AGENT_DIR: present
@@ -268,6 +273,8 @@ strings:
   AUTH_FILE_WRITE_OPTIONS
   AUTH_HEADER
   AUTH_HOST
+  AUTH_LOGIN_USAGE
+  AUTH_LOGOUT_USAGE
   AUTH_METHODS
   AUTH_TYPE_ORDER
   AUTH_TYPE_UNSPECIFIED
@@ -410,8 +417,6 @@ strings:
   DUPLICATE_KEY
   D_KEYWORDS
   D_SPECIAL_TOKEN_SEQUENCE_MODE
-  D_TOKEN_STRING_MODE
-  ELIXIR_KEYWORDS
     [truncated: more than 200 lines]
 baseline-env-PI_CODING_AGENT_DIR:
   # /home/agent/probe-target
@@ -459,89 +464,100 @@ container-delta:
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js.map
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic-messages-BWGCKOF4.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic-messages-VOAE66ME.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/azure-openai-responses-FSC6BAW3.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/azure-openai-responses-FWQRNMCY.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/bedrock-converse-stream.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-36QC74V4.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-3TGLJEWK.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-44DLKSKE.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-4EYXVSA5.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-2BKJ4UF2.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-2HV66XRA.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-4RDFYA35.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-5AGIVGSV.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-62VOPMLK.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-6QGV3IWD.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-7CBJINYJ.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-7DDKXS2Q.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-7O7QKK6A.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-7ZC4UXSL.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-B46VJEHW.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-C2WU32PX.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-CF5GWZHW.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-CHWNPHIS.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-EBFHJFEE.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-EOO47QGR.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-AIIDHDL2.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-ARDROFM7.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-B5VNXULW.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-D5E4JUBX.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-D5U74ZAG.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-E3GEPN3H.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-FFMDRXC4.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-GN3QYODH.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-G5K7SYL7.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-GBB3EUD7.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-GMDZZCKH.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-HFTJRRFR.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-IEBK4HQA.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-INODY4DR.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-IOF7AZCL.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-J35HXFD7.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-JXWJOIH4.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-L2ZPNLYD.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-LPXNMA2W.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-LVVZS2NO.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-NL4X6LBY.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-NZY7EIPA.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-LWG2CUTI.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-MDJ5LWZA.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-O5MXS5TI.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-OVXT2WQH.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-P7FPUEYA.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-PGXDEOVV.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-PJACZCIR.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-PMRZO46Y.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-PRRNXB7S.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-R2EGYMOO.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-PST3NXKM.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-Q6QBNASS.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-RDZVAGPR.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-S2GRKWHT.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-TMTOQ7H7.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-UKVNB6C4.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-USJZMAIR.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-UTB4DTYQ.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-V6KH5QG4.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-VOLAXWGI.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-YZKQS34S.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/cli-MCOUW5WS.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/cloudflare-workers-ai-system-one-WLAFJSP6.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-V7D5E4XS.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-Z2XZSUHM.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-ZG74NES2.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/cli-VMQIKEKH.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/cloudflare-workers-ai-system-one-Z73UPEZ7.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/codemode-worker.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/easter-egg-3d-WMBNSJ4M.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/execute-4CEBORGZ.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/easter-egg-3d-BOWYTYMI.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/execute-UXTJZEKY.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/github-copilot.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/google-generative-ai-INGKNW72.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/google-vertex-IBTX6MBF.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/google-generative-ai-VI7CGXA2.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/google-vertex-UGCMSJWH.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/https-proxy-agent-LVOO5TPL.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/image-resize-worker.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/jiti-loader-GL4HJFAD.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/jiti-static-loader-2RCDI6B4.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/kimi-coding.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/lib-4AVRLBHM.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/llama-cpp-classify-V5U3QKXI.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/llama-cpp-classify-SKDW7RUG.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/meta.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/mistral-conversations-S4OWXIXQ.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/mistral-conversations-F2GKIAZI.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/multipart-parser-FMGQ7342.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/node-AUOGOBCN.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/node-KCMANYC2.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-chatgpt.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-codex-responses-QAWLOQSN.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-codex-responses-B54DADY4.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-codex.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-completions-EJNYB6IX.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-decisions-IXI34BYG.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-responses-MD3562FB.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openrouter-images-PISKSFMS.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-completions-5UNXROMA.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-decisions-IN2F5D4R.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-responses-2567WJBU.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openrouter-images-MPCL4RTO.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openrouter.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/pi-messages-NORUKF4E.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/pi-decision-GZ2BG2JB.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/pi-image-CXEQM6AW.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/pi-messages-PDCTBGXV.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/radius.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/runtime-FQB7RU7U.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/runtime-JESTW74H.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/src-QKGKDFSU.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/typesafe-system-one-CHVC2UUI.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/virtual-modules-O76XM3OB.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/typesafe-system-one-6M47QHZX.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/virtual-modules-GF5EVBST.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/xai.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli-runtime.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/index.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/rpc-entry.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/agent-dir-arg.d.ts
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/agent-dir-arg.d.ts.map
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/agent-dir-arg.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/agent-dir-arg.js.map
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/args.d.ts
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/args.d.ts.map
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/args.js
@@ -554,6 +570,18 @@ container-delta:
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-command.d.ts.map
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-command.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-command.js.map
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-login.d.ts
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-login.d.ts.map
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-login.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-login.js.map
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-logout.d.ts
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-logout.d.ts.map
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-logout.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-logout.js.map
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-terminal.d.ts
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-terminal.d.ts.map
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-terminal.js
+  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/auth-terminal.js.map
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/config-selector.d.ts
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/config-selector.d.ts.map
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli/config-selector.js
@@ -704,27 +732,4 @@ container-delta:
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/export-html/vendor/highlight.min.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/export-html/vendor/marked-cjk-friendly.min.js
   A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/export-html/vendor/marked.min.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/index.d.ts
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/index.d.ts.map
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/index.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/index.js.map
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/jiti-loader.d.ts
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/jiti-loader.d.ts.map
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/jiti-loader.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/jiti-loader.js.map
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/jiti-static-loader.d.ts
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/jiti-static-loader.d.ts.map
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/jiti-static-loader.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/jiti-static-loader.js.map
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/loader.d.ts
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/loader.d.ts.map
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/loader.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/loader.js.map
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/pi-ai-extension-view.d.ts
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/pi-ai-extension-view.d.ts.map
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/pi-ai-extension-view.js
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/pi-ai-extension-view.js.map
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/runner.d.ts
-  A /home/agent/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/extensions/runner.d.ts.map
     [truncated: more than 300 lines]

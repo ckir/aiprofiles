@@ -1,7 +1,7 @@
 custody: ci
-run-id: 42654070717
-run-url: https://github.com/ckir/aiprofiles/actions/runs/42654070717
-harness-commit: 96c66274332c4054bab8794f8715ccc2e33604e1
+run-id: 46489228396
+run-url: https://github.com/ckir/aiprofiles/actions/runs/46489228396
+harness-commit: dd5a3a722cbfd198ac9a91f940dab9242826d111
 ---
 install:
   npm install --global @google/gemini-cli
@@ -12,8 +12,8 @@ exit-codes:
   behaviour-env-GEMINI_CLI_HOME 0
 probe-exit: 0
 version:
-  0.67.0
-version-extracted: 0.67.0
+  0.71.1
+version-extracted: 0.71.1
 help:
   Usage: gemini [options] [command]
   
@@ -64,7 +64,7 @@ help:
     -h, --help                      Show help  [boolean]
 strings:
   # /home/agent/.local/bin/gemini -> /home/agent/.local/lib/node_modules/@google/gemini-cli/bundle/gemini.js
-  # scanned 825 file(s), 102851678 byte(s) under /home/agent/.local/lib/node_modules/@google/gemini-cli
+  # scanned 849 file(s), 125710725 byte(s) under /home/agent/.local/lib/node_modules/@google/gemini-cli
   documented GEMINI_API_KEY: present
   documented GOOGLE_API_KEY: present
   documented GOOGLE_APPLICATION_CREDENTIALS: present
@@ -105,15 +105,20 @@ strings:
   ATTR_ASPNETCORE_USER_IS_AUTHENTICATED
   AT_KEYWORDS
   AUTH
+  AUTHENTICATED
   AUTHENTICATED_EXTENDED_CARD_NOT_CONFIGURED
+  AUTHENTICATING
   AUTHOR
   AUTHORED_DEPLOYED_GROUPING
+  AUTHORITY_INTRODUCER_REGION
+  AUTHORITY_PREFIX
   AUTHORIZATION_CODE_CHALLENGE_METHOD
   AUTHORIZATION_CODE_RESPONSE_TYPE
   AUTHORIZED
   AUTHORS
   AUTH_CODE
   AUTH_ENV_VAR_WHITELIST
+  AUTH_METHODS
   AUTH_REQUIRED_MSG
   AUTH_TYPE_UNSPECIFIED
   AWS_ACCESS_KEY_ID
@@ -127,6 +132,7 @@ strings:
   BBKEYND
   BENIGN_SUBCOMMAND_TOKENS
   BINARY_INJECTION_KEY
+  BKBBFGGBUBFKKEYYBXBIKBGXBCGBR
   BKEYEQCACQ
   BLOCK_AS_IMPLICIT_KEY
   BROWSER_HOME
@@ -152,9 +158,6 @@ strings:
   CONFIGURABLE_FUNCTION_NAME
   CONFIGURABLE_LENGTH
   CONFIGURATION_NAME
-  CONFIG_ERROR_INTERACTIVE_MODE
-  CONFIG_ERROR_MODE_REQUIRED
-  CONFIG_ERROR_UNKNOWN_OPTION
   CONFIG_REGEX
   CONNECTION_TOKEN_CHARS
   CONTEXTUAL_KEYWORDS
@@ -166,6 +169,7 @@ strings:
   CRUX_API_KEY
   C_KEYWORDS
   DATA_PRODUCER_KEY
+  DATE_KEY_PATTERN
   DEBUG_AUTH
   DEFAULT_ACTIVITY_CONFIG
   DEFAULT_API_KEY_ENTRY
@@ -182,6 +186,7 @@ strings:
   DEFAULT_MIN_PRUNABLE_TOKENS_THRESHOLD
   DEFAULT_MODEL_CONFIGS
   DEFAULT_OAUTH_SCOPE
+  DEFAULT_OUTPUT_TOKEN_LIMIT
   DEFAULT_PROJECT_ID_TOKEN
   DEFAULT_TOKEN_LIFESPAN
   DEFAULT_TOKEN_LIMIT
@@ -258,21 +263,16 @@ strings:
   GIT_CONFIG_NOSYSTEM
   GIT_CONFIG_PARAMETERS
   GIT_CONFIG_SYSTEM
-  GIT_CONFIG_VALUE_
-  GIT_CONFIG_VALUE_0
-  GIT_CONFIG_VALUE_1
-  GIT_CONFIG_VALUE_2
-  GIT_CONFIG_VALUE_3
     [truncated: more than 200 lines]
 baseline-env-GEMINI_CLI_HOME:
   # /home/agent/probe-target
   d /home/agent/probe-target
   # /home/agent/.gemini
   d /home/agent/.gemini
-  f /home/agent/.gemini/projects.json.15ce677c-8aa9-4723-97ca-43dcac808700.tmp
-  f /home/agent/.gemini/projects.json.4d7b130d-159d-48d1-8b0e-3b0a9ad080b8.tmp
-  f /home/agent/.gemini/projects.json.80c0397b-9f82-48cb-8177-1ce39e43bcba.tmp
-  f /home/agent/.gemini/projects.json.82f9419b-98f1-42a3-9e77-905c68074fbe.tmp
+  f /home/agent/.gemini/projects.json.39d1468f-78e1-4971-8526-687e526a198e.tmp
+  f /home/agent/.gemini/projects.json.4c88e080-4219-4d43-b27c-d6c9ebe7a2e3.tmp
+  f /home/agent/.gemini/projects.json.5d861ff7-f8db-4240-8290-12ca1335125c.tmp
+  f /home/agent/.gemini/projects.json.680ed4ec-9a17-44d6-81ee-f7ff8d5d0f93.tmp
 delta-env-GEMINI_CLI_HOME:
   + d /home/agent/probe-target/.gemini
   + d /home/agent/probe-target/.gemini/history
