@@ -25,11 +25,11 @@ static METADATA: AdapterMetadata = AdapterMetadata {
     support: SupportLevel::Proven,
     evidence: AdapterEvidence {
         mechanism_id: "opencode-config-dir-v1",
-        verified_at: "2026-11-09",
-        upstream_version: "v2.2.6",
+        verified_at: "2026-11-30",
+        upstream_version: "v2.4.3",
         source_url: "https://opencode.ai/docs/cli/",
         notes: "the config-side service.json followed OPENCODE_CONFIG_DIR into the target while \
-                session/state data (opencode.db with -shm/-wal, shell/, opencode.log) stayed at \
+                session/state data (opencode.db with -shm/-wal, opencode.log) stayed at \
                 the default .local/share/opencode (§9 outcome 1, both repetitions); \
                 OPENCODE_CONFIG names a config file to READ and relocates none of the agent's \
                 writes, so the mechanism is the directory variable alone; the probe's launches run \
@@ -58,7 +58,7 @@ static METADATA: AdapterMetadata = AdapterMetadata {
             capability: Capability::StateIsolation,
             state: CapabilityState::NotSupported,
             basis: "measured: `+ f /home/agent/.local/share/opencode/opencode.db` (with `-shm`/\
-                    `-wal`), `+ d .../shell/...` and `opencode.log` stayed at \
+                    `-wal`) and `opencode.log` stayed at \
                     `.local/share/opencode` under both mechanisms: neither names a data directory \
                     and the strings scan contains no `OPENCODE_DATA*`/`OPENCODE_HOME` token (Q2)",
         },

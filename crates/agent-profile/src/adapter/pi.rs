@@ -26,8 +26,8 @@ static METADATA: AdapterMetadata = AdapterMetadata {
     support: SupportLevel::Proven,
     evidence: AdapterEvidence {
         mechanism_id: "pi-coding-agent-dir-v1",
-        verified_at: "2026-11-09",
-        upstream_version: "1.5.0",
+        verified_at: "2026-11-30",
+        upstream_version: "1.7.0",
         source_url: "measured",
         notes: "the baseline held auth.json and models-store.json at the default .pi/agent and the \
                 same files moved under PI_CODING_AGENT_DIR with nothing left behind — the variable \

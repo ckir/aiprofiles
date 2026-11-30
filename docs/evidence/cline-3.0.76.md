@@ -1,7 +1,7 @@
 custody: ci
-run-id: 42654070717
-run-url: https://github.com/ckir/aiprofiles/actions/runs/42654070717
-harness-commit: 96c66274332c4054bab8794f8715ccc2e33604e1
+run-id: 46489228396
+run-url: https://github.com/ckir/aiprofiles/actions/runs/46489228396
+harness-commit: dd5a3a722cbfd198ac9a91f940dab9242826d111
 ---
 install:
   npm install --global cline
@@ -14,16 +14,17 @@ exit-codes:
   behaviour-flagdir---config 0
 probe-exit: 0
 version:
-  3.0.74
-version-extracted: 3.0.74
+  3.0.76
+version-extracted: 3.0.76
 help:
   Usage: cline [options] [command] [prompt]
   
   Cline CLI - AI coding assistant in your terminal
   
   Arguments:
-    prompt                        Your prompt. Default to start in act mode with
-                                  auto-approve enabled.
+    prompt                        Your prompt. Runs in yolo mode by default; pass
+                                  --auto-approve false (or --act/--plan) to opt
+                                  out.
   
   Options:
     -V, --version                 Output the version number
@@ -33,7 +34,8 @@ help:
                                   sandboxed environments.
     --json                        Output messages as JSON instead of styled text
     --auto-approve <boolean>      Set tool auto-approval for all tools (default:
-                                  true)
+                                  true). With a prompt, false runs in act mode
+                                  instead of yolo.
     -c, --cwd <path>              Working directory
     --thinking <level>            Set reasoning effort:
                                   none|low|medium|high|xhigh. Bare --thinking uses
@@ -88,7 +90,7 @@ help:
     kanban                        Run the kanban app
 strings:
   # /home/agent/.local/bin/cline -> /home/agent/.local/lib/node_modules/cline/bin/cline
-  # scanned 26008 file(s), 507528065 byte(s) under /home/agent/.local/lib/node_modules/cline
+  # scanned 24425 file(s), 507933729 byte(s) under /home/agent/.local/lib/node_modules/cline
   documented ANTHROPIC_API_KEY: present
   documented CLINE_API_KEY: present
   documented OPENAI_API_KEY: present
@@ -97,11 +99,14 @@ strings:
   #
   # variable-shaped tokens that name a credential or a location, documented or not
   ABACUS_API_KEY
+  ABLITERATEDLLM_API_KEY
   ABLIT_KEY
   ABORT_ERRERR_ACCESS_DENIEDERR_AMBIGUOUS_ARGUMENTERR_ARG_NOT_ITERABLEERR_ASSERTIONERR_ASYNC_CALLBACKERR_ASYNC_TYPEERR_BODY_ALREADY_USEDERR_BORINGSSLERR_BROTLI_INVALID_PARAMERR_BUFFER_OUT_OF_BOUNDSERR_BUFFER_TOO_LARGEERR_CHILD_PROCESS_IPC_REQUIREDERR_CHILD_PROCESS_STDIO_MAXBUFFERERR_CLOSED_MESSAGE_PORTERR_CONSOLE_WRITABLE_STREAMERR_CONSTRUCT_CALL_INVALIDERR_CONSTRUCT_CALL_REQUIREDERR_CRYPTO_CUSTOM_ENGINE_NOT_SUPPORTEDERR_CRYPTO_ECDH_INVALID_FORMATERR_CRYPTO_ECDH_INVALID_PUBLIC_KEYERR_CRYPTO_HASH_F  [line truncated]
   ABOVE_API_KEY
   ACCESS_KEY_ID
+  ADAPTION_API_KEY
   ADDRCONFIG
+  ADZUKI_API_KEY
   AES_KEY_SETUP_FAILED
   AFTER_DOCTYPE_PUBLIC_KEYWORD
   AFTER_DOCTYPE_SYSTEM_KEYWORD
@@ -114,9 +119,12 @@ strings:
   AI21_API_KEY
   AIAND_API_KEY
   AICORE_SERVICE_KEY
+  AIGROW_API_KEY
   AIHUBMIX_API_KEY
   AIMLAPI_API_KEY
   AINETCAFE_API_KEY
+  AIPG_API_KEY
+  AISTUPIDLEVEL_API_KEY
   AIXY_API_KEY
   AI_API_KEY
   AI_GATEWAY_API_KEY
@@ -126,11 +134,10 @@ strings:
   ALIBABA_CODING_PLAN_API_KEY
   ALIBABA_TOKEN_PLAN_API_KEY
   ALLOWED_TOKEN_PATTERN
-  ALLUSERSPROFILE
   AMAZONTOKEN
   AMBIENT_API_KEY
   AMD_API_KEY
-  ANDROID_HOME
+  ANONROUTER_API_KEY
   ANTHROPIC_API_KEY
   ANTHROPIC_AUTH_TOKEN
   ANTHROPIC_AWS_API_KEY
@@ -143,6 +150,7 @@ strings:
   ANTHROPIC_PROFILE
   ANTHROPIC_WEBHOOK_SIGNING_KEY
   ANYAPI_API_KEY
+  APIKO_API_KEY
   API_KEY
   API_KEY_URL
   API_KEY_WITH_CREDENTIALS
@@ -219,11 +227,12 @@ strings:
   ATTR_PROFILE_FRAME_TYPE
   ATTR_RABBITMQ_DESTINATION_ROUTING_KEY
   ATTR_ROCKETMQ_MESSAGE_KEYS
+  AUGURE_API_KEY
   AURIKO_API_KEY
+  AUTARCHO_API_KEY
   AUTH
   AUTHCODE_EXPIRED
   AUTHENTICATE
-  AUTHENTICATED
   AUTHENTICATING
   AUTHENTICATION_ERROR_KEYWORDS
   AUTHOR
@@ -242,7 +251,6 @@ strings:
   AUTH_FAILED
   AUTH_HEADER
   AUTH_LOGGED_OUT
-  AUTH_METHODS
   AUTH_PORT
   AUTH_REFRESH_SOFT_FAILURE
   AUTH_RUN_RETRY
@@ -276,17 +284,11 @@ strings:
   BAGGAGE_KEY_PAIR_SEPARATOR
   BAILING_API_TOKEN
   BASETEN_API_KEY
-  BASIC_AUTH_HEADER_PREFIX
   BEARER_TOKEN
   BEE_API_KEY
   BERGET_API_KEY
   BLOCK_AS_IMPLICIT_KEY
   BLOCK_DIAGRAM_KEY
-  BLUECLAW_API_KEY
-  BOTHUB_API_KEY
-  BOUNDLESS_API_KEY
-  BUILDER_KEYS
-  BUN_CONFIG_DISABLE_
     [truncated: more than 200 lines]
 baseline-env-CLINE_DATA_DIR:
   # /home/agent/probe-target
@@ -326,6 +328,7 @@ container-delta:
   A /home/agent/.local/lib/node_modules/cline
   A /home/agent/.local/lib/node_modules/cline/LICENSE
   A /home/agent/.local/lib/node_modules/cline/README.md
+  A /home/agent/.local/lib/node_modules/cline/THIRD_PARTY_NOTICES.txt
   A /home/agent/.local/lib/node_modules/cline/bin
   A /home/agent/.local/lib/node_modules/cline/bin/.cline
   A /home/agent/.local/lib/node_modules/cline/bin/ca-certs.cjs
@@ -500,6 +503,7 @@ container-delta:
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/errors/as-gateway-error.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/errors/create-gateway-error.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/errors/extract-api-call-response.ts
+  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/errors/gateway-access-policy-denied-error.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/errors/gateway-authentication-error.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/errors/gateway-error.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/errors/gateway-failed-dependency-error.ts
@@ -519,6 +523,8 @@ container-delta:
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-decision-model.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-embedding-model-settings.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-embedding-model.ts
+  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-extraction-model-settings.ts
+  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-extraction-model.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-fetch-metadata.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-generation-info.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-headers.ts
@@ -526,11 +532,13 @@ container-delta:
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-image-model.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-language-model-settings.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-language-model.ts
+  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-model-catalog.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-model-entry.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-provider-metadata.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-provider-options.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-provider.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-realtime-auth.ts
+  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-realtime-model-live.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-realtime-model-settings.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-realtime-model.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-reranking-model-settings.ts
@@ -544,7 +552,10 @@ container-delta:
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-transcription-model.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-video-model-settings.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-video-model.ts
+  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/gateway-warning-schema.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/index.ts
+  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/redact-gateway-request-credentials.ts
+  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/to-gateway-state-parts.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/tool
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/tool/browserbase-fetch.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/gateway/src/tool/browserbase-search.ts
@@ -584,9 +595,13 @@ container-delta:
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/get-model-path.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/get-realtime-base-url.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-batch.ts
+  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-decision-api.ts
+  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-decision-model-options.ts
+  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-decision-model.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-embedding-model-options.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-embedding-model.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-error.ts
+  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-file-part-options.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-files.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-image-model-options.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-image-model.ts
@@ -600,17 +615,4 @@ container-delta:
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-prompt.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-provider.ts
   A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-speech-api.ts
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-speech-input.ts
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-speech-model-options.ts
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-speech-model.ts
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-supported-file-url.ts
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-tools.ts
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-video-model-options.ts
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-video-model.ts
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/google-video-settings.ts
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/index.ts
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/interactions
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/interactions/build-google-interactions-stream-transform.ts
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/interactions/cancel-google-interaction.ts
-  A /home/agent/.local/lib/node_modules/cline/node_modules/@ai-sdk/google/src/interactions/convert-google-interactions-usage.ts
     [truncated: more than 300 lines]
