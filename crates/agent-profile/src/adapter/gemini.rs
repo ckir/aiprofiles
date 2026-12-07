@@ -25,8 +25,8 @@ static METADATA: AdapterMetadata = AdapterMetadata {
     support: SupportLevel::Proven,
     evidence: AdapterEvidence {
         mechanism_id: "gemini-cli-home-v1",
-        verified_at: "2026-11-30",
-        upstream_version: "0.71.1",
+        verified_at: "2026-12-07",
+        upstream_version: "0.72.1",
         source_url: "https://geminicli.com/docs/cli/enterprise/",
         notes: "the sandbox delta moved config (projects.json) and history/tmp state into \
                 <target>/.gemini while the default location gained nothing; \

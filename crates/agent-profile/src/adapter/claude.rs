@@ -25,8 +25,8 @@ static METADATA: AdapterMetadata = AdapterMetadata {
     support: SupportLevel::Proven,
     evidence: AdapterEvidence {
         mechanism_id: "claude-config-dir-v1",
-        verified_at: "2026-11-30",
-        upstream_version: "2.1.332",
+        verified_at: "2026-12-07",
+        upstream_version: "2.1.337",
         source_url: "https://code.claude.com/docs/en/authentication",
         notes: "CLAUDE_CONFIG_DIR relocates .credentials.json and keys the macOS Keychain entry per directory; \
                 ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, CLAUDE_CODE_OAUTH_TOKEN, CLAUDE_CODE_OAUTH_REFRESH_TOKEN, \

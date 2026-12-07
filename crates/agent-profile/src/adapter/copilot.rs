@@ -25,8 +25,8 @@ static METADATA: AdapterMetadata = AdapterMetadata {
     support: SupportLevel::Experimental,
     evidence: AdapterEvidence {
         mechanism_id: "copilot-home-v1",
-        verified_at: "2026-11-30",
-        upstream_version: "1.0.117",
+        verified_at: "2026-12-07",
+        upstream_version: "1.0.122",
         source_url: "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference",
         notes: "the token is in the artefacts (`documented COPILOT_HOME: present`; help documents \
                 the `~/.copilot` default via `--log-dir`) but the behaviour delta was empty: \
@@ -35,8 +35,8 @@ static METADATA: AdapterMetadata = AdapterMetadata {
                 the runtime cache the first use extracts at `.cache/copilot` is version-keyed, \
                 not configuration or credentials (same call as opencode's `.cache` directory); \
                 `COPILOT_GITHUB_TOKEN`, `GH_TOKEN` and `GITHUB_TOKEN` are the documented \
-                credential bypass variables (strings scan: `documented GH_TOKEN: present`, \
-                `documented GITHUB_TOKEN: present`, `documented COPILOT_GITHUB_TOKEN: ABSENT`)",
+                credential bypass variables (strings scan: `documented COPILOT_GITHUB_TOKEN: present`, \
+                `documented GH_TOKEN: present`, `documented GITHUB_TOKEN: present`)",
     },
     capabilities: &[
         CapabilityClaim {
