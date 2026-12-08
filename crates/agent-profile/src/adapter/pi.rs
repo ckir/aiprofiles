@@ -26,8 +26,8 @@ static METADATA: AdapterMetadata = AdapterMetadata {
     support: SupportLevel::Proven,
     evidence: AdapterEvidence {
         mechanism_id: "pi-coding-agent-dir-v1",
-        verified_at: "2026-11-30",
-        upstream_version: "1.7.0",
+        verified_at: "2026-12-07",
+        upstream_version: "1.8.0",
         source_url: "measured",
         notes: "the baseline held auth.json and models-store.json at the default .pi/agent and the \
                 same files moved under PI_CODING_AGENT_DIR with nothing left behind — the variable \
@@ -60,10 +60,9 @@ static METADATA: AdapterMetadata = AdapterMetadata {
         CapabilityClaim {
             capability: Capability::StateIsolation,
             state: CapabilityState::Supported,
-            basis: "measured: `+ d /home/agent/probe-target/sessions` and \
-                    `+ f /home/agent/probe-target/models-store.json` — the session and \
-                    models-store partial-measure cells appeared under the mechanism, and pi wrote \
-                    plenty before it needed the network",
+            basis: "measured: `+ f /home/agent/probe-target/models-store.json` — the \
+                    models-store state file appeared under the mechanism with nothing written at \
+                    the default `.pi` (help also lists `PI_CODING_AGENT_SESSION_DIR`)",
         },
     ],
     env: &[EnvOverride { name: VAR, sensitive: false }],
