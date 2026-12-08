@@ -1,7 +1,7 @@
 custody: ci
-run-id: 46489228396
-run-url: https://github.com/ckir/aiprofiles/actions/runs/46489228396
-harness-commit: dd5a3a722cbfd198ac9a91f940dab9242826d111
+run-id: 47893534232
+run-url: https://github.com/ckir/aiprofiles/actions/runs/47893534232
+harness-commit: 0b5801b0d106438b167774ef0e3702c38e99e2f6
 ---
 install:
   npm install --global @anthropic-ai/claude-code
@@ -12,8 +12,8 @@ exit-codes:
   behaviour-env-CLAUDE_CONFIG_DIR 0
 probe-exit: 0
 version:
-  2.1.332 (Claude Code)
-version-extracted: 2.1.332
+  2.1.337 (Claude Code)
+version-extracted: 2.1.337
 help:
   Usage: claude [options] [command] [prompt]
   
@@ -218,7 +218,7 @@ help:
     [truncated: more than 200 lines]
 strings:
   # /home/agent/.local/bin/claude -> /home/agent/.local/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe
-  # scanned 11 file(s), 804861873 byte(s) under /home/agent/.local/lib/node_modules/@anthropic-ai/claude-code
+  # scanned 11 file(s), 856824874 byte(s) under /home/agent/.local/lib/node_modules/@anthropic-ai/claude-code
   documented ANTHROPIC_API_KEY: present
   documented ANTHROPIC_AUTH_TOKEN: present
   documented ANTHROPIC_PROFILE: present
@@ -241,8 +241,6 @@ strings:
   ADDRCONFIG
   AES_KEY_SETUP_FAILED
   AGENT_PROXY_AUTH_TOKEN
-  AGENT_SPAWN_KEPT_KEYS
-  AGENT_SPAWN_RESTORED_KEYS
   AGENT_TASK_META_KEY
   AGENT_VIEW_RELAUNCH_ENV_KEY
   ALLOWED_OAUTH_BASE_URLS
@@ -278,12 +276,10 @@ strings:
   ARTIFACTS_CREDENTIALPROVIDER_EXTERNAL_FEED_ENDPOINTS
   ARTIFACT_SUMMARY_RAW_KEYS
   ASDF_DATA_DIR
-  ATTR_ASPNETCORE_USER_IS_AUTHENTICATED
   AUTH
   AUTH0_
   AUTHCODE_EXPIRED
   AUTHKEY
-  AUTHL
   AUTHOR
   AUTHORED
   AUTHORITY
@@ -317,9 +313,11 @@ strings:
   AWS_DEFAULT_PROFILE
   AWS_PROFILE
   AWS_SECRET_ACCESS_KEY
+  AWS_SECURITY_TOKEN
   AWS_SESSION_TOKEN
   AWS_SHARED_CREDENTIALS_FILE
   AWS_WEB_IDENTITY_TOKEN_FILE
+  AZD_CONFIG_DIR
   AZURE_AUTHORITY_HOST
   AZURE_AUTH_LOCATION
   AZURE_CLIENT_CERTIFICATE_PASSWORD
@@ -335,7 +333,6 @@ strings:
   BAD_KEY_LENGTH
   BAD_PASSWORD_READ
   BAD_SRTP_PROTECTION_PROFILE_LIST
-  BAGGAGE_KEY_PAIR_SEPARATOR
   BCONFIGURATION
   BINSTAR_API_TOKEN
   BITBUCKET_TOKEN
@@ -345,6 +342,7 @@ strings:
   BUNDLE_CONFIG
   BUNDLE_USER_CONFIG
   BUNDLE_USER_HOME
+  BUN_CONFIG_CONNECT_ATTEMPT_DELAY_MS
   BUN_CONFIG_DISABLE_
   BUN_CONFIG_DISABLE_COPY_FILE_RANGE
   BUN_CONFIG_DNS_TIME_TO_LIVE_SECONDS
@@ -372,7 +370,6 @@ strings:
   CACHE_KEY
   CACHE_KEY_SEPARATOR
   CALLER_ASKS_KEY
-  CALLLESS_FORK_FIXED_KEYS
   CANNOT_HAVE_BOTH_PRIVKEY_AND_METHOD
   CANNOT_RECOVER_MULTI_PRIME_KEY
   CANT_CHECK_DH_KEY
@@ -387,11 +384,10 @@ strings:
   CERTIFICATE_AND_PRIVATE_KEY_MISMATCH
   CERTIFICATE_CONFIGURATION_ENV_VARIABLE
   CERTIFICATE_HAS_NO_KEYID
-  CHANNEL_ARGS_CONFIG_SELECTOR_KEY
   CHECK_MINTED_INPUT_KEYS
   CHOICE_TOKEN
+  CHROME_TAB_SITES_META_KEY
   CIAM_AUTH_URL
-  CLASSIC_ENVELOPE_KEYS
   CLAUDE_AI_AUTHORIZE_URL
   CLAUDE_AI_PROFILE_SCOPE
   CLAUDE_API_KEY
@@ -417,6 +413,10 @@ strings:
   CLAUDE_CODE_CLIENT_KEY_PASSPHRASE
   CLAUDE_CODE_CONFIG_LOCK_WAIT_MS
   CLAUDE_CODE_CONFIG_PROBE
+  CLAUDE_CODE_CONFIG_WATCH_EVENTS
+  CLAUDE_CODE_COWORK_GUEST_WRITES_CONFIG
+  CLAUDE_CODE_CUSTOM_OAUTH_URL
+  CLAUDE_CODE_DESIGN_OAUTH_CLIENT_ID
     [truncated: more than 200 lines]
 baseline-env-CLAUDE_CONFIG_DIR:
   # /home/agent/probe-target
@@ -426,7 +426,7 @@ baseline-env-CLAUDE_CONFIG_DIR:
 delta-env-CLAUDE_CONFIG_DIR:
   + d /home/agent/probe-target/backups
   + f /home/agent/probe-target/.claude.json
-  + f /home/agent/probe-target/backups/.claude.json.backup.1796064884048
+  + f /home/agent/probe-target/backups/.claude.json.backup.1796668955145
 container-delta:
   C /etc
   C /home/agent
@@ -457,43 +457,40 @@ container-delta:
   A /home/agent/.npm/_cacache
   A /home/agent/.npm/_cacache/content-v2
   A /home/agent/.npm/_cacache/content-v2/sha512
-  A /home/agent/.npm/_cacache/content-v2/sha512/02
-  A /home/agent/.npm/_cacache/content-v2/sha512/02/d1
-  A /home/agent/.npm/_cacache/content-v2/sha512/02/d1/11b60f80442fe5fa1f621762475b9a0f758d1ceb9bcb9cb897a7c3e766aa3046c9aff15b2c40e176494302ac40bf6901e1b88ca295cf8e1cee3e47b249b4
-  A /home/agent/.npm/_cacache/content-v2/sha512/28
-  A /home/agent/.npm/_cacache/content-v2/sha512/28/20
-  A /home/agent/.npm/_cacache/content-v2/sha512/28/20/bfd7762949afd88d6c5ec3e8f7e57ed5f8f78cdf10bc01d43e9b730b208d2404f7513840d31422287083118ebff75015414347b1e5b2a0eaf2f4d787f9cc
-  A /home/agent/.npm/_cacache/content-v2/sha512/35
-  A /home/agent/.npm/_cacache/content-v2/sha512/35/48
-  A /home/agent/.npm/_cacache/content-v2/sha512/35/48/db60f021d3b0295b0479f97065d0edefc3b7f11c04c5ab6c7f48d405762216465a9ad5f90acabf1ad9a523cff8e5651a53e27a475cb484ef3c82ab85c5d8
+  A /home/agent/.npm/_cacache/content-v2/sha512/26
+  A /home/agent/.npm/_cacache/content-v2/sha512/26/e1
+  A /home/agent/.npm/_cacache/content-v2/sha512/26/e1/fbc48e88cccb693866e504540c37d9005b0f561d3e4757caa48362133408d5ff9ecd74bc860124007e6d3594d0e5e6d9d170fd431e707e9beb15990e060b
+  A /home/agent/.npm/_cacache/content-v2/sha512/2a
+  A /home/agent/.npm/_cacache/content-v2/sha512/2a/4e
+  A /home/agent/.npm/_cacache/content-v2/sha512/2a/4e/912439adff7dfa28e1a0a160b4192af9d5197bf2afef7729886af82e931a86008caaca561c08ab038f336140a892c91e987f3078c2144982e0b6d8f9b490
   A /home/agent/.npm/_cacache/content-v2/sha512/38
-  A /home/agent/.npm/_cacache/content-v2/sha512/38/4e
-  A /home/agent/.npm/_cacache/content-v2/sha512/38/4e/4ed15b2d8a068c45fd63de35ac734315147ccbe005c6a5df0caade851263baffc52d93d076467c02357dea16871b2de9bfb258e40ba2c839f20e9636635d
-  A /home/agent/.npm/_cacache/content-v2/sha512/7f
-  A /home/agent/.npm/_cacache/content-v2/sha512/7f/82
-  A /home/agent/.npm/_cacache/content-v2/sha512/7f/82/56873c18bad2481d2702eff75838f5fab36f2db7b6400e1b0e8bccf0387ab97c53c4b94782861d8d31f8a74a0d06ad472463169e79b0b88740ea88accb73
-  A /home/agent/.npm/_cacache/content-v2/sha512/93
-  A /home/agent/.npm/_cacache/content-v2/sha512/93/9c
-  A /home/agent/.npm/_cacache/content-v2/sha512/93/9c/6fc8f3ac1a87e253faafcbafc43a4c770963787dcec06ee29b6633d784733f761796f3c825808242c3cea8b662f5452182bdab5c5a054ed57b4c63dc5a9f
-  A /home/agent/.npm/_cacache/content-v2/sha512/b6
-  A /home/agent/.npm/_cacache/content-v2/sha512/b6/f4
-  A /home/agent/.npm/_cacache/content-v2/sha512/b6/f4/a1e9b2ef11b77dec03c3df5027a233ab442dc099c463e51f2c17c408422b6edf1dae70e6f590a9939060f0e35923bdaf821897e992dfb0628ba4eb2bf9e9
-  A /home/agent/.npm/_cacache/content-v2/sha512/bf
-  A /home/agent/.npm/_cacache/content-v2/sha512/bf/c7
-  A /home/agent/.npm/_cacache/content-v2/sha512/bf/c7/a0e79d1cb534709412bc517179df1fa8bb44962e24ee539d60a99b853f677d298ca4d5d4abf3c879010733a868e6503f843bb63861eefebf0a1c73bc8a97
+  A /home/agent/.npm/_cacache/content-v2/sha512/38/7a
+  A /home/agent/.npm/_cacache/content-v2/sha512/38/7a/112a8480601b3bdfe013edc1cd8d9a2ae8ad2dd111833e1d0bd3557bf4cae5c6416825f65fa6b0fb6b69e85a08e8a1afd5406bb16488c01d1848c853eb71
+  A /home/agent/.npm/_cacache/content-v2/sha512/48
+  A /home/agent/.npm/_cacache/content-v2/sha512/48/04
+  A /home/agent/.npm/_cacache/content-v2/sha512/48/04/a4768beb87f7e221cea1219b7621b2a9a73c6cfaf8661a6ac5010a03f1321a54c7b60a40792d6b5ccc58c15ba4b7f0e68befada6a09d5a1d5887f8250de8
+  A /home/agent/.npm/_cacache/content-v2/sha512/59
+  A /home/agent/.npm/_cacache/content-v2/sha512/59/c7
+  A /home/agent/.npm/_cacache/content-v2/sha512/59/c7/bf0000cf552b17e2dc55b1bb5a8d0f1d1e0a94668e493fa0ec913f750541c432c9f394ee28a1d64c5e973cb2496531f21d8fab37b1de8294643a79b9ce02
+  A /home/agent/.npm/_cacache/content-v2/sha512/b0
+  A /home/agent/.npm/_cacache/content-v2/sha512/b0/44
+  A /home/agent/.npm/_cacache/content-v2/sha512/b0/44/82ecba74ec36d79d864022bd074586e17ab409e0c267eb4f0d7d2fa2ec8f90d4909457d8deed7d5242e5674f2ef5e70d503c530ba96eb169708300710ace
   A /home/agent/.npm/_cacache/content-v2/sha512/d3
-  A /home/agent/.npm/_cacache/content-v2/sha512/d3/27
-  A /home/agent/.npm/_cacache/content-v2/sha512/d3/27/31601d8f5956ba903e1aa5c8ea1ba0330c192bb560748a9de57ab5f5cf600d0326bb97907fd4a8bf237a92d37381df2cc932e40592cba36b7a763ba71e2a
-  A /home/agent/.npm/_cacache/content-v2/sha512/d7
-  A /home/agent/.npm/_cacache/content-v2/sha512/d7/43
-  A /home/agent/.npm/_cacache/content-v2/sha512/d7/43/5ddcc4489ed4b966333b08623122328c11b5620c60900d62aeace07181a96844dae861fea2601ecd939938654d67166f4b6845fa41f30c1f8dc2371ff9ed
-  A /home/agent/.npm/_cacache/content-v2/sha512/e2
-  A /home/agent/.npm/_cacache/content-v2/sha512/e2/e0
-  A /home/agent/.npm/_cacache/content-v2/sha512/e2/e0/bb4ae9dc3a088b05fbe49f2f700478ab4a972848728d8afb8b4289365f7f70a112be3a381d4fb0be5eeb219c1db7d62c6cc1c097dcdb05fe8d0ee6d788fd
+  A /home/agent/.npm/_cacache/content-v2/sha512/d3/d1
+  A /home/agent/.npm/_cacache/content-v2/sha512/d3/d1/254e614f750a6c5ce48f1e1cc49afedf28a656cbb12943f17f509f0b678a51fe81710b1fd0e8962b134d3f58bef5a56552e1b82fc7470ba87f55cbd1d259
+  A /home/agent/.npm/_cacache/content-v2/sha512/dd
+  A /home/agent/.npm/_cacache/content-v2/sha512/dd/78
+  A /home/agent/.npm/_cacache/content-v2/sha512/dd/78/2ed7419e2bb88ec0a65436a56d331b27796dba32ed1a13d6af0f71b81c0971e34e9facc9862dc506bc024e2b3f791938ac53c872eb929f1148a24add5e03
+  A /home/agent/.npm/_cacache/content-v2/sha512/f0
+  A /home/agent/.npm/_cacache/content-v2/sha512/f0/19
+  A /home/agent/.npm/_cacache/content-v2/sha512/f0/19/9ffad5be29e9e4805cf792fbd9eee2ce8c207aefd7f2dca7a2494fc5d160b5cc728f799df586d754397c0dc002a44b9c3681c0f48154ac5838ba68495d1d
+  A /home/agent/.npm/_cacache/content-v2/sha512/f7
+  A /home/agent/.npm/_cacache/content-v2/sha512/f7/c2
+  A /home/agent/.npm/_cacache/content-v2/sha512/f7/c2/fdce8eb3c086b35fc8ce8d442cbfcb9c2212f82db0207e1a8a859e40f557cb614962ffa07c68962fb5ff430fa0fa6e5464b42f120753ddabd102fa49e35d
+  A /home/agent/.npm/_cacache/content-v2/sha512/f9
+  A /home/agent/.npm/_cacache/content-v2/sha512/f9/5b
+  A /home/agent/.npm/_cacache/content-v2/sha512/f9/5b/7f0e585cbba6dc2e3e6e781b888d630264cd68b1dce8201a315feb03fb0db0b022927a1000da1656a843e476dfeaf079f0813127bf1ccd093b0071ed6ef3
   A /home/agent/.npm/_cacache/index-v5
-  A /home/agent/.npm/_cacache/index-v5/06
-  A /home/agent/.npm/_cacache/index-v5/06/9a
-  A /home/agent/.npm/_cacache/index-v5/06/9a/5044865a9954aa95fb5a47d422053bf3b259aaf97e486f1c5448bbb82ba3
   A /home/agent/.npm/_cacache/index-v5/23
   A /home/agent/.npm/_cacache/index-v5/23/c2
   A /home/agent/.npm/_cacache/index-v5/23/c2/0358876565a484d45a113827b0878c26f9e8a2569e81cee788b21977aef8
@@ -509,12 +506,15 @@ container-delta:
   A /home/agent/.npm/_cacache/index-v5/41
   A /home/agent/.npm/_cacache/index-v5/41/c5
   A /home/agent/.npm/_cacache/index-v5/41/c5/4270bf1cd1aae004ed6fee83989ac428601f4c060987660e9a1aef9d53b6
+  A /home/agent/.npm/_cacache/index-v5/52
+  A /home/agent/.npm/_cacache/index-v5/52/49
+  A /home/agent/.npm/_cacache/index-v5/52/49/aa9486ab6cf07c66794fa46ae95f71287fbd746cbc7c534e76973110008d
+  A /home/agent/.npm/_cacache/index-v5/6c
+  A /home/agent/.npm/_cacache/index-v5/6c/39
+  A /home/agent/.npm/_cacache/index-v5/6c/39/849357243376ca9b506f01652c684862e025ad14e94bbe188f527256cde8
   A /home/agent/.npm/_cacache/index-v5/82
   A /home/agent/.npm/_cacache/index-v5/82/9a
   A /home/agent/.npm/_cacache/index-v5/82/9a/9dcc9bf7a0e36536bb95629820ae36b62e6711735332256da3a94795cd29
-  A /home/agent/.npm/_cacache/index-v5/cc
-  A /home/agent/.npm/_cacache/index-v5/cc/29
-  A /home/agent/.npm/_cacache/index-v5/cc/29/c7c8910371964e3e04d21ad1ee2862ae1213d920eb560407136f50524e41
   A /home/agent/.npm/_cacache/index-v5/d3
   A /home/agent/.npm/_cacache/index-v5/d3/a4
   A /home/agent/.npm/_cacache/index-v5/d3/a4/217d21c59484f4edc85af5f0549d026c15388bad78d9ad85ac9a729297bc
@@ -526,12 +526,12 @@ container-delta:
   A /home/agent/.npm/_cacache/index-v5/e2/64/7a1d3a9a8e90ecace65e69e3b1423f117fc2325bf365c21a7d2e90f053f9
   A /home/agent/.npm/_cacache/tmp
   A /home/agent/.npm/_logs
-  A /home/agent/.npm/_logs/2026-11-30T18_54_36_500Z-debug-0.log
+  A /home/agent/.npm/_logs/2026-12-07T18_42_26_783Z-debug-0.log
   A /home/agent/.npm/_update-notifier-last-checked
   A /home/agent/probe-target
   A /home/agent/probe-target/.claude.json
   A /home/agent/probe-target/backups
-  A /home/agent/probe-target/backups/.claude.json.backup.1796064884048
+  A /home/agent/probe-target/backups/.claude.json.backup.1796668955145
   C /home/probe
   A /home/probe/.probe-out
   A /home/probe/.probe-out/after-env-CLAUDE_CONFIG_DIR.txt

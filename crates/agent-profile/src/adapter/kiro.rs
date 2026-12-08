@@ -25,8 +25,8 @@ static METADATA: AdapterMetadata = AdapterMetadata {
     support: SupportLevel::Proven,
     evidence: AdapterEvidence {
         mechanism_id: "kiro-home-v1",
-        verified_at: "2026-11-30",
-        upstream_version: "3.8.0",
+        verified_at: "2026-12-07",
+        upstream_version: "3.8.2",
         source_url: "https://kiro.dev/cli/",
         notes: "the settings subsystem obeyed the variable — `+ f \
                 /home/agent/probe-target/settings/cli.json` at the target against an \

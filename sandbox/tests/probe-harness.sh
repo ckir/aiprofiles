@@ -1681,7 +1681,7 @@ echo 'GitHub Copilot CLI 1.0.108.'" ;;
     run_staged "PROBE_COPILOT_BACKOFF='0 0 0'
 $copilot_block"
     retry_rows=$(grep -c '^install-retry ' "$PROBE_OUT_DIR/steps" 2>/dev/null || true)
-    npm_runs=$(wc -l < "$PROBE_OUT_DIR/bin/npm-calls" 2>/dev/null || echo 0)
+    npm_runs=$(cat "$PROBE_OUT_DIR/bin/npm-calls" 2>/dev/null | wc -l || echo 0)
     npm_runs=$(printf '%s' "$npm_runs" | tr -d ' ')
 }
 

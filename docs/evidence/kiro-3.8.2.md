@@ -1,7 +1,7 @@
 custody: ci
-run-id: 46489228396
-run-url: https://github.com/ckir/aiprofiles/actions/runs/46489228396
-harness-commit: dd5a3a722cbfd198ac9a91f940dab9242826d111
+run-id: 47893534232
+run-url: https://github.com/ckir/aiprofiles/actions/runs/47893534232
+harness-commit: 0b5801b0d106438b167774ef0e3702c38e99e2f6
 ---
 install:
   sh -c curl -fsSL 'https://cli.kiro.dev/install' | bash
@@ -12,8 +12,8 @@ exit-codes:
   behaviour-env-KIRO_HOME 0
 probe-exit: 0
 version:
-  kiro-cli 3.8.0
-version-extracted: 3.8.0
+  kiro-cli 3.8.2
+version-extracted: 3.8.2
 help:
   
   Usage: kiro-cli [OPTIONS] [COMMAND]
@@ -53,7 +53,7 @@ help:
     -V, --version                 Print version
 strings:
   # /home/agent/.local/bin/kiro-cli -> /home/agent/.local/bin/kiro-cli
-  # scanned 1 file(s), 217884744 byte(s) under /home/agent/.local/bin
+  # scanned 1 file(s), 217932872 byte(s) under /home/agent/.local/bin
   documented KIRO_API_KEY: present
   documented KIRO_HOME: present
   documented AWS_ACCESS_KEY_ID: present
@@ -74,7 +74,7 @@ strings:
   AWS_CONTAINER_CREDENTIALS_RELATIVE_URIAWS_CONTAINER_CREDENTIALS_FULL_URI
   AWS_IGNORE_CONFIGURED_ENDPOINT_URLS
   AWS_PROFILE
-  AWS_WEB_IDENTITY_TOKEN_FILEAWS_ROLE_ARNAWS_ROLE_SESSION_NAMEAWS_ROLE_ARN
+  AWS_WEB_IDENTITY_TOKEN_FILEAWS_ROLE_ARNAWS_ROLE_SESSION_NAME
   CLIENT_EARLY_TRAFFIC_SECRETCLIENT_HANDSHAKE_TRAFFIC_SECRETSERVER_HANDSHAKE_TRAFFIC_SECRETCLIENT_TRAFFIC_SECRET_0SERVER_TRAFFIC_SECRET_0EXPORTER_SECRET
   COMPACTION_REQUIRED_FOR_MODEL_HANDOFFMAX_TOKENSMODEL_CONTEXT_WINDOW_EXCEEDEDPAUSE_TURNUNKNOWNBIOCYBERFRONTIER_LLMREASONING_EXTRACTION
   CONFIG
@@ -101,13 +101,14 @@ strings:
   HOMEBREW_PREFIXHOMEBREW_CASKROOM
   HOMEPATH
   HOME_EXPANSION_FAILURE_WARNING
+  KEY4
   KEY7
   KEYCERTIFICATE
-  KEYE
   KEYEC
   KEYL
   KEYPRIVATE
   KEYRSA
+  KEYV
   KEYVALUED
   KEY_SENTVAL
   KIRO_AGENT_CONFIG_DIR
