@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3](https://github.com/ckir/aiprofiles/compare/v0.1.2...v0.1.3) - 2026-12-09
+
+### Fixed
+
+- *(scripts)* make the storage reset report gh failures ([#83](https://github.com/ckir/aiprofiles/pull/83))
+- *(sandbox)* retry copilot's install when npm skipped its platform package
+
+### Other
+
+- *(deps)* bump clap to 4.6.10, serde_json to 1.0.157 and windows-sys to 0.101.0
+- *(evidence)* refresh the stale agent transcripts
+
 ## [0.1.2](https://github.com/ckir/aiprofiles/compare/v0.1.1...v0.1.2) - 2026-10-28
 
 ### Refactoring
