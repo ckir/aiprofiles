@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - *(scripts)* make the storage reset report gh failures ([#83](https://github.com/ckir/aiprofiles/pull/83))
 - *(sandbox)* retry copilot's install when npm skipped its platform package
+- *(sandbox)* suppress the stderr warning when the npm-calls file is missing ([#93](https://github.com/ckir/aiprofiles/pull/93))
 
 ### Other
 
