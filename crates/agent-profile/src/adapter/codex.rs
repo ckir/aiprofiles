@@ -30,7 +30,7 @@ static METADATA: AdapterMetadata = AdapterMetadata {
     evidence: AdapterEvidence {
         mechanism_id: "codex-home-v1",
         verified_at: "2026-12-07",
-        upstream_version: "0.174.0",
+        upstream_version: "0.177.4",
         source_url: "measured",
         notes: "codex --help: -p/--profile layers $CODEX_HOME/<name>.config.toml; binary strings OPENAI_API_KEY, \
                 CODEX_API_KEY, CODEX_ACCESS_TOKEN, CODEX_SQLITE_HOME; CODEX_HOME semantics per the Codex CLI \
