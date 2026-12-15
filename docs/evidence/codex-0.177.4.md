@@ -1,7 +1,7 @@
 custody: ci
-run-id: 47893534232
-run-url: https://github.com/ckir/aiprofiles/actions/runs/47893534232
-harness-commit: 0b5801b0d106438b167774ef0e3702c38e99e2f6
+run-id: 49457167905
+run-url: https://github.com/ckir/aiprofiles/actions/runs/49457167905
+harness-commit: 0c4810806d08d99ee98258de19e0de78d0139bce
 ---
 install:
   npm install --global @openai/codex
@@ -12,8 +12,8 @@ exit-codes:
   behaviour-env-CODEX_HOME 0
 probe-exit: 0
 version:
-  codex-cli 0.174.0
-version-extracted: 0.174.0
+  codex-cli 0.177.4
+version-extracted: 0.177.4
 help:
   Codex CLI
   
@@ -37,8 +37,6 @@ help:
     doctor            Diagnose local Codex installation, config, auth, and runtime health
     sandbox           Run commands within a Codex-provided sandbox
     debug             Debugging tools
-    apply             Apply the latest diff produced by Codex agent as a `git apply` to your local
-                      working tree [aliases: a]
     resume            Resume a previous interactive session (picker by default; use --last to continue
                       the most recent)
     queue             Queue a message for an existing session
@@ -49,7 +47,6 @@ help:
     unarchive         Unarchive a saved session by id or session name
     fork              Fork a previous interactive session (picker by default; use --last to fork the
                       most recent)
-    cloud             [EXPERIMENTAL] Browse tasks from Codex Cloud and apply changes locally
     exec-server       [EXPERIMENTAL] Run the standalone exec-server service
     features          Inspect feature flags
     help              Print this message or the help of the given subcommand(s)
@@ -60,18 +57,16 @@ help:
   
   Options:
     -c, --config <key=value>
-            Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`.
-            Use a dotted path (`foo.bar.baz`) to override nested values. The `value` portion is parsed
-            as TOML. If it fails to parse as TOML, the raw string is used as a literal.
+            Deprecated. Override a legacy configuration key.
             
-            Examples: - `-c model="o3"` - `-c 'sandbox_permissions=["disk-full-read-access"]'` - `-c
-            shell_environment_policy.inherit=all`
+            Prefer a dedicated flag or set the key in `config.toml`. Use dotted paths for nested keys.
+            Values are parsed as TOML or, if parsing fails, as literal strings.
   
         --enable <FEATURE>
-            Enable a feature (repeatable). Equivalent to `-c features.<name>=true`
+            Enable a feature (repeatable)
   
         --disable <FEATURE>
-            Disable a feature (repeatable). Equivalent to `-c features.<name>=false`
+            Disable a feature (repeatable)
   
         --remote <ADDR>
             Connect the TUI to a remote app server endpoint.
@@ -114,7 +109,9 @@ help:
             [possible values: read-only, workspace-write, danger-full-access]
   
         --approve-for-me
-            Route approval requests through automatic review using the workspace-write sandbox
+            Route approval requests through automatic review using the workspace-write sandbox.
+            Applies to the initial conversation only. With `codex agents`, applies throughout the
+            session.
   
         --dangerously-bypass-approvals-and-sandbox
             Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY
@@ -160,7 +157,7 @@ help:
             Print version
 strings:
   # /home/agent/.local/bin/codex -> /home/agent/.local/lib/node_modules/@openai/codex/bin/codex.js
-  # scanned 48 file(s), 409561609 byte(s) under /home/agent/.local/lib/node_modules/@openai/codex
+  # scanned 48 file(s), 419489284 byte(s) under /home/agent/.local/lib/node_modules/@openai/codex
   documented OPENAI_API_KEY: present
   documented OPENAI_BASE_URL: present
   documented CODEX_API_KEY: present
@@ -184,21 +181,20 @@ strings:
   API_KEYH3O
   API_KEYL1
   API_KEYM1
+  AP_TLSUSE_SRTPGH_TOKEN
   ATA_HOMEH
   AUTH
   AUTH1
-  AUTHCODE_EXPIREDO
   AUTHORITY
   AUTHORITY1
   AUTHORITY_INFO_ACCESS
   AUTHORITY_KEYID
   AUTHORS
-  AWS_ACCESS_KEY_IDAWS_SECRET_ACCESS_KEYAWS_SESSION_TOKENAWS_ACCOUNT_IDE
+  AWS_ACCESS_KEY_IDAWS_SECRET_ACCESS_KEYAWS_SESSION_TOKENAWS_ACCOUNT_ID
   AWS_ACCESS_KEY_ISUPPORTED_GROUPS
   AWS_AUTH_SCHEME_PREFERENCEAWS_ACCOUNT_ID_ENDPOINT_MODEAWS_DISABLE_REQUEST_COMPRESSIONAWS_IGNORE_CONFIGURED_ENDPOINT_URLS
   AWS_BEARER_TOKEN_BEDROCK
   AWS_BEARER_TOKEN_BEDROCKN
-  AWS_CA_BUNDLEAWS_SECURITY_TOKEN
   AWS_CONFIG_FILEAWS_SHARED_CREDENTIALS_FILE
   AWS_CONTAINER_AUTHORIZATION_TOKEN_FILEAWS_CONTAINER_AUTHORIZATION_TOKENECS
   AWS_CONTAINER_CREDENTIALS_RELATIVE_URIAWS_CONTAINER_CREDENTIALS_FULL_URI
@@ -211,6 +207,7 @@ strings:
   BCONFIGURATION
   BEARER_TOKEN_ENV_VARO
   BRIPGREP_CONFIG_PATH
+  CCCCCCCCCCCCCCCCAUTHCODE_EXPIREDT
   CHATGPT_TOKEN_STDINR
   CHE_HOMEH
   CLIENT_EARLY_TRAFFIC_SECRET
@@ -219,23 +216,26 @@ strings:
   CLIENT_SECRETOA
   CLIENT_TRAFFIC_SECRET_0
   CLIENT_TRAFFIC_SECRET_N
+  CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILEDENO_CERTCODEX_NETWORK_PROXY_BROKERED_CREDENTIALS
   CODEX_ACCESS_TOKEN
   CODEX_AGENT_IDENTITY_AUTHAPI_BASE_URL
+  CODEX_API_KEY
   CODEX_API_KEYCODEX_ACCESS_TOKEN
+  CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGSCODEX_PERMISSION_PROFILE
   CODEX_AUTH
   CODEX_AUTHA
-  CODEX_AUTHAPI_BASE_URLBEGIN
+  CODEX_AUTHAPI_BASE_URLSELECT
   CODEX_CONNECTORS_TOKENAZURE_CLIENT_SECRETAZURE_FEDERATED_TOKEN_FILE
-  CODEX_EXEC_SERVER_NOISE_REGISTRY_URLCODEX_EXEC_SERVER_NOISE_ENVIRONMENT_IDCODEX_EXEC_SERVER_NOISE_AUTH_TOKENCODEX_EXEC_SERVER_NOISE_CHATGPT_ACCOUNT_IDCODEX_EXEC_SERVER_EXIT_ON_STDIN_CLOSE
+  CODEX_EXEC_SERVER_EXIT_ON_STDIN_CLOSE__CODEX_SHELL_SNAPSHOT_CONFIGURED_
+  CODEX_EXEC_SERVER_NOISE_REGISTRY_URLCODEX_EXEC_SERVER_NOISE_ENVIRONMENT_IDCODEX_EXEC_SERVER_NOISE_AUTH_TOKENCODEX_EXEC_SERVER_NOISE_CHATGPT_ACCOUNT_ID
   CODEX_GITHUB_PERSONAL_ACCESS_TOKEN
-  CODEX_GUARDIAN_DECISIONS_API_KEYCODEX_REFRESH_TOKEN_URL_OVERRIDETLS_DHE_RSA_WITH_AES_128_CBC_RMDTLS_DHE_RSA_WITH_AES_256_CBC_RMD
+  CODEX_GUARDIAN_DECISIONS_API_KEY
   CODEX_HOME
   CODEX_NETWORK_PROXY_CREDENTIAL_BROKER_ACTIVE
+  CODEX_REFRESH_TOKEN_URL_OVERRIDETLS_DHE_RSA_WITH_AES_128_CBC_RMDTLS_DHE_RSA_WITH_AES_256_CBC_RMD
   CODEX_REVOKE_TOKEN_URL_OVERRIDE
-  CODEX_SHELL_SNAPSHOT_CONFIGURED_
-  CODEX_SNAPSHOT_OVERRIDECODEX_NETWORK_PROXY_BROKERED_CREDENTIALSCODEX_NETWORK_ALLOW_LOCAL_BINDINGCODEX_NETWORK_PROXY_ATTRIBUTIONELECTRON_GET_USE_PROXYNODE_USE_ENV_PROXYYARN_HTTP_PROXY
   CODEX_SQLITE_HOME
-  CODEX_VERSIONCODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGSCODEX_PERMISSION_PROFILE
+  CODEX_TUI_DISABLE_KEYBOARD_ENHANCEMENT
   CONFIG
   CONFIGURATION
   CONFIG_PROFILEL
@@ -245,8 +245,7 @@ strings:
   CONNECTION_REFUSEDSTREAM_LIMIT_ERRORSTREAM_STATE_ERRORFRAME_ENCODING_ERRORTRANSPORT_PARAMETER_ERRORCONNECTION_ID_LIMIT_ERRORPROTOCOL_VIOLATIONINVALID_TOKENAPPLICATION_ERRORCRYPTO_BUFFER_EXCEEDEDAEAD_LIMIT_REACHEDNO_VIABLE_PATH
   CREDENTIALS_FILEE
   DEFAULT_FOREIGN_KEYS
-  DEFAULT_MAX_INPUT_TOKENS
-  DEFAULT_PROFILE
+  DEFAULT_PROFILENPM_CONFIG_CAFIL
   DH_PUBKEY
   DSA_PUBKEY
   EARLY_EXPORTER_SECRET
@@ -262,7 +261,7 @@ strings:
   ED25519_PUBKEY
   ED448_PUBKEY
   ENCODER_SETTINGSDUCTION_DESIGNERER
-  ENTERPRISE_TOKEN
+  ENTERPRISE_TOKENP
   ENUM_KEYS_CACHE_TYPE
   EPERMENOENTESRCHEINTREIOENXIOE2BIGENOEXECEBADFECHILDEAGAINENOMEMEACCESEFAULTENOTBLKEBUSYEEXISTEXDEVENODEVENOTDIREISDIREINVALENFILEEMFILEENOTTYETXTBSYEFBIGENOSPCESPIPEEROFSEMLINKEPIPEERANGEEDEADLKENAMETOOLONGENOLCKENOSYSENOTEMPTYELOOPENOMSGEIDRMECHRNGEL3HLTEL3RSTELNRNGEUNATCHENOCSIEL2HLTEBADEEBADREXFULLENOANOEBADRQCEBADSLTEBFONTENOSTRENODATAETIMEENOSRENONETENOPKGEREMOTEENOLINKESRMNTECOMMEPROTOEMULTIHOPEDOTDOTEBADMSGEOVERFLOWEBADFDEREMCHGELIBACCELIBBADELIBSCNELIBMAXEILSEQEUSERSEDESTADDRREQEPROTOTY  [line truncated]
   EVP_MAX_KEY_LENGTH
@@ -281,7 +280,6 @@ strings:
   FIG_HOMEL3B
   GHOSTTY_RESOURCES_DIRWEZTERM_VERSIONITERM_PROFILEITERM_PROFILE_NAMEKITTY_WINDOW_IDKONSOLE_VERSIONGNOME_TERMINAL_SCREENA
   GH_TOKEN
-  GH_TOKENC
   GH_TOKENH9
   GIO_USE_POWER_PROFILE_MONITOR
   GITHUB_TOKEN
@@ -358,7 +356,6 @@ strings:
   G_IO_ERROR_PROXY_NEED_AUTH
   G_IS_CREDENTIALS
   G_IS_DBUS_AUTH_MECHANISM
-  G_IS_DBUS_AUTH_MECHANISM_ANON
     [truncated: more than 200 lines]
 baseline-env-CODEX_HOME:
   # /home/agent/probe-target
@@ -367,19 +364,19 @@ baseline-env-CODEX_HOME:
   d /home/agent/.codex
   d /home/agent/.codex/tmp
   d /home/agent/.codex/tmp/arg0-linux
-  d /home/agent/.codex/tmp/arg0-linux/codex-arg0ksl0tE
-  f /home/agent/.codex/tmp/arg0-linux/codex-arg0ksl0tE/.lock
-  l /home/agent/.codex/tmp/arg0-linux/codex-arg0ksl0tE/apply_patch
-  l /home/agent/.codex/tmp/arg0-linux/codex-arg0ksl0tE/applypatch
-  l /home/agent/.codex/tmp/arg0-linux/codex-arg0ksl0tE/codex-linux-sandbox
+  d /home/agent/.codex/tmp/arg0-linux/codex-arg0wbd2p7
+  f /home/agent/.codex/tmp/arg0-linux/codex-arg0wbd2p7/.lock
+  l /home/agent/.codex/tmp/arg0-linux/codex-arg0wbd2p7/apply_patch
+  l /home/agent/.codex/tmp/arg0-linux/codex-arg0wbd2p7/applypatch
+  l /home/agent/.codex/tmp/arg0-linux/codex-arg0wbd2p7/codex-linux-sandbox
 delta-env-CODEX_HOME:
   + d /home/agent/probe-target/tmp
   + d /home/agent/probe-target/tmp/arg0-linux
-  + d /home/agent/probe-target/tmp/arg0-linux/codex-arg0a4guRK
-  + f /home/agent/probe-target/tmp/arg0-linux/codex-arg0a4guRK/.lock
-  + l /home/agent/probe-target/tmp/arg0-linux/codex-arg0a4guRK/apply_patch
-  + l /home/agent/probe-target/tmp/arg0-linux/codex-arg0a4guRK/applypatch
-  + l /home/agent/probe-target/tmp/arg0-linux/codex-arg0a4guRK/codex-linux-sandbox
+  + d /home/agent/probe-target/tmp/arg0-linux/codex-arg0Tb3x9Z
+  + f /home/agent/probe-target/tmp/arg0-linux/codex-arg0Tb3x9Z/.lock
+  + l /home/agent/probe-target/tmp/arg0-linux/codex-arg0Tb3x9Z/apply_patch
+  + l /home/agent/probe-target/tmp/arg0-linux/codex-arg0Tb3x9Z/applypatch
+  + l /home/agent/probe-target/tmp/arg0-linux/codex-arg0Tb3x9Z/codex-linux-sandbox
 container-delta:
   C /etc
   C /home/agent
@@ -387,11 +384,11 @@ container-delta:
   A /home/agent/.codex
   A /home/agent/.codex/tmp
   A /home/agent/.codex/tmp/arg0-linux
-  A /home/agent/.codex/tmp/arg0-linux/codex-arg0ksl0tE
-  A /home/agent/.codex/tmp/arg0-linux/codex-arg0ksl0tE/.lock
-  A /home/agent/.codex/tmp/arg0-linux/codex-arg0ksl0tE/apply_patch
-  A /home/agent/.codex/tmp/arg0-linux/codex-arg0ksl0tE/applypatch
-  A /home/agent/.codex/tmp/arg0-linux/codex-arg0ksl0tE/codex-linux-sandbox
+  A /home/agent/.codex/tmp/arg0-linux/codex-arg0wbd2p7
+  A /home/agent/.codex/tmp/arg0-linux/codex-arg0wbd2p7/.lock
+  A /home/agent/.codex/tmp/arg0-linux/codex-arg0wbd2p7/apply_patch
+  A /home/agent/.codex/tmp/arg0-linux/codex-arg0wbd2p7/applypatch
+  A /home/agent/.codex/tmp/arg0-linux/codex-arg0wbd2p7/codex-linux-sandbox
   A /home/agent/.local
   A /home/agent/.local/bin
   A /home/agent/.local/bin/codex
@@ -465,37 +462,37 @@ container-delta:
   A /home/agent/.npm/_cacache
   A /home/agent/.npm/_cacache/content-v2
   A /home/agent/.npm/_cacache/content-v2/sha512
-  A /home/agent/.npm/_cacache/content-v2/sha512/40
-  A /home/agent/.npm/_cacache/content-v2/sha512/40/b9
-  A /home/agent/.npm/_cacache/content-v2/sha512/40/b9/07f8a95e3057e4119a55a237616c992348aa558b4d421eee3728cf1a790fe9adba7eeaad75f3872cd3ad6415176949523de319ca1bce7e8957d7023d0bf1
-  A /home/agent/.npm/_cacache/content-v2/sha512/94
-  A /home/agent/.npm/_cacache/content-v2/sha512/94/f3
-  A /home/agent/.npm/_cacache/content-v2/sha512/94/f3/9350f9fdebcf0eb57b2d91f61b965cd3aef3a375040ee67e99f64ebe1fa4781bc627e9920950b0650e80c2126664424461241d1ea214f68bb3e38d88f14d
-  A /home/agent/.npm/_cacache/content-v2/sha512/eb
-  A /home/agent/.npm/_cacache/content-v2/sha512/eb/31
-  A /home/agent/.npm/_cacache/content-v2/sha512/eb/31/1e2189e12ff162345451aece840b2264a0f4791a0691ecb79f0988a96597c70205ab6e8e31b37079a353522434a78a099da2562c77aed46d60909b43b5b5
+  A /home/agent/.npm/_cacache/content-v2/sha512/0d
+  A /home/agent/.npm/_cacache/content-v2/sha512/0d/1b
+  A /home/agent/.npm/_cacache/content-v2/sha512/0d/1b/c20aa46de24ac3013cb17046151c79e20ac846912943380c995e9d003ded72f45dd91650e734a6529c656d41550f86347f879b7819e4fc8c2a7f9149df17
+  A /home/agent/.npm/_cacache/content-v2/sha512/95
+  A /home/agent/.npm/_cacache/content-v2/sha512/95/fa
+  A /home/agent/.npm/_cacache/content-v2/sha512/95/fa/206d85fdb833c0c416c8b15c7545b918ab09a2dc8afc12d6393bfc9cdc2dbf970d30153f7580dc61e763efde30329958c6ebbb79c41c96126b37217eeba7
+  A /home/agent/.npm/_cacache/content-v2/sha512/dd
+  A /home/agent/.npm/_cacache/content-v2/sha512/dd/ca
+  A /home/agent/.npm/_cacache/content-v2/sha512/dd/ca/7c7f09039e69431d8913c8ad5871557762f36b8483f7e407b94d920d02ecc4544b84b039c939adfda81b0d0c1b6e4056e29af31494b79c1e437dd91a18b6
   A /home/agent/.npm/_cacache/index-v5
-  A /home/agent/.npm/_cacache/index-v5/44
-  A /home/agent/.npm/_cacache/index-v5/44/a3
-  A /home/agent/.npm/_cacache/index-v5/44/a3/cc10870cb7d0b8b08c520911888b8bc7b1b3f3eb1f8082fa1ab0ba4c7199
-  A /home/agent/.npm/_cacache/index-v5/b1
-  A /home/agent/.npm/_cacache/index-v5/b1/f4
-  A /home/agent/.npm/_cacache/index-v5/b1/f4/2f219e5dbedd05c3be3b75104dc148240e0e8694939d3257689eeac7310a
+  A /home/agent/.npm/_cacache/index-v5/2d
+  A /home/agent/.npm/_cacache/index-v5/2d/8e
+  A /home/agent/.npm/_cacache/index-v5/2d/8e/16c8e76f5e96bc250afa002a33edd096e04d66ac3a46325591fbcfc3d35f
+  A /home/agent/.npm/_cacache/index-v5/3c
+  A /home/agent/.npm/_cacache/index-v5/3c/9d
+  A /home/agent/.npm/_cacache/index-v5/3c/9d/2586669fa8c1df263cee65c0f9a55b57e88652872c126085d2f5f7780c3b
   A /home/agent/.npm/_cacache/index-v5/f5
   A /home/agent/.npm/_cacache/index-v5/f5/dc
   A /home/agent/.npm/_cacache/index-v5/f5/dc/c4e113933dc9336af5ff67031ccabd30b60538026ed131d00e2087f9fd8a
   A /home/agent/.npm/_cacache/tmp
   A /home/agent/.npm/_logs
-  A /home/agent/.npm/_logs/2026-12-07T18_42_27_557Z-debug-0.log
+  A /home/agent/.npm/_logs/2026-12-15T03_43_58_372Z-debug-0.log
   A /home/agent/.npm/_update-notifier-last-checked
   A /home/agent/probe-target
   A /home/agent/probe-target/tmp
   A /home/agent/probe-target/tmp/arg0-linux
-  A /home/agent/probe-target/tmp/arg0-linux/codex-arg0a4guRK
-  A /home/agent/probe-target/tmp/arg0-linux/codex-arg0a4guRK/.lock
-  A /home/agent/probe-target/tmp/arg0-linux/codex-arg0a4guRK/apply_patch
-  A /home/agent/probe-target/tmp/arg0-linux/codex-arg0a4guRK/applypatch
-  A /home/agent/probe-target/tmp/arg0-linux/codex-arg0a4guRK/codex-linux-sandbox
+  A /home/agent/probe-target/tmp/arg0-linux/codex-arg0Tb3x9Z
+  A /home/agent/probe-target/tmp/arg0-linux/codex-arg0Tb3x9Z/.lock
+  A /home/agent/probe-target/tmp/arg0-linux/codex-arg0Tb3x9Z/apply_patch
+  A /home/agent/probe-target/tmp/arg0-linux/codex-arg0Tb3x9Z/applypatch
+  A /home/agent/probe-target/tmp/arg0-linux/codex-arg0Tb3x9Z/codex-linux-sandbox
   C /home/probe
   A /home/probe/.probe-out
   A /home/probe/.probe-out/after-env-CODEX_HOME.txt
