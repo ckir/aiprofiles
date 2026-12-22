@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4](https://github.com/ckir/aiprofiles/compare/v0.1.3...v0.1.4) - 2026-12-22
+
+### Other
+
+- *(evidence)* refresh eight stale agent transcripts ([#99](https://github.com/ckir/aiprofiles/pull/99))
+
 ## [0.1.3](https://github.com/ckir/aiprofiles/compare/v0.1.2...v0.1.3) - 2026-12-09
 
 ### Fixed
