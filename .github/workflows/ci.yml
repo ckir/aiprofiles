@@ -109,6 +109,17 @@ jobs:
           persist-credentials: false
       - run: sh scripts/tests/release-finalize.sh
 
+  release-preflight-tests:
+    # The script that verifies the git tag and GitHub release exist before release.yml starts the build
+    # matrix, and its tests, the same command `just release-preflight-tests` runs.
+    name: Release preflight script
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sh scripts/tests/release-preflight.sh
+
   site-check:
     # The landing page against the release matrix in release.yml and the committed demo capture, and the
     # gate's own tests, the same two commands `just site-check` runs.

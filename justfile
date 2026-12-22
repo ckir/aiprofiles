@@ -72,6 +72,10 @@ action-pins:
 release-finalize-tests:
     sh scripts/tests/release-finalize.sh
 
+# The preflight script that guards release.yml against missing tags or releases, and its tests.
+release-preflight-tests:
+    sh scripts/tests/release-preflight.sh
+
 # Gates the landing page against the release matrix and the demo capture, and the gate's own tests.
 site-check:
     sh scripts/check-site.sh
@@ -119,7 +123,7 @@ doc-check:
 # because CI runs the same command. One caveat it cannot fix: `shellcheck` is whatever version is on the
 # machine, and `ubuntu-latest`'s is older than a current local install. The older one reports SC2317 where
 # the newer reports SC2329, so a file can pass here and fail there; `sandbox/run.sh` carries both codes.
-check: fmt-check clippy typos license-check shellcheck deny-offline line-citations action-pins release-finalize-tests site-check evidence-staleness-tests test probe-tests tools-doc-check doc-check
+check: fmt-check clippy typos license-check shellcheck deny-offline line-citations action-pins release-finalize-tests release-preflight-tests site-check evidence-staleness-tests test probe-tests tools-doc-check doc-check
 
 # Background watcher
 watch:

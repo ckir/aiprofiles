@@ -117,6 +117,6 @@ compensating guard — check it before "adding a missing test" for one of them.
 ## Commits and releases
 
 Conventional Commits; PRs are squash-merged and the **PR title** becomes the commit (a required check
-enforces it). release-plz opens a release PR only for `feat`/`fix`/`perf`/`refactor` commits that touch
-files under `crates/agent-profile/` — changes only to `Cargo.lock` or root files never trigger a release.
-Nobody releases locally.
+enforces it). release-plz opens a release PR only for `feat`/`fix`/`perf`/`refactor`/`chore(evidence)` commits
+that touch files under `crates/agent-profile/` — changes only to `Cargo.lock` or root files never trigger a
+release. Nobody releases locally.

@@ -239,8 +239,8 @@ For security issues, do **not** open a public issue; see [SECURITY.md](SECURITY.
 Releases are automated with [release-plz](https://release-plz.dev) (`release-plz.toml`,
 `.github/workflows/release-plz.yml`); nobody runs a release command locally.
 
-1. Every push to `main` with a `feat`, `fix`, `perf` or `refactor` commit that changes files under
-   `crates/agent-profile/` opens or updates a release PR titled `chore: release vX.Y.Z`, which bumps the
+1. Every push to `main` with a `feat`, `fix`, `perf`, `refactor` or `chore(evidence)` commit that changes
+   files under `crates/agent-profile/` opens or updates a release PR titled `chore: release vX.Y.Z`, which bumps the
    workspace version and updates `crates/agent-profile/CHANGELOG.md`. Commits that touch only files outside
    the crate, including `Cargo.lock` and the root `Cargo.toml`, never open one; to ship such a change (for
    example a security bump of a dependency), follow it with a `fix:` PR that changes a file under

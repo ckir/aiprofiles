@@ -36,8 +36,32 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  preflight:
+    name: Verify tag and release
+    runs-on: ubuntu-latest
+    # `contents: write` so `gh release view` can see draft releases (`git_release_draft = true` in
+    # release-plz.toml); GitHub hides draft releases from tokens without push access.
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      # Check out the ref running this workflow (not `inputs.tag`, which may not exist yet) so
+      # scripts/release-preflight.sh can verify both the git tag and the GitHub release up front.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check tag and release exist
+        run: |
+          sh scripts/release-preflight.sh "$TAG" "$GITHUB_REPOSITORY" || {
+            echo "::error::release preflight failed for tag '$TAG' (see step log above)"
+            exit 1
+          }
+
   build:
     name: ${{ matrix.target }}
+    needs: preflight
     runs-on: ${{ matrix.runner }}
     # The legs only upload assets; the top-level `actions: write` is for `finalize` alone.
     permissions:
