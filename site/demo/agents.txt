@@ -2,7 +2,7 @@ agent:        claude
 executable:   /home/probe/.local/bin/claude (PATH)
 mechanism:    environment variable CLAUDE_CONFIG_DIR
 support:      proven
-version:      2.1.347 (verified 2026-12-15)
+version:      2.1.358 (verified 2026-12-30)
 isolation:    config: supported
                 cited: user settings live in the config directory; project .claude/settings*.json and .mcp.json still layer on top
               credentials: conditional
@@ -14,7 +14,7 @@ agent:        codex
 executable:   /home/probe/.local/bin/codex (PATH)
 mechanism:    environment variable CODEX_HOME
 support:      proven
-version:      0.177.4 (verified 2026-12-15)
+version:      0.180.0 (verified 2026-12-30)
 isolation:    config: supported
                 cited: config.toml and <name>.config.toml live in CODEX_HOME; project-level configuration layering is not measured
               credentials: conditional
@@ -38,7 +38,7 @@ agent:        gemini
 executable:   not found on PATH
 mechanism:    environment variable GEMINI_CLI_HOME
 support:      proven
-version:      0.73.0 (verified 2026-12-15)
+version:      0.74.1 (verified 2026-12-30)
 isolation:    config: supported
                 measured: `+ d /home/agent/probe-target/.gemini` and `+ f /home/agent/probe-target/.gemini/projects.json` — the variable moved the configuration inside the target, nested one level as the agent creates `.gemini` itself
               credentials: unknown
@@ -50,7 +50,7 @@ agent:        copilot
 executable:   not found on PATH
 mechanism:    environment variable COPILOT_HOME
 support:      experimental
-version:      1.0.126 (verified 2026-12-15)
+version:      1.0.129 (verified 2026-12-30)
 isolation:    config: unknown
                 unmeasured: `delta-env-COPILOT_HOME: (no change: nothing was created, moved or removed at the watched locations)` while the default `~/.copilot` was `(absent)` (§9 outcome 5, Unknown branch)
               credentials: unknown
@@ -62,7 +62,7 @@ agent:        opencode
 executable:   not found on PATH
 mechanism:    environment variable OPENCODE_CONFIG_DIR
 support:      proven
-version:      v2.5.1 (verified 2026-12-15)
+version:      v2.7.0 (verified 2026-12-30)
 isolation:    config: supported
                 measured: `+ f /home/agent/probe-target/service.json` — the config-side write followed OPENCODE_CONFIG_DIR into the target, and the second delta (`envfile:OPENCODE_CONFIG`) shows the same write at the default `.config/opencode/service.json` when only the file variable is set
               credentials: unknown
@@ -74,7 +74,7 @@ agent:        pi
 executable:   not found on PATH
 mechanism:    environment variable PI_CODING_AGENT_DIR
 support:      proven
-version:      1.10.0 (verified 2026-12-15)
+version:      1.12.0 (verified 2026-12-30)
 isolation:    config: supported
                 measured: `+ f /home/agent/probe-target/auth.json` and `+ f /home/agent/probe-target/models-store.json` — the config directory's files moved **without** a `.pi/agent` prefix, so `PI_CODING_AGENT_DIR` names the config directory itself (the delta at the watched default `.pi` was empty)
               credentials: not supported
@@ -86,7 +86,7 @@ agent:        kiro
 executable:   not found on PATH
 mechanism:    environment variable KIRO_HOME
 support:      proven
-version:      3.10.3 (verified 2026-12-15)
+version:      3.14.0 (verified 2026-12-30)
 isolation:    config: supported
                 measured: `+ f /home/agent/probe-target/settings/cli.json` — the settings subsystem moved its file under KIRO_HOME, and the watched default `~/.kiro` and `.local/share/kiro-cli` were both `(absent)` at baseline, so the settings write at the target is the variable's
               credentials: unknown
@@ -98,11 +98,11 @@ agent:        cursor
 executable:   not found on PATH
 mechanism:    environment variable CURSOR_CONFIG_DIR
 support:      experimental
-version:      2026.12.14-b001b4d (verified 2026-12-15)
+version:      2026.12.29-c9d2c23 (verified 2026-12-30)
 isolation:    config: supported
                 measured: `+ f /home/agent/probe-target/cli-config.json` — the agent's one pre-network write followed CURSOR_CONFIG_DIR into the target, and the watched fallback location recorded `f /home/agent/.config/cursor  (absent)`, so the XDG fallback was not chosen
               credentials: unknown
-                unmeasured: where stored credentials live was not established (Q4) — no login/auth step ran and no credential-bearing file surfaced anywhere in the delta; `CURSOR_API_KEY` (strings: `documented CURSOR_API_KEY: present`) is the documented bypass variable, and no stored-credential observation was made
+                unmeasured: where stored credentials live was not established (Q4) — no login/auth step ran and no credential-bearing file surfaced anywhere in the delta; `CURSOR_API_KEY` (strings: `documented CURSOR_API_KEY: present`) and `CURSOR_API_KEY_FILE` (help: `--api-key-file`) are the documented bypass variables, and no stored-credential observation was made
               state: unknown
                 unmeasured: the agent wrote only `cli-config.json` before it needed network access, so no session/state file was observable — the delta tail names nothing beyond `+ f /home/agent/probe-target/cli-config.json`
 
@@ -122,7 +122,7 @@ agent:        amp
 executable:   not found on PATH
 mechanism:    argument --settings-file <file>
 support:      proven
-version:      0.0.1792872041-gb83e0b (verified 2026-10-25)
+version:      0.0.1798617651-g9ff967 (verified 2026-12-30)
 isolation:    config: not guaranteed
                 measured: the flag was accepted (exit 0) but moved nothing to the target — `+ f /home/agent/.local/share/amp/device-id.json` was written at the default, and `.local/share/amp` was the only observed write target of the launch, while the target's `settings.json` was the probe's own file and stayed the only file there
               credentials: unknown
@@ -134,7 +134,7 @@ agent:        cline
 executable:   not found on PATH
 mechanism:    environment variable CLINE_DATA_DIR
 support:      experimental
-version:      3.0.76 (verified 2026-11-30)
+version:      3.0.77 (verified 2026-12-30)
 isolation:    config: unknown
                 unmeasured: the probe's delta at both watched locations — the target and the default `/home/agent/.cline` — was `(no change: nothing was created, moved or removed at the watched locations)`, so whether the agent's own config writes would follow CLINE_DATA_DIR was not observable while the agent writes nothing before it needs the network (§9 outcome 5)
               credentials: unknown

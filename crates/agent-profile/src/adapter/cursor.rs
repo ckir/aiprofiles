@@ -25,8 +25,8 @@ static METADATA: AdapterMetadata = AdapterMetadata {
     support: SupportLevel::Experimental,
     evidence: AdapterEvidence {
         mechanism_id: "cursor-config-dir-v1",
-        verified_at: "2026-12-07",
-        upstream_version: "2026.12.14-b001b4d",
+        verified_at: "2026-12-30",
+        upstream_version: "2026.12.29-c9d2c23",
         source_url: "https://cursor.com/docs/cli/reference/configuration",
         notes: "the agent's one pre-network write moved under CURSOR_CONFIG_DIR \
                 (`+ f /home/agent/probe-target/cli-config.json`) while the default \
@@ -34,8 +34,11 @@ static METADATA: AdapterMetadata = AdapterMetadata {
                 recorded nothing (§9 outcome 1); the probe installed by the vendor script, \
                 which refuses a version argument (§12), so upstream_version is the \
                 `version-extracted` value; `CURSOR_API_KEY` is the documented bypass variable \
-                (help: `--api-key <key> ... (can also use CURSOR_API_KEY env var)`); no \
-                login/auth step ran and no credential-bearing file appeared",
+                (help: `--api-key <key> ... (can also use CURSOR_API_KEY env var)`), and \
+                `CURSOR_API_KEY_FILE` names a file the key is read from (help: \
+                `--api-key-file <path> ... (can also use CURSOR_API_KEY_FILE env var)`, first \
+                seen at 2026.12.29-c9d2c23); no login/auth step ran and no credential-bearing \
+                file appeared",
     },
     capabilities: &[
         CapabilityClaim {
@@ -51,8 +54,9 @@ static METADATA: AdapterMetadata = AdapterMetadata {
             state: CapabilityState::Unknown,
             basis: "unmeasured: where stored credentials live was not established (Q4) — no \
                     login/auth step ran and no credential-bearing file surfaced anywhere in the \
-                    delta; `CURSOR_API_KEY` (strings: `documented CURSOR_API_KEY: present`) is \
-                    the documented bypass variable, and no stored-credential observation was made",
+                    delta; `CURSOR_API_KEY` (strings: `documented CURSOR_API_KEY: present`) and \
+                    `CURSOR_API_KEY_FILE` (help: `--api-key-file`) are the documented bypass \
+                    variables, and no stored-credential observation was made",
         },
         CapabilityClaim {
             capability: Capability::StateIsolation,
@@ -64,7 +68,7 @@ static METADATA: AdapterMetadata = AdapterMetadata {
     ],
     env: &[EnvOverride { name: VAR, sensitive: false }],
     conflicts: &[],
-    credential_env: &["CURSOR_API_KEY"],
+    credential_env: &["CURSOR_API_KEY", "CURSOR_API_KEY_FILE"],
 };
 
 /// The Cursor Agent CLI adapter.
