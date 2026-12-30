@@ -71,9 +71,10 @@ impl ExecutableStatus {
 /// (spec §23.2, SP2 design §7.2).
 const SHELL_EXTENSIONS: [&str; 3] = ["bat", "cmd", "ps1"];
 
-/// Windows `PATH` forms checked in each directory; the first directory holding any of them decides.
+/// Windows `PATH` forms checked in each directory, in `cmd.exe`'s default `PATHEXT` order for the native two
+/// (`.com` before `.exe`); the first directory holding any of them decides.
 #[cfg(windows)]
-const WINDOWS_FORMS: [&str; 5] = ["exe", "com", "cmd", "bat", "ps1"];
+const WINDOWS_FORMS: [&str; 5] = ["com", "exe", "cmd", "bat", "ps1"];
 
 /// Finds `name` for `agent`: the `explicit` override when given, otherwise the first absolute `PATH`
 /// directory that holds it. A shell script or a Windows shim is refused with a hint naming `config_file`.
@@ -160,8 +161,8 @@ pub fn repository_local(name: &str, path_var: Option<&OsStr>, cwd: &Path) -> Opt
 /// What a `PATH` directory holds for an agent.
 enum Hit {
     Native(PathBuf),
-    /// The first Windows non-`.exe` form (`.com`, `.cmd`, `.bat`, `.ps1`) in a directory without an `.exe`;
-    /// the user's shell would run it, so a later `.exe` is never chosen instead.
+    /// The first Windows shell form (`.cmd`, `.bat`, `.ps1`) in a directory without a `.com` or `.exe`; the
+    /// user's shell would run it, so a native form in a later directory is never chosen instead.
     #[cfg(windows)]
     Unsupported(PathBuf),
 }
@@ -173,7 +174,10 @@ fn search_dir(dir: &Path, name: &str) -> Option<Hit> {
         .map(|ext| dir.join(format!("{name}.{ext}")))
         .filter(|candidate| is_executable(candidate));
     let first = forms.next()?;
-    if first.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("exe")) {
+    if first
+        .extension()
+        .is_some_and(|ext| ext.eq_ignore_ascii_case("exe") || ext.eq_ignore_ascii_case("com"))
+    {
         Some(Hit::Native(first))
     } else {
         Some(Hit::Unsupported(first))
@@ -373,7 +377,7 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn windows_shim_only_directories_are_refused() {
-        for form in ["codex.cmd", "codex.bat", "codex.ps1", "codex.com"] {
+        for form in ["codex.cmd", "codex.bat", "codex.ps1"] {
             let dir = tempfile::tempdir().unwrap();
             let shim = make_file(dir.path(), form, true);
             assert_eq!(refused_on_path(&[dir.path()]), shim, "{form}");
@@ -399,6 +403,29 @@ mod tests {
         assert_eq!(
             find("codex", None, Some(&path_var)).unwrap(),
             Found { path: exe, origin: Origin::Path }
+        );
+    }
+
+    /// A `.com` is a native program, and `cmd.exe`'s default `PATHEXT` order puts it before `.exe`, so a `.com`
+    /// alone is found and a `.com` beside an `.exe` wins.
+    #[cfg(windows)]
+    #[test]
+    fn windows_com_is_native_and_wins_over_an_exe_beside_it() {
+        let alone = tempfile::tempdir().unwrap();
+        let com = make_file(alone.path(), "codex.com", true);
+        let path_var = std::env::join_paths([alone.path()]).unwrap();
+        assert_eq!(
+            find("codex", None, Some(&path_var)).unwrap(),
+            Found { path: com, origin: Origin::Path }
+        );
+
+        let beside = tempfile::tempdir().unwrap();
+        make_file(beside.path(), "codex.exe", true);
+        let com = make_file(beside.path(), "codex.com", true);
+        let path_var = std::env::join_paths([beside.path()]).unwrap();
+        assert_eq!(
+            find("codex", None, Some(&path_var)).unwrap(),
+            Found { path: com, origin: Origin::Path }
         );
     }
 

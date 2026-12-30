@@ -324,14 +324,16 @@ entries such as `.`, `bin`, `..\tools`, and on Windows rooted-without-drive `\to
 
 ### 7.2 Windows shims
 
-For each absolute `PATH` directory in order, check `<name>.exe`, `<name>.com`, `<name>.cmd`, `<name>.bat`,
-`<name>.ps1`. The first directory containing any of them decides:
+For each absolute `PATH` directory in order, check `<name>.com`, `<name>.exe`, `<name>.cmd`, `<name>.bat`,
+`<name>.ps1` (the native two in `cmd.exe`'s default `PATHEXT` order, `.com` first; changed 2026-12-30, when
+`.exe` came first and a `.com` on `PATH` was refused). The first directory containing any of them decides:
 
-- `<name>.exe` exists there: found (origin `PATH`), even if another form sits beside it.
+- `<name>.com` or `<name>.exe` exists there: found (origin `PATH`), the `.com` when both do, even if a shell
+  form sits beside it.
 - otherwise: `Error::UnsupportedExecutable { agent, path, config_file }` for the first existing form in the
   order above, exit 6.
 
-A later directory's `.exe` is never chosen over an earlier non-`.exe` form, because the user's shell would run
+A later directory's native form is never chosen over an earlier shell form, because the user's shell would run
 that form. A configured `.cmd`, `.bat` or `.ps1` gets the same error on every platform, like SP1 D8's
 extension check (now with the agent and hint); a configured `.com` is launched as a native program. When one directory holds several non-`.exe`
 forms, the error names the first in the order above. Message:
@@ -478,8 +480,7 @@ Every new test must fail under a logic mutant of the behaviour it guards (PINNIN
 - Setting `[agents.codex] executable` to the vendored `codex.exe` bypasses the npm launcher, which may add
   bundled tools such as `rg` to `PATH`; not measured. An agent with no native executable cannot be launched
   on Windows until its vendor ships one.
-- A `.com` beside a `.exe` in the same directory is ignored although `cmd.exe` would prefer it, and a `.com`
-  alone on `PATH` is reported with the shell message although it is a native program.
+- Closed 2026-12-30: a `.com` on `PATH` is a native program and wins over an `.exe` beside it (§7.2).
 - Creating the Aider file needs a no-replace rename: tempfile 3.27 falls back to hard links only when the
   rename is unsupported with `EINVAL`/`ENOSYS` (Linux); macOS uses `renameatx_np(RENAME_EXCL)` with no fallback.
   On a filesystem without it (for example some FUSE or virtual-machine shared folders, or a macOS volume

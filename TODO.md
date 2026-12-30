@@ -16,8 +16,8 @@ Near-term work. Sub-project scope lives in [ROADMAP.md](ROADMAP.md).
 - [ ] Creating the Aider config file needs a no-replace rename (Linux falls back to hard links; macOS needs
       exclusive-rename support, with no fallback). A filesystem without it fails with exit 4; macOS smbfs, msdos and
       exfat are not measured.
-- [ ] A `.com` beside a `.exe` in one `PATH` directory is ignored although `cmd.exe` would prefer it, and a `.com`
-      alone on `PATH` is reported as needing a shell although it is a native program.
+- [x] A `.com` on `PATH` is now a native program, found alone and preferred over an `.exe` beside it (`cmd.exe`'s
+      default `PATHEXT` order). It used to be ignored beside an `.exe` and refused as needing a shell when alone.
 - [x] The Unix directory-sync failure branch of the Aider file writer is untested (like SP1 `config.rs` step 7a),
       and so is its temp-file `sync_all` before the rename (durability needs crash injection to observe).
       Accepted boundary: see [docs/accepted-boundaries.md](docs/accepted-boundaries.md) "Durable writes".

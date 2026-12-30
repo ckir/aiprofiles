@@ -158,7 +158,7 @@ capability states are never hidden behind a flag for this reason.
 | Cline CLI 3.0.77 (`cline`) | `CLINE_DATA_DIR` | Experimental | Unknown (the probe's delta at both watched locations — the target and the default `~/.cline` — was `(no change)`, so whether the agent's own config writes would follow the variable was not observable while it writes nothing before it needs the network) | Unknown (no login step ran and no credential-bearing file surfaced anywhere in the delta; `CLINE_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` and `OPENROUTER_API_KEY` are the documented bypass variables) | Unknown (the only pre-network write, `cli-node-extra-ca-certs.pem`, predated the launch, and the measured delta was `(no change)`, so no state write was observable to place) |
 
 A new Codex profile starts logged out. Arguments that select the same mechanism (Aider's `-c`, `--config`
-and its abbreviations) are refused before launch. On Windows an agent must be a native executable (`.exe`, or a configured `.com`): an npm or pnpm
+and its abbreviations) are refused before launch. On Windows an agent must be a native executable (`.com` or `.exe`): an npm or pnpm
 `.cmd` shim is refused, and the error names the `[agents.<id>] executable` setting to use instead.
 
 **On Windows, two limits compound for the npm-installed agents.** The executable is a shim, and a shim is
