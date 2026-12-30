@@ -249,6 +249,28 @@ fn is_absolute_key(root: &str) -> bool {
     root.starts_with('/') || root.starts_with(r"\\") || drive
 }
 
+/// The plain spelling of a verbatim drive or UNC key, which discovery never produces because
+/// `repo::strip_verbatim` removes that prefix from every canonical root, so such a key can never match. It
+/// follows std's Windows prefix parser on every host, so a synced configuration fails the same everywhere:
+/// `\\?\` must be spelled with backslashes; `UNC` is case-sensitive and may be followed by `\` or `/`; a
+/// drive letter (upper-cased, as std does) must be followed by a separator or end the key. Every other
+/// verbatim form, such as `\\?\Volume{…}`, is a real canonical root and is kept (SP3 design §5.4).
+fn verbatim_plain_spelling(root: &str) -> Option<String> {
+    let rest = root.strip_prefix(r"\\?\")?;
+    if let Some(unc) = rest.strip_prefix("UNC\\").or_else(|| rest.strip_prefix("UNC/")) {
+        return Some(format!(r"\\{unc}"));
+    }
+    match rest.as_bytes() {
+        [drive, b':'] if drive.is_ascii_alphabetic() => {
+            Some(format!("{}:\\", char::from(drive.to_ascii_uppercase())))
+        }
+        [drive, b':', b'\\' | b'/', ..] if drive.is_ascii_alphabetic() => {
+            Some(format!("{}{}", char::from(drive.to_ascii_uppercase()), &rest[1..]))
+        }
+        _ => None,
+    }
+}
+
 /// Whether a stored key is in this host's own absolute form: `/…` on Unix, anything but `/…` on Windows (SP5b
 /// design §4). The other platform's keys are `foreign`.
 pub fn is_host_form_key(root: &str) -> bool {
@@ -268,6 +290,15 @@ fn validate_repositories(
         let entry_key = repository_key(root);
         if !is_absolute_key(root) {
             return Err(invalid(path, Some(entry_key), "must be an absolute path".to_owned()));
+        }
+        if let Some(plain) = verbatim_plain_spelling(root) {
+            return Err(invalid(
+                path,
+                Some(entry_key),
+                format!(
+                    "is a verbatim path, which never matches a repository; write it as {plain}"
+                ),
+            ));
         }
         let entry = entry
             .as_table()
@@ -974,6 +1005,45 @@ mod tests {
                 matches!(parse(Path::new("c"), text.as_bytes()), Err(Error::ConfigInvalid { .. })),
                 "{root:?}"
             );
+        }
+    }
+
+    /// Discovery strips `\\?\` from drive and UNC roots (`repo::strip_verbatim`), so a key spelled that way can
+    /// never match and `link` would add a second entry beside it. The refusal names the spelling to write.
+    #[test]
+    fn verbatim_disk_and_unc_keys_are_refused_naming_the_plain_spelling() {
+        for (root, plain) in [
+            (r"\\?\C:\x", r"C:\x"),
+            (r"\\?\c:\x", r"C:\x"),
+            (r"\\?\C:/x", r"C:/x"),
+            (r"\\?\C:", r"C:\"),
+            (r"\\?\UNC/srv/sh", r"\\srv/sh"),
+            (r"\\?\UNC\srv\sh\x", r"\\srv\sh\x"),
+        ] {
+            let text = format!("[repositories.{}]\nprofile = \"work\"\n", key(root));
+            match parse(Path::new("c"), text.as_bytes()) {
+                Err(Error::ConfigInvalid { key: Some(key), detail, .. }) => {
+                    assert_eq!(key, repository_key(root), "{root}");
+                    assert_eq!(
+                        detail,
+                        format!(
+                            "is a verbatim path, which never matches a repository; write it as {plain}"
+                        ),
+                        "{root}"
+                    );
+                }
+                other => panic!("{root}: {other:?}"),
+            }
+        }
+    }
+
+    /// Only the forms `strip_verbatim` rewrites are refused: std keeps `\\?\Volume{…}` and a lower-case
+    /// `\\?\unc\` as other verbatim prefixes, and a `/` in the prefix makes the path not verbatim at all.
+    #[test]
+    fn other_verbatim_keys_are_still_accepted() {
+        for root in [r"\\?\Volume{0}\x", r"\\?\unc\s\h\x", r"\\?/C:/x"] {
+            let text = format!("[repositories.{}]\n", key(root));
+            assert!(parse(Path::new("c"), text.as_bytes()).is_ok(), "{root}");
         }
     }
 

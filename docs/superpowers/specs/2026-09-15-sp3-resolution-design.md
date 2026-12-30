@@ -283,7 +283,11 @@ Two keys that are component-equal under the host's `Path` rules (`'/a'` and `'/a
 (V3 §37 "applicable mapping selection is deterministic").
 
 An empty entry is accepted. A key that is not in canonical form is accepted but never matches unless it is
-component-equal to a canonical root; it still counts in `mappings_referencing`. Profile names read from
+component-equal to a canonical root; it still counts in `mappings_referencing`. The exception (added
+2026-12-30) is a verbatim drive or UNC key (`\\?\C:\…`, `\\?\UNC\…`): discovery strips that prefix from
+every root (§5.4), so such a key can never match and `link` would add a second entry beside it. It is
+`ConfigInvalid` on every host, and the detail names the plain spelling to write instead. Other verbatim
+forms, such as `\\?\Volume{…}`, are canonical roots and stay accepted. Profile names read from
 configuration become `ProfileName` values, so every profile reaching the planner is valid by type (SP1
 design §5.1 step 4). The SP1 test case `default = "work"` stays an unknown-key case.
 

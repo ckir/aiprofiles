@@ -58,9 +58,9 @@ Design: [docs/superpowers/specs/2026-09-15-sp3-resolution-design.md](docs/superp
 - [ ] A stdout write that fails after `link` or `unlink` already changed `config.toml` exits 1 (`Io`), so the change
       is not visible in the output or the exit code; `<agent> resolve` with no profile loses its exit 4 the same way.
       Decide whether a write failure after a committed change deserves its own exit code.
-- [ ] A hand-written `[repositories.'\\?\C:\…']` key is accepted but never matches the canonical `C:\…` root
-      (`Path` treats the verbatim prefix as a different component), and `link` then adds a second entry for the same
-      directory. Consider refusing verbatim keys, or comparing keys through `repo::strip_verbatim`.
+- [x] A hand-written `[repositories.'\\?\C:\…']` key was accepted but never matched the canonical `C:\…` root,
+      and `link` then added a second entry for the same directory. Verbatim drive and UNC keys are now refused on
+      load (exit 4), naming the plain spelling; other verbatim forms such as `\\?\Volume{…}` stay accepted.
 - [ ] Discovery does not stop at a filesystem boundary the way `git` does, so a directory on a mount inside a
       checkout resolves to the enclosing repository (design §10). Decide with `doctor` (SP5) whether to warn.
 - [ ] `unlink --repo <p>` can remove a different repository's live mapping when `<p>`'s meaning changed since `link`
