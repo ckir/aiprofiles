@@ -63,8 +63,9 @@ Design: [docs/superpowers/specs/2026-09-15-sp3-resolution-design.md](docs/superp
       load (exit 4), naming the plain spelling; other verbatim forms such as `\\?\Volume{…}` stay accepted.
 - [ ] Discovery does not stop at a filesystem boundary the way `git` does, so a directory on a mount inside a
       checkout resolves to the enclosing repository (design §10). Decide with `doctor` (SP5) whether to warn.
-- [ ] `unlink --repo <p>` can remove a different repository's live mapping when `<p>`'s meaning changed since `link`
-      stored the key (design §10). Consider refusing when a later candidate key also matches an entry.
+- [x] `unlink --repo <p>` could remove a different repository's live mapping when `<p>`'s meaning changed since
+      `link` stored the key (design §10). When two candidate keys have a mapping, the command now refuses, names
+      both and writes nothing (exit 4); `p` as typed (`..` applied lexically) is a candidate too.
 - [x] A top-level `unlink` that removes the repository profile while agent mappings remain now prints the "agent mappings
       remain" note on that same run, not only on the next one.
 

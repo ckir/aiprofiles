@@ -307,9 +307,12 @@ comments preserved; SP1 design §6.4).
    `Changed { old }`; none → set it, `Linked`.
 
 `unlink(root, keys, agent)`, under one lock:
-1. For each key in order, find the entry whose stored key is component-equal to it and that has a mapping at
-   that field (`profile` with no agent, `agents.<id>` with an agent). The first such entry wins.
-2. None → `NothingToRemove { shown: keys[0] }`, no write.
+1. For each key in order, collect every entry whose stored key is component-equal to it and that has a
+   mapping at that field (`profile` with no agent, `agents.<id>` with an agent). Changed 2026-12-30 from "the
+   first such entry wins", which could remove a live mapping instead of the orphan the user meant (§10).
+2. None → `NothingToRemove { shown: keys[0] }`, no write. Several → `Error::Repository { path: keys[0] }`
+   "matches more than one stored mapping (<keys>); edit config.toml to remove the one you mean" (exit 4), no
+   write: the command cannot tell which of them the user meant.
 3. Otherwise remove that field; remove an `agents` table that becomes empty and an entry that becomes empty →
    `Unlinked { root: <stored key>, old }`.
 
@@ -323,7 +326,10 @@ How the CLI chooses `keys` for `unlink` (§7.2):
      components of `p` with `.` dropped and `..` applied lexically, so `../gone`, or a deleted directory under
      an 8.3 or symlinked ancestor (Windows `RUNNER~1`, macOS `/var` → `/private/var`), still matches the key
      `link` stored;
-  3. `strip_verbatim` of `p` after joining it to the cwd, with no canonicalization or lexical normalization.
+  3. (added 2026-12-30) `strip_verbatim` of `p` joined to the cwd with `.` dropped and `..` applied lexically
+     to the whole path, touching no filesystem: `p` as typed, which differs from 1 and 2 when a link on the
+     way leads elsewhere, so `../old/acme` still sees the key stored for `old/acme`;
+  4. `strip_verbatim` of `p` after joining it to the cwd, with no canonicalization or lexical normalization.
 
   So a mapping for a deleted directory, a directory recreated without `.git`, or a worktree with a stale
   `gitdir` is always removable, and an enclosing repository's mapping is never touched. If no key matches →
@@ -648,12 +654,13 @@ reason if one does.
   in a directory on a mount inside a checkout (a tmpfs, a Docker volume, a second disk) discovery reports the
   enclosing repository where `git rev-parse` reports none, and `link` there maps that enclosing repository (measured
   on Linux 6.6 in a tmpfs mounted inside a repository).
-- `unlink --repo <p>` removes the mapping at the first of its three candidate keys (§6.2) that has one, and the
-  candidates are computed when `unlink` runs, not when `link` stored the key. If `<p>`'s meaning changed in between
-  (a repository moved and the old path became a symlink to another repository, or a symlinked ancestor was
-  repointed), a live mapping of the repository `<p>` now names can be removed instead of the orphan the user meant;
-  the report names the stored key it removed, and the orphan is still removable by spelling it exactly (measured on
-  Linux).
+- `unlink --repo <p>`'s candidate keys (§6.2) are computed when `unlink` runs, not when `link` stored the
+  key. If `<p>`'s meaning changed in between (a repository moved and the old path became a symlink to another
+  repository, or a symlinked ancestor was repointed), two candidates can each have a mapping. Closed
+  2026-12-30: such a pair is refused naming both keys, whichever path or spelling (`..` included, candidate 3)
+  reached it, so a live mapping is never removed in place of the orphan the user meant. The cost, chosen by the
+  owner: while the old path still leads to a mapped repository, its orphan is removed by editing config.toml
+  (or after unlinking the live mapping through its own path, which matches only that key).
 - A mapping made in the main checkout does not apply in its linked worktrees, which are separate repositories
   (V3 §14.2); `status` in a worktree does not mention the main checkout's mapping.
 - The `repositories` report, orphan output, JSON and `delete` are SP5.

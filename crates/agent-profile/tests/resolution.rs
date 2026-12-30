@@ -685,6 +685,48 @@ fn link_through_a_link_to_the_repository_stores_the_canonical_root() {
     assert_eq!(launched_home(&root, &alias), home(&root, "work"));
 }
 
+/// Design §10: a repository moved and its old path became a link to another mapped repository. `unlink --repo`
+/// through the old path, spelled absolutely or with `..`, matches both stored keys, so it removes nothing and
+/// names both; through the live path it matches only the live key and removes it.
+#[cfg(unix)]
+#[test]
+fn unlink_repo_refuses_an_old_path_that_now_leads_to_another_mapped_repository() {
+    let root = Root::new();
+    let (_dir, base) = scratch();
+    let old = base.join("old").join("acme");
+    let new = base.join("new").join("acme");
+    git_dir(&old);
+    git_dir(&new);
+    let sub = base.join("sub");
+    fs::create_dir_all(&sub).unwrap();
+    for (repo, profile) in [(&old, "stale"), (&new, "live")] {
+        let linked = run(&root, &base, &["link", profile, "--repo", repo.to_str().unwrap()]);
+        assert_eq!(linked.status.code(), Some(0), "{}", stderr(&linked));
+    }
+    fs::remove_dir_all(&old).unwrap();
+    std::os::unix::fs::symlink(&new, &old).unwrap();
+    let before = fs::read(root.path().join("config.toml")).unwrap();
+
+    for spelling in [old.to_str().unwrap(), "../old/acme"] {
+        let output = run(&root, &sub, &["unlink", "--repo", spelling]);
+        assert_eq!(output.status.code(), Some(4), "{spelling}: {}", stderr(&output));
+        assert!(
+            stderr(&output).contains(&format!(
+                "matches more than one stored mapping ({}, {}); edit config.toml to remove the one you mean",
+                new.display(),
+                old.display()
+            )),
+            "{spelling}: {}",
+            stderr(&output)
+        );
+        assert_eq!(fs::read(root.path().join("config.toml")).unwrap(), before, "{spelling}");
+    }
+
+    let output = run(&root, &sub, &["unlink", "--repo", new.to_str().unwrap()]);
+    assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
+    assert_eq!(stdout(&output), format!("unlinked {} (was live)\n", new.display()));
+}
+
 /// Design §6.2 and §10: `--repo` is the explicit override, so a mapping stays removable from a working directory
 /// that no longer exists. Only Unix lets a process keep a deleted directory as its working directory.
 #[cfg(unix)]

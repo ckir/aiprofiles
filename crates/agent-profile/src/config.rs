@@ -580,8 +580,10 @@ fn link_outcome(current: Option<String>, profile: &ProfileName) -> LinkOutcome {
     }
 }
 
-/// Removes the mapping at the first of `keys` that has one at that field, under one lock (SP3 design §6.2).
-/// `keys` is never empty.
+/// Removes the one mapping that `keys` names at that field, under one lock (SP3 design §6.2). `keys` is never
+/// empty. Every stored key that some candidate matches and that has a mapping at the field is collected: one
+/// is removed; several is refused naming them all and nothing is written, because the path may have changed
+/// meaning since `link` stored one of them and the command cannot tell which the user meant (design §10).
 pub fn unlink(root: &AppRoot, keys: &[PathBuf], agent: Option<&AgentId>) -> Result<UnlinkOutcome> {
     let mut outcome = UnlinkOutcome::NothingToRemove { shown: keys[0].clone() };
     update(root, |document| {
@@ -590,16 +592,30 @@ pub fn unlink(root: &AppRoot, keys: &[PathBuf], agent: Option<&AgentId>) -> Resu
         else {
             return Ok(());
         };
-        let found = keys.iter().find_map(|key| {
-            repositories.iter().find_map(|(stored, entry)| {
-                let entry = entry.as_table_like()?;
-                (Path::new(stored) == key)
-                    .then(|| mapped(entry, agent))
-                    .flatten()
-                    .map(|old| (stored.to_owned(), old))
-            })
-        });
-        let Some((stored, old)) = found else {
+        let mut matches: Vec<(String, String)> = Vec::new();
+        for key in keys {
+            for (stored, entry) in repositories.iter() {
+                let Some(entry) = entry.as_table_like() else { continue };
+                if Path::new(stored) == key
+                    && !matches.iter().any(|(seen, _)| seen == stored)
+                    && let Some(old) = mapped(entry, agent)
+                {
+                    matches.push((stored.to_owned(), old));
+                }
+            }
+        }
+        if matches.len() > 1 {
+            let names: Vec<String> =
+                matches.iter().map(|(stored, _)| Path::new(stored).display().to_string()).collect();
+            return Err(Error::Repository {
+                path: keys[0].clone(),
+                reason: format!(
+                    "matches more than one stored mapping ({}); edit config.toml to remove the one you mean",
+                    names.join(", ")
+                ),
+            });
+        }
+        let Some((stored, old)) = matches.pop() else {
             return Ok(());
         };
         let entry = repositories
@@ -1172,8 +1188,11 @@ mod tests {
         );
     }
 
+    /// Two candidate keys with a mapping at the field is ambiguous: the path may have changed meaning since
+    /// `link` stored one of them (design §10), so nothing is removed and both keys are named. One match, at the
+    /// field asked for, is removed as before.
     #[test]
-    fn unlink_takes_the_first_key_with_a_mapping_at_that_field() {
+    fn unlink_refuses_when_two_candidate_keys_have_a_mapping() {
         let (_dir, root) = temp_root();
         let first = PathBuf::from(host("/a", r"C:\a"));
         let second = PathBuf::from(host("/b", r"C:\b"));
@@ -1181,10 +1200,27 @@ mod tests {
         link(&root, &first, Some(&agent("claude")), &name("x")).unwrap();
         link(&root, &second, None, &name("y")).unwrap();
         link(&root, &third, None, &name("z")).unwrap();
+        let before = fs::read(root.config_path()).unwrap();
         let keys = [first.clone(), second.clone(), third.clone()];
+        match unlink(&root, &keys, None) {
+            Err(Error::Repository { path, reason }) => {
+                assert_eq!(path, first);
+                assert_eq!(
+                    reason,
+                    format!(
+                        "matches more than one stored mapping ({}, {}); edit config.toml to remove the one \
+                         you mean",
+                        second.display(),
+                        third.display()
+                    )
+                );
+            }
+            other => panic!("{other:?}"),
+        }
         assert_eq!(
-            unlink(&root, &keys, None).unwrap(),
-            UnlinkOutcome::Unlinked { root: second, old: name("y") }
+            fs::read(root.config_path()).unwrap(),
+            before,
+            "an ambiguous unlink wrote the file"
         );
         let missing = [PathBuf::from(host("/gone", r"C:\gone")), first.clone()];
         assert_eq!(
@@ -1197,34 +1233,30 @@ mod tests {
         );
     }
 
-    /// Design §6.2 step 1 searches the candidate keys in order, not the stored entries in file order: the first
-    /// *key* that matches any entry wins, even when another entry sits earlier in the file.
+    /// Design §10: a stale key beside the canonical key of the same directory is the same ambiguity, whichever
+    /// of the two the user spelled, so both entries survive.
     #[test]
-    fn unlink_removes_the_first_key_that_matches_not_the_first_stored_entry() {
+    fn unlink_refuses_a_stale_key_beside_the_canonical_key_of_the_same_directory() {
         let (_dir, root) = temp_root();
-        let later = PathBuf::from(host("/base/acme", r"C:\base\acme"));
-        let earlier = PathBuf::from(host("/base/wt/../acme", r"C:\base\wt\..\acme"));
-        // `earlier` is written first and is a different key by components, so an entry-major search finds it first.
+        let live = PathBuf::from(host("/base/acme", r"C:\base\acme"));
+        let stale = PathBuf::from(host("/base/wt/../acme", r"C:\base\wt\..\acme"));
         fs::write(
             root.config_path(),
             format!(
                 "[repositories.{}]\nprofile = \"stale\"\n\n[repositories.{}]\nprofile = \"live\"\n",
-                key(earlier.to_str().unwrap()),
-                key(later.to_str().unwrap()),
+                key(stale.to_str().unwrap()),
+                key(live.to_str().unwrap()),
             ),
         )
         .unwrap();
-        let keys = [later.clone(), earlier.clone()];
-        assert_eq!(
-            unlink(&root, &keys, None).unwrap(),
-            UnlinkOutcome::Unlinked { root: later, old: name("live") }
-        );
+        for keys in [[live.clone(), stale.clone()], [stale.clone(), live.clone()]] {
+            assert!(
+                matches!(unlink(&root, &keys, None), Err(Error::Repository { .. })),
+                "{keys:?}"
+            );
+        }
         let config = Config::load(&root).unwrap();
-        assert_eq!(
-            config.mapping(&earlier).and_then(|mapping| mapping.profile.as_ref()),
-            Some(&name("stale")),
-            "the entry the second key names must survive"
-        );
+        assert!(config.mapping(&live).is_some() && config.mapping(&stale).is_some());
     }
 
     /// Design §4.2: keys are compared by `Path` components, and letter case is part of a component.
