@@ -216,12 +216,19 @@ fn plan_contract() {
     }
 }
 
+/// `create` initializes an empty home, so "the home is absent" alone would drop the note on the first launch
+/// after `create`. The note goes only once the home holds something.
 #[test]
-fn codex_new_profile_note_disappears_once_the_home_exists() {
+fn codex_new_profile_note_stays_while_the_home_is_empty() {
     let fixture = fixture();
     let codex = adapter::lookup("codex").unwrap();
     let planned = fixture.plan(codex, "work", &[]).unwrap();
     codex.initialize(&planned).unwrap();
+    assert_eq!(
+        fixture.plan(codex, "work", &[]).unwrap().notes,
+        vec!["new profile starts logged out; run codex login with this profile".to_owned()]
+    );
+    fs::write(planned.paths[0].path.join("auth.json"), "{}").unwrap();
     assert_eq!(fixture.plan(codex, "work", &[]).unwrap().notes, Vec::<String>::new());
 }
 

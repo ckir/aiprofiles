@@ -26,8 +26,8 @@ Near-term work. Sub-project scope lives in [ROADMAP.md](ROADMAP.md).
       the sensitive part, or in an option name whose sensitive part is split by an invalid UTF-8 byte (the rule
       matches the lossy text), and it hides harmless values such as `--map-tokens 1024`.
 - [x] `ArgumentConflict` printed the whole matched argument; it now prints only the matched option spelling (`--conf` for `--conf=x`, `-c` for `-cx`), never the value.
-- [ ] The Codex "new profile starts logged out" note keys on the home directory being absent, so a present but
-      empty home gives no note.
+- [x] The Codex "new profile starts logged out" note keyed on the home directory being absent, so a present but
+      empty home (as `create` leaves it) gave no note. It now shows while the home is absent or empty.
 - [ ] An agent with no native executable cannot be launched on Windows until its vendor ships one.
 - [x] Adapter evidence is static; `doctor` surfaces the declared mechanism id. Drift detection is not built for v0.1 (spec section 28: "may"); see ROADMAP "Mechanism changes".
 

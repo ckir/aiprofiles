@@ -6,6 +6,7 @@
 
 //! Codex CLI: `CODEX_HOME` per profile (SP2 design §5.2).
 
+use std::fs;
 use std::path::PathBuf;
 
 use super::{
@@ -18,7 +19,7 @@ use crate::name::ProfileName;
 
 const VAR: &str = "CODEX_HOME";
 
-/// Shown when the profile's home did not exist at plan time.
+/// Shown when the profile's home did not exist, or held nothing, at plan time.
 pub const NEW_PROFILE_NOTE: &str =
     "new profile starts logged out; run codex login with this profile";
 
@@ -76,7 +77,11 @@ impl Adapter for Codex {
 
     fn plan(&self, ctx: &PlanContext<'_>) -> Result<PlannedLaunch> {
         let mut planned = METADATA.mechanism.plan(self, ctx)?;
-        if !planned.paths[0].existed {
+        // `create` leaves an empty home, so absence alone would drop the note on the first launch after it.
+        // An unreadable home is not evidence of a logged-out profile, so it gets no note.
+        let home = &planned.paths[0];
+        let empty = || fs::read_dir(&home.path).is_ok_and(|mut entries| entries.next().is_none());
+        if !home.existed || empty() {
             planned.notes.push(NEW_PROFILE_NOTE.to_owned());
         }
         Ok(planned)

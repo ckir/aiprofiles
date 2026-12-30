@@ -247,7 +247,7 @@ contract suite (§8.1) enforces that every variable a plan sets is declared, and
   `CODEX_HOME` as fatal, so the directory is always ensured before launch. Report `mechanism` and
   `mechanism_summary`: `environment variable CODEX_HOME`.
 - **Conflicts:** none. A user's `-p/--profile <name>` layers `<name>.config.toml` inside the selected home.
-- **Notes:** when the home directory did not exist at plan time: `new profile starts logged out; run codex
+- **Notes:** when the home directory did not exist, or was empty, at plan time (an unreadable home gets no note): `new profile starts logged out; run codex
   login with this profile`.
 - **Evidence:** `codex-home-v1`, 2026-09-15, 0.153.4, `measured` (notes: `codex --help` profile text and
   binary strings, D1 and D8; `CODEX_HOME` semantics per the Codex CLI configuration documentation).
@@ -473,8 +473,8 @@ Every new test must fail under a logic mutant of the behaviour it guards (PINNIN
 - Credential isolation is `Conditional` for Claude and Codex: inherited credential variables (D8) are passed
   through unchanged; SP2 neither strips nor warns about them.
 - Aider isolation is configuration layering only; the report says so on every launch.
-- A new Codex profile starts logged out; the note keys on the home directory being absent, so a present but
-  empty home gives no note.
+- A new Codex profile starts logged out; the note shows while the home directory is absent or empty (closed
+  2026-12-30: it used to key on absence alone, so the empty home `create` leaves gave no note).
 - Setting `[agents.codex] executable` to the vendored `codex.exe` bypasses the npm launcher, which may add
   bundled tools such as `rg` to `PATH`; not measured. An agent with no native executable cannot be launched
   on Windows until its vendor ships one.
