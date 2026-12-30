@@ -467,10 +467,16 @@ pub(crate) fn update_with(
 
 /// `rendered` (which `toml_edit` writes with LF line endings and no byte-order mark) in the encoding of
 /// `original`, the file text it was parsed from: the byte-order mark is put back when the original had one,
-/// and every LF becomes CRLF when the original's first line ending was CRLF. A file with mixed line endings
-/// follows its first one.
+/// and every LF becomes CRLF when every line ending of the original was CRLF. A file with mixed line endings
+/// keeps `toml_edit`'s LF: a multi-line string's raw newlines are part of its value, so rewriting a bare LF
+/// there would change it.
 fn restore_encoding(original: &str, rendered: String) -> String {
-    let crlf = original.find('\n').is_some_and(|index| original[..index].ends_with('\r'));
+    let bytes = original.as_bytes();
+    let crlf = bytes.contains(&b'\n')
+        && bytes
+            .iter()
+            .enumerate()
+            .all(|(index, byte)| *byte != b'\n' || index > 0 && bytes[index - 1] == b'\r');
     // Untouched raw text (a multi-line string) can already carry CRLF, so fold to LF before expanding.
     let body = if crlf { rendered.replace("\r\n", "\n").replace('\n', "\r\n") } else { rendered };
     if original.starts_with('\u{FEFF}') { format!("\u{FEFF}{body}") } else { body }
@@ -1349,6 +1355,27 @@ mod tests {
         );
         let config = Config::load(&root).unwrap();
         assert_eq!(config.default_profile(), Some(&name("work")));
+    }
+
+    /// A multi-line string keeps its raw newline bytes as part of its value, so in a file with mixed endings
+    /// rewriting a bare LF to CRLF would change the value: such a file keeps `toml_edit`'s LF instead.
+    #[test]
+    fn a_mixed_ending_file_keeps_a_multi_line_values_bytes_after_a_write() {
+        let (_dir, root) = temp_root();
+        let exe = host("/opt/a\nb", "C:\\a\nb");
+        let other = host("/src/other", r"C:\src\other");
+        let quoted = exe.replace('\\', "\\\\");
+        fs::write(
+            root.config_path(),
+            format!("[agents.fake]\r\nexecutable = \"\"\"{quoted}\"\"\"\r\n"),
+        )
+        .unwrap();
+        assert_eq!(Config::load(&root).unwrap().agent_executable("fake"), Some(Path::new(exe)));
+        assert_eq!(
+            link(&root, Path::new(other), None, &name("other")).unwrap(),
+            LinkOutcome::Linked
+        );
+        assert_eq!(Config::load(&root).unwrap().agent_executable("fake"), Some(Path::new(exe)));
     }
 
     fn temp_files(root: &AppRoot) -> Vec<String> {
