@@ -119,7 +119,9 @@ code — a metadata edit plus an `off-ci` transcript:
 
 ## Housekeeping
 
-- [ ] Enable GitHub private vulnerability reporting (see [SECURITY.md](SECURITY.md)). Branch
+- [x] GitHub private vulnerability reporting is enabled (see [SECURITY.md](SECURITY.md)). Verified on 2026-12-30:
+      `gh api repos/ckir/aiprofiles/private-vulnerability-reporting` returns `{"enabled":true}`. It is a repository
+      setting, not a file, so it can be turned off without a diff; re-check with the same command. Branch
       protection is applied during SP0 (design §4.1).
 - [x] The MSRV (1.98) is checked in CI by the `MSRV` job (`cargo check --workspace --all-targets --locked` on 1.98); `just msrv`
       runs the same command locally. It is a check, not a test run: tests still run on `stable` only.
