@@ -225,7 +225,8 @@ fn check_commondir(dir: &Path, gitdir: &Path) -> Result<()> {
     Ok(())
 }
 
-/// The candidate mapping keys for `unlink --repo <repo>`, in order, duplicates dropped (design §6.2).
+/// The candidate mapping keys for `unlink --repo <repo>`, in order, duplicates dropped (design §6.2): the
+/// canonical path, the resolved path, the path as typed with `..` applied lexically, and the literal join.
 pub fn unlink_keys(cwd: &Path, repo: &OsStr) -> Vec<PathBuf> {
     let joined = cwd.join(repo);
     let mut keys = Vec::new();
@@ -240,8 +241,25 @@ pub fn unlink_keys(cwd: &Path, repo: &OsStr) -> Vec<PathBuf> {
     if let Some(key) = resolved(&joined) {
         push(key);
     }
+    push(strip_verbatim(&lexical(&joined)));
     push(strip_verbatim(&joined));
     keys
+}
+
+/// `path` with `.` dropped and each `..` removing the component before it, touching no filesystem: the path as
+/// typed, which differs from the canonical one when a link on the way leads elsewhere (design §10).
+fn lexical(path: &Path) -> PathBuf {
+    let mut out = PathBuf::new();
+    for component in path.components() {
+        match component {
+            Component::CurDir => {}
+            Component::ParentDir => {
+                out.pop();
+            }
+            other => out.push(other),
+        }
+    }
+    out
 }
 
 /// The canonical deepest existing ancestor of `path`, followed by the remaining components with `.` dropped
@@ -907,6 +925,25 @@ mod tests {
         assert_eq!(
             unlink_keys(&cwd, OsStr::new("./missing/../gone")),
             [cwd.join("gone"), cwd.join("./missing/../gone")]
+        );
+    }
+
+    /// A `..` spelling is read two ways: physically through a link (the canonical candidate) and as typed (the
+    /// lexical one). Both are candidates, so a mapping under either is seen and an ambiguous pair is refused.
+    #[cfg(unix)]
+    #[test]
+    fn unlink_keys_add_the_lexical_spelling_when_a_link_makes_it_differ() {
+        let dir = guarded();
+        let root = root_of(&dir);
+        let new = root.join("new").join("acme");
+        fs::create_dir_all(&new).unwrap();
+        fs::create_dir_all(root.join("old")).unwrap();
+        std::os::unix::fs::symlink(&new, root.join("old").join("acme")).unwrap();
+        let cwd = root.join("sub");
+        fs::create_dir_all(&cwd).unwrap();
+        assert_eq!(
+            unlink_keys(&cwd, OsStr::new("../old/acme")),
+            [new, root.join("old").join("acme"), cwd.join("../old/acme")]
         );
     }
 
