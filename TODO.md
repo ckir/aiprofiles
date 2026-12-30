@@ -18,8 +18,9 @@ Near-term work. Sub-project scope lives in [ROADMAP.md](ROADMAP.md).
       exfat are not measured.
 - [ ] A `.com` beside a `.exe` in one `PATH` directory is ignored although `cmd.exe` would prefer it, and a `.com`
       alone on `PATH` is reported as needing a shell although it is a native program.
-- [ ] The Unix directory-sync failure branch of the Aider file writer is untested (like SP1 `config.rs` step 7a),
+- [x] The Unix directory-sync failure branch of the Aider file writer is untested (like SP1 `config.rs` step 7a),
       and so is its temp-file `sync_all` before the rename (durability needs crash injection to observe).
+      Accepted boundary: see [docs/accepted-boundaries.md](docs/accepted-boundaries.md) "Durable writes".
 - [ ] Report argument redaction is a name rule: it misses secrets passed positionally, in inline JSON, in
       `key=value` or `Name: value` forms without a sensitive name part, or under an option abbreviation without
       the sensitive part, or in an option name whose sensitive part is split by an invalid UTF-8 byte (the rule
