@@ -19,9 +19,14 @@ use crate::name::ProfileName;
 const FLAG: &str = "--config";
 const FILE_NAME: &str = ".aider.conf.yml";
 
-/// Every spelling of the option Aider launches with; `--config` first, so it is the one reported.
-const CONFIG_OPTION: ConflictOption =
-    ConflictOption { long: &[FLAG, "--confi", "--conf", "--con"], short: Some('c') };
+/// Every spelling of the option Aider launches with; `--config` first, so it is the one reported. Its cluster
+/// flags are the value-less short options in the usage synopsis of `docs/evidence/aider-0.86.2.md` (`[-h]`,
+/// `[-v]`; the only other short option is `[-c CONFIG_FILE]` itself).
+const CONFIG_OPTION: ConflictOption = ConflictOption {
+    long: &[FLAG, "--confi", "--conf", "--con"],
+    short: Some('c'),
+    cluster_flags: &['h', 'v'],
+};
 
 /// An empty YAML mapping: Aider rejects an empty or comment-only file, and `{}` sets no option (design D5).
 pub const INITIAL_CONFIG: &[u8] = b"{}\n";

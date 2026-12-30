@@ -23,7 +23,8 @@ const FILE_NAME: &str = "config.yaml";
 /// Every spelling of the option Continue launches with; `--config` first, so it is the one reported.
 /// Only this spelling was measured — the probe's candidate sweep probed file contents, not flag
 /// spellings, so Q6 stays unanswered and no abbreviation may ride along unmeasured (tracked debt).
-const CONFIG_OPTION: ConflictOption = ConflictOption { long: &[FLAG], short: None };
+const CONFIG_OPTION: ConflictOption =
+    ConflictOption { long: &[FLAG], short: None, cluster_flags: &[] };
 
 /// A zero-byte `config.yaml`: the smallest content the agent accepts (candidate sweep: `""`, `# nothing`
 /// and `{}` all exited 0) that sets no option, so it is what ships per §8.4 — a config-file adapter

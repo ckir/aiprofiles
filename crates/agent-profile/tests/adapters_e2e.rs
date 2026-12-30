@@ -240,6 +240,32 @@ fn aider_conflict_is_reported_even_when_aider_is_not_installed() {
     assert_eq!(output.status.code(), Some(2), "{}", stderr(&output));
 }
 
+/// `-vc f` is `-v` then `-c f` to Aider, so it is refused like `-c f`; after the agent's own `--` it is
+/// positional data and is not scanned.
+#[test]
+fn aider_conflict_inside_a_cluster_of_value_less_flags_is_refused() {
+    let root = Root::empty();
+    let output =
+        root.agent_profile(["aider", "work", "--", "-vc", "f"]).env("PATH", "").output().unwrap();
+    assert_eq!(output.status.code(), Some(2), "{}", stderr(&output));
+    assert!(
+        stderr(&output).contains("`-c` conflicts with how agent-profile selects the aider profile"),
+        "{}",
+        stderr(&output)
+    );
+    let output = root
+        .agent_profile(["aider", "work", "--", "--", "-vc", "f"])
+        .env("PATH", "")
+        .output()
+        .unwrap();
+    assert_eq!(
+        output.status.code(),
+        Some(3),
+        "not refused, so it reaches discovery: {}",
+        stderr(&output)
+    );
+}
+
 #[test]
 fn an_invalid_profile_name_wins_over_a_conflict() {
     let root = Root::empty();

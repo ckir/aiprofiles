@@ -49,7 +49,7 @@ static METADATA: AdapterMetadata = AdapterMetadata {
         },
     ],
     env: &[EnvOverride { name: VAR, sensitive: false }],
-    conflicts: &[ConflictOption { long: &["--fake-profile"], short: None }],
+    conflicts: &[ConflictOption { long: &["--fake-profile"], short: None, cluster_flags: &[] }],
     credential_env: &[],
 };
 

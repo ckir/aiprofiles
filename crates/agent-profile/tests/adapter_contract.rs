@@ -489,6 +489,20 @@ fn metadata_invariants() {
         for option in metadata.conflicts.iter().chain(mechanism_option.iter().copied()) {
             assert!(!option.long.is_empty(), "{id}: a conflict option declares no long spelling");
             assert!(option.long.iter().all(|spelling| spelling.starts_with("--")), "{id}");
+            // A cluster flag is matched byte by byte and must not be the option itself.
+            match option.short {
+                None => assert!(
+                    option.cluster_flags.is_empty(),
+                    "{id}: cluster flags without a short form"
+                ),
+                Some(short) => assert!(
+                    option
+                        .cluster_flags
+                        .iter()
+                        .all(|flag| flag.is_ascii_alphanumeric() && *flag != short),
+                    "{id}: a cluster flag must be ASCII and differ from -{short}"
+                ),
+            }
         }
     }
     ids.sort_unstable();

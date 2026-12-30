@@ -7,7 +7,8 @@ Near-term work. Sub-project scope lives in [ROADMAP.md](ROADMAP.md).
 - [x] **Launching `.cmd`/`.bat` shims without shell mediation** (spec §20, §23.2). Decided in SP2 (design D2):
       shims are refused, never parsed; the error names the `[agents.<id>] executable` setting.
 - [ ] Aider conflict scan is shallow (spec §21): option values are not parsed, so a value equal to a conflicting
-      spelling (`--message --config`) is refused, and clustered short options (`-vc f`) are not detected.
+      spelling (`--message --config`) is refused. Skipping values needs Aider's whole option table, which the
+      evidence truncates. (Clustered short options such as `-vc f` are detected since 2026-12-30.)
 - [x] Credential variables that bypass isolation: `doctor` now names each documented bypass variable that is set
       (`credential_env`, exact names, name only, informational, no exit-code change). A vendor's new variable is not
       flagged until it is added to that adapter's list; suppressing the note for an intentional ambient key is not built.
