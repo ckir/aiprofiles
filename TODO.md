@@ -51,8 +51,9 @@ Design: [docs/superpowers/specs/2026-09-15-sp3-resolution-design.md](docs/superp
       paths. On Windows the network refusal also refuses a repository on a volume without a drive letter, a local
       worktree of a repository on a share, and a share reached through two server spellings.
 - [ ] A mapping made in the main checkout does not apply in its linked worktrees.
-- [ ] A `link` or `unlink` that changes `config.toml` rewrites it with LF line endings and without a byte-order
-      mark (`toml_edit` renders that way); a command that changes nothing leaves the file untouched.
+- [x] A `link` or `unlink` that changes `config.toml` now keeps the file's byte-order mark and, when its first line
+      ending is CRLF, CRLF line endings (`toml_edit` renders LF with no mark; `config::restore_encoding` puts the
+      original's back). A command that changes nothing still leaves the file untouched.
 - [ ] A stdout write that fails after `link` or `unlink` already changed `config.toml` exits 1 (`Io`), so the change
       is not visible in the output or the exit code; `<agent> resolve` with no profile loses its exit 4 the same way.
       Decide whether a write failure after a committed change deserves its own exit code.

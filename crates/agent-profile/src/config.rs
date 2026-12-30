@@ -421,13 +421,15 @@ pub(crate) fn update_with(
         .map_err(|error| invalid(&config_path, None, format!("TOML syntax error: {error}")))?;
 
     // 5. The edit, re-validated. An edit that changes nothing writes nothing. The rendering before the edit is
-    // the comparison, not the file text: rendering normalizes line endings and drops a byte-order mark.
+    // the comparison, not the file text: rendering normalizes line endings and drops a byte-order mark, which
+    // `restore_encoding` then puts back for a write that does change something.
     let unedited = document.to_string();
     edit(&mut document)?;
     let updated = document.to_string();
     if updated == unedited {
         return Ok(());
     }
+    let updated = restore_encoding(&text, updated);
     parse(&config_path, updated.as_bytes())?;
 
     // 6. The temp file in the same directory, synced.
@@ -461,6 +463,16 @@ pub(crate) fn update_with(
     // 8. The lock is released when `lock` drops.
     drop(lock);
     Ok(())
+}
+
+/// `rendered` (which `toml_edit` writes with LF line endings and no byte-order mark) in the encoding of
+/// `original`, the file text it was parsed from: the byte-order mark is put back when the original had one,
+/// and every LF becomes CRLF when the original's first line ending was CRLF. A file with mixed line endings
+/// follows its first one.
+fn restore_encoding(original: &str, rendered: String) -> String {
+    let crlf = original.find('\n').is_some_and(|index| original[..index].ends_with('\r'));
+    let body = if crlf { rendered.replace('\n', "\r\n") } else { rendered };
+    if original.starts_with('\u{FEFF}') { format!("\u{FEFF}{body}") } else { body }
 }
 
 /// Reads the configuration under the same exclusive lock as `update` (spec §18, design §6.4). It does
@@ -1276,6 +1288,44 @@ mod tests {
                 bytes,
                 "NothingToRemove rewrote the file"
             );
+        }
+    }
+
+    #[test]
+    fn a_changing_write_keeps_the_files_bom_and_crlf() {
+        let repo = host("/src/acme", r"C:\src\acme");
+        let other = host("/src/other", r"C:\src\other");
+        let body = format!(
+            "default_profile = \"work\"\r\n\r\n[repositories.{}]\r\nprofile = \"work\"\r\n",
+            key(repo)
+        );
+        for bytes in
+            [body.clone().into_bytes(), [b"\xef\xbb\xbf".as_slice(), body.as_bytes()].concat()]
+        {
+            let (_dir, root) = temp_root();
+            fs::write(root.config_path(), &bytes).unwrap();
+            assert_eq!(
+                link(&root, Path::new(other), None, &name("other")).unwrap(),
+                LinkOutcome::Linked
+            );
+            let written = fs::read(root.config_path()).unwrap();
+            assert_eq!(
+                written.starts_with(b"\xef\xbb\xbf"),
+                bytes.starts_with(b"\xef\xbb\xbf"),
+                "the byte-order mark was not kept as it was"
+            );
+            let bare_lf = written
+                .iter()
+                .enumerate()
+                .any(|(index, byte)| *byte == b'\n' && (index == 0 || written[index - 1] != b'\r'));
+            assert!(
+                !bare_lf,
+                "a CRLF file got an LF line ending: {:?}",
+                String::from_utf8_lossy(&written)
+            );
+            let config = Config::load(&root).unwrap();
+            assert_eq!(config.mapping(Path::new(repo)).unwrap().profile, Some(name("work")));
+            assert_eq!(config.mapping(Path::new(other)).unwrap().profile, Some(name("other")));
         }
     }
 
