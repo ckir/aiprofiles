@@ -471,7 +471,8 @@ pub(crate) fn update_with(
 /// follows its first one.
 fn restore_encoding(original: &str, rendered: String) -> String {
     let crlf = original.find('\n').is_some_and(|index| original[..index].ends_with('\r'));
-    let body = if crlf { rendered.replace('\n', "\r\n") } else { rendered };
+    // Untouched raw text (a multi-line string) can already carry CRLF, so fold to LF before expanding.
+    let body = if crlf { rendered.replace("\r\n", "\n").replace('\n', "\r\n") } else { rendered };
     if original.starts_with('\u{FEFF}') { format!("\u{FEFF}{body}") } else { body }
 }
 
@@ -1327,6 +1328,27 @@ mod tests {
             assert_eq!(config.mapping(Path::new(repo)).unwrap().profile, Some(name("work")));
             assert_eq!(config.mapping(Path::new(other)).unwrap().profile, Some(name("other")));
         }
+    }
+
+    /// `toml_edit` keeps an untouched multi-line string's raw text, CRLF included, so expanding every LF again
+    /// would write `\r\r\n`, which the re-parse refuses: `link` then called a valid file invalid.
+    #[test]
+    fn a_crlf_file_with_a_multi_line_string_stays_valid_after_a_write() {
+        let (_dir, root) = temp_root();
+        let other = host("/src/other", r"C:\src\other");
+        fs::write(root.config_path(), "default_profile = \"\"\"\r\nwork\"\"\"\r\n").unwrap();
+        assert_eq!(
+            link(&root, Path::new(other), None, &name("other")).unwrap(),
+            LinkOutcome::Linked
+        );
+        let written = fs::read(root.config_path()).unwrap();
+        assert!(
+            !written.windows(3).any(|w| w == b"\r\r\n"),
+            "{:?}",
+            String::from_utf8_lossy(&written)
+        );
+        let config = Config::load(&root).unwrap();
+        assert_eq!(config.default_profile(), Some(&name("work")));
     }
 
     fn temp_files(root: &AppRoot) -> Vec<String> {
