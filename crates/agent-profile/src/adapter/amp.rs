@@ -40,8 +40,8 @@ static METADATA: AdapterMetadata = AdapterMetadata {
     support: SupportLevel::Proven,
     evidence: AdapterEvidence {
         mechanism_id: "amp-settings-file-v1",
-        verified_at: "2026-10-25",
-        upstream_version: "0.0.1792872041-gb83e0b",
+        verified_at: "2026-12-30",
+        upstream_version: "0.0.1798617651-g9ff967",
         source_url: "https://ampcode.com/docs/cli/settings",
         notes: "measured in a sandbox at 0.0.1792872041-gb83e0b: a launch with --settings-file exits 0, \
                 but the agent's own writes did not follow it — `accounts.json` and `device-id.json` were \
