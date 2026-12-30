@@ -291,7 +291,10 @@ contract suite (§8.1) enforces that every variable a plan sets is declared, and
 Matching works on `OsStr::as_encoded_bytes()`, so non-UTF-8 arguments are scanned too; every spelling is
 ASCII, which makes a byte-prefix comparison exact on all platforms. An opaque argument matches a
 `ConflictOption` when, for any `long` spelling `L`, it equals `L` or starts with `L=`; or, when `short` is
-`Some(c)`, it equals `-c` or starts with `-c` followed by at least one byte.
+`Some(c)`, it equals `-c` or starts with `-c` followed by at least one byte; or (added 2026-12-30) it is one `-`
+followed by at least one of the option's `cluster_flags` and then `c`. `cluster_flags` lists the agent's
+value-less short flags as its evidence shows them (Aider: `h`, `v`, from the 0.86.2 usage synopsis), so `-vc f`
+is refused like `-c f`. The error still prints only `-c`.
 
 - The scan stops at the first `--` among the opaque arguments; later arguments are positional for the agent.
 - The first match fails with `Error::ArgumentConflict { agent: String, option: String, mechanism: &'static str }`
@@ -306,7 +309,7 @@ ASCII, which makes a byte-prefix comparison exact on all platforms. An opaque ar
   no lossy conversion is involved.
 
 **Known limits (TODO.md):** values are not parsed, so a value equal to a conflicting spelling (for example
-`--message --config`) is refused; clustered short options (`-vc f`) are not detected.
+`--message --config`) is refused. Clustered short options (`-vc f`) are detected since 2026-12-30.
 
 ## 7. Executable discovery and reporting
 
@@ -471,7 +474,7 @@ Every new test must fail under a logic mutant of the behaviour it guards (PINNIN
 
 ## 10. Known limits
 
-- Conflict scan false positive and clustered short options (§6).
+- Conflict scan false positive (§6); clustered short options are detected since 2026-12-30.
 - Credential isolation is `Conditional` for Claude and Codex: inherited credential variables (D8) are passed
   through unchanged; SP2 neither strips nor warns about them.
 - Aider isolation is configuration layering only; the report says so on every launch.

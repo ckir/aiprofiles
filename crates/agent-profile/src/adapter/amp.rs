@@ -23,7 +23,8 @@ const FILE_NAME: &str = "settings.json";
 /// Every spelling of the option Amp launches with; `--settings-file` first, so it is the one reported.
 /// Only this spelling was measured — the probe's candidate sweep probed file contents, not flag
 /// spellings, so Q6 stays unanswered and no abbreviation may ride along unmeasured (tracked debt).
-const SETTINGS_OPTION: ConflictOption = ConflictOption { long: &[FLAG], short: None };
+const SETTINGS_OPTION: ConflictOption =
+    ConflictOption { long: &[FLAG], short: None, cluster_flags: &[] };
 
 /// A zero-byte `settings.json`: the smallest content the agent accepts (candidate sweep: the empty
 /// file and {} both exited 0) that sets no option, so it is what ships per §8.4 — a settings-file

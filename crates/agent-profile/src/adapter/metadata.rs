@@ -79,6 +79,10 @@ pub struct ConflictOption {
     /// Every accepted spelling, each starting with `--`.
     pub long: &'static [&'static str],
     pub short: Option<char>,
+    /// The agent's value-less short flags, as its evidence shows them, that may come before `short` in one
+    /// argument (`-vc f` is `-v -c f` to an argparse agent). A later value-taking short option the list does
+    /// not name can only make the scan refuse too much, never miss a conflict. Empty when `short` is `None`.
+    pub cluster_flags: &'static [char],
 }
 
 impl ConflictOption {
@@ -116,7 +120,15 @@ impl ConflictOption {
         let letter = self.short?;
         let mut flag = [0u8; 4];
         let flag = format!("-{}", letter.encode_utf8(&mut flag));
-        bytes.starts_with(flag.as_bytes()).then_some(flag)
+        if bytes.starts_with(flag.as_bytes()) {
+            return Some(flag);
+        }
+        // A cluster: one `-`, then at least one of the value-less `cluster_flags`, then the short option. Every
+        // flag is ASCII, so comparing a byte as a `char` is exact.
+        let rest = bytes.strip_prefix(b"-").filter(|rest| !rest.starts_with(b"-"))?;
+        let skipped =
+            rest.iter().take_while(|byte| self.cluster_flags.contains(&char::from(**byte))).count();
+        (skipped > 0 && rest[skipped..].starts_with(&flag.as_bytes()[1..])).then_some(flag)
     }
 }
 
@@ -261,8 +273,27 @@ mod tests {
     use super::*;
     use std::ffi::OsString;
 
-    const AIDER_CONFIG: ConflictOption =
-        ConflictOption { long: &["--config", "--confi", "--conf", "--con"], short: Some('c') };
+    const AIDER_CONFIG: ConflictOption = ConflictOption {
+        long: &["--config", "--confi", "--conf", "--con"],
+        short: Some('c'),
+        cluster_flags: &['h', 'v'],
+    };
+
+    /// Aider's evidenced value-less short flags (`-h`, `-v`) may share one argument with `-c`, so `-vc f`
+    /// selects a configuration file as surely as `-c f`. Only the matched spelling is ever reported.
+    #[test]
+    fn clustered_value_less_flags_before_the_short_option_are_a_conflict() {
+        for arg in ["-vc", "-vcf", "-hvc", "-vvc", "-cv"] {
+            assert_eq!(
+                AIDER_CONFIG.matched_spelling(OsStr::new(arg)).as_deref(),
+                Some("-c"),
+                "{arg}"
+            );
+        }
+        for arg in ["-vx", "--vc", "-v", "-vh", "-xc", "-v-c"] {
+            assert_eq!(AIDER_CONFIG.matched_spelling(OsStr::new(arg)), None, "{arg}");
+        }
+    }
 
     #[test]
     fn long_spellings_match_exactly_or_with_an_equals_value() {
@@ -279,7 +310,7 @@ mod tests {
 
     #[test]
     fn an_option_without_a_short_form_matches_only_long_spellings() {
-        let option = ConflictOption { long: &["--fake-profile"], short: None };
+        let option = ConflictOption { long: &["--fake-profile"], short: None, cluster_flags: &[] };
         assert!(option.matches(OsStr::new("--fake-profile=x")));
         assert!(!option.matches(OsStr::new("-f")));
     }
