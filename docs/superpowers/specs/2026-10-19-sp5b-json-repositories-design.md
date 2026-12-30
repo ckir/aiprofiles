@@ -333,7 +333,8 @@ agents:       claude=personal
   `<app root>/profiles/<name>` (`AppRoot::profiles_dir()`, never the repository) is not a directory.
   `agents:` lists `id=profile` pairs in key order or `none`; a pair gains ` (no profile directory)` under
   the same rule and ` (unknown agent)` when this build's registry does not know the id (SP3 known limit:
-  such a mapping is removable only by editing `config.toml`); when both apply, `(no profile directory)`
+  such a mapping was removable only by editing `config.toml` until 2026-12-30, when `<agent> unlink` began
+  accepting a mapped unknown id); when both apply, `(no profile directory)`
   comes first, then `(unknown agent)` (panel round 2, S6-1).
 - An entry with neither a `profile` nor an `agents` field (valid under SP3 design §6.1, reachable by hand
   editing) maps nothing; its block gains `note:         maps nothing; remove it by editing config.toml`.

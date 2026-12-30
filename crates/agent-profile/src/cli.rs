@@ -536,9 +536,14 @@ fn split(argv: Vec<OsString>, known: &[&str]) -> Result<Invocation> {
     if has_version(&tokens) {
         return Ok(Invocation::Version);
     }
-    // 3. Unknown agent (exact, case-sensitive).
+    // 3. Unknown agent (exact, case-sensitive). `unlink` alone may name a well-formed unknown id, because a
+    // mapping for an agent this build does not know can only be removed that way; whether config.toml maps it
+    // is checked once the configuration is loaded, so a typo is still an unknown agent.
     let agent = match agent_word.to_str() {
         Some(agent) if known.contains(&agent) => agent.to_owned(),
+        Some(agent) if first == Some("unlink") && AgentId::parse(agent).is_some() => {
+            agent.to_owned()
+        }
         _ => {
             return Err(Error::UnknownAgent {
                 agent: agent_word.to_string_lossy().into_owned(),
@@ -898,6 +903,19 @@ fn run_command(
     }
     let cwd = base_dir(repo.as_deref())?;
     if command == CommandWord::Unlink {
+        // Parsing let an unknown id through for `unlink` only; it stands only if a mapping names it.
+        if let Some(id) = &agent {
+            let known = adapter::known_agents();
+            let mapped = || config.mappings().any(|(_, mapping)| mapping.agents.contains_key(id));
+            if !known.contains(&id.as_str()) && !mapped() {
+                let error = Error::UnknownAgent {
+                    agent: id.to_string(),
+                    known: known.iter().map(|known| (*known).to_owned()).collect(),
+                    unknown_configured: Vec::new(),
+                };
+                return Err(with_unknown_configured(error, Some(&config), &known));
+            }
+        }
         return run_unlink(&root, &config, agent.as_ref(), &cwd, repo.as_deref());
     }
     let start = match &repo {

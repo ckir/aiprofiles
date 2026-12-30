@@ -623,8 +623,10 @@ reason if one does.
   with a name Windows forbids (for example `aux` or `work.`) is invalid on Windows and every command there exits
   4 until the name is edited.
 - An agent mapping for an agent this build does not know (for example `agents.gemini` from a newer version, or
-  `agents.fake` written by a debug build) cannot be removed with `<agent> unlink`, which refuses unknown agents;
-  it is removed by editing `config.toml`, and SP5's `delete` refusal must name the key and field to edit.
+  `agents.fake` written by a debug build): closed 2026-12-30. `<agent> unlink` accepts a well-formed unknown id
+  when `config.toml` maps it (any other unknown id is still `UnknownAgent`, exit 2, so a typo is caught); every
+  other command still refuses unknown agents. `delete` never names such a mapping, because another agent's
+  mapping does not block it (SP5a §3.2).
 - Shared multi-user machines (deferred by the owner after panel round 3, to be revisited with `doctor` in SP5
   together with a `safe.directory`-style escape hatch): discovery does not check who owns a `.git`. Another
   local user who can create `C:\.git` or `/tmp/.git` can make commands in non-repository directories below it

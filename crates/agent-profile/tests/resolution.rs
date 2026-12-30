@@ -316,6 +316,33 @@ fn link_and_unlink_with_and_without_repo() {
     assert_eq!(stdout(&output), format!("linked fake: {shown} -> work\n"));
 }
 
+/// A mapping for an agent this build does not know (written by another build, or by hand) can be removed with
+/// `<agent> unlink`; an id that config.toml does not map is still an unknown agent, so a typo is caught.
+#[test]
+fn an_unknown_agents_mapping_can_be_unlinked_and_a_typo_still_cannot() {
+    let root = Root::new();
+    let (_dir, base) = scratch();
+    let repository = base.join("acme");
+    git_dir(&repository);
+    configure(&root, None, &mapping(&repository, "agents = { gone = \"work\" }"));
+
+    let output = run(&root, &repository, &["gone", "unlink"]);
+    assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
+    assert_eq!(stdout(&output), format!("unlinked gone: {} (was work)\n", repository.display()));
+    let config = fs::read_to_string(root.path().join("config.toml")).unwrap();
+    assert!(!config.contains("gone"), "{config}");
+
+    let output = run(&root, &repository, &["cluade", "unlink"]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(stderr(&output).contains("unknown agent `cluade`"), "{}", stderr(&output));
+
+    // Only `unlink` is relaxed, and only for a mapped id.
+    configure(&root, None, &mapping(&repository, "agents = { gone = \"work\" }"));
+    let output = run(&root, &repository, &["gone", "link", "work"]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(stderr(&output).contains("unknown agent `gone`"), "{}", stderr(&output));
+}
+
 #[test]
 fn a_repository_unlink_names_the_agent_mappings_it_leaves_behind() {
     let root = Root::new();

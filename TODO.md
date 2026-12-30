@@ -43,8 +43,9 @@ Design: [docs/superpowers/specs/2026-09-15-sp3-resolution-design.md](docs/superp
       spellings of one directory are two repository identities.
 - [ ] Profile names in `config.toml` are validated with the host's rules, so a name Windows forbids makes a synced
       configuration invalid on Windows.
-- [ ] An agent mapping for an agent this build does not know cannot be removed with `<agent> unlink`; SP5's
-      `delete` refusal must name the key and field to edit.
+- [x] An agent mapping for an agent this build does not know can now be removed with `<agent> unlink`, which
+      accepts a well-formed unknown id when `config.toml` maps it (an unmapped one is still an unknown agent).
+      `delete` never names such a mapping: another agent's mapping does not block it (SP5a §3.2).
 - [ ] Shared multi-user machines (revisit with `doctor` in SP5, with a `safe.directory`-style escape hatch):
       discovery does not check who owns a `.git`, and a local user who swaps a checked file for a FIFO can block it.
 - [ ] Unix automount paths and Windows mapped drive letters in a `gitdir`/`commondir` are not detected as network
