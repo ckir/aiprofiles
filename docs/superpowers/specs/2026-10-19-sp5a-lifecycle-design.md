@@ -88,7 +88,11 @@ prompt text (advisory), and once under the lock after confirmation (authoritativ
    directory is agent-writable, so the earlier checks are stale. If the entry has vanished meanwhile, report
    the "does not exist" outcome and exit 0 (the desired state holds).
 7. Authoritative reference check. Refuse if referenced (exit 4, error `ProfileReferenced`, V3 §16.1 text,
-   extended to list each referencing repository path and field, and `default_profile`). References:
+   extended to list each referencing repository path and field, and `default_profile`). `default_profile` is
+   kept out of the mapping list and out of "unlink", since no command changes it: alone it reads `it is
+   referenced by default_profile in config.toml; edit it to change the default, then retry deletion`, and
+   beside mappings the V3 text is followed by ` - default_profile in config.toml also names it; edit it to
+   change the default`. References:
    - a repository-wide mapping `profile = P`, which applies to every agent, so it blocks `delete <any
      agent> P`;
    - an agent mapping `agents.<A> = P` for THIS agent only (owner decision, §9: an `agents.codex = P`
@@ -108,9 +112,10 @@ prompt text (advisory), and once under the lock after confirmation (authoritativ
    may be PARTIALLY removed and can be retried (deletion is not atomic), and never says "deleted". The lock is released on every path.
 9. Output `deleted profile 'work' for claude: <path>`.
 - A profile with no directory entry: exit 0, `profile 'work' for claude does not exist; nothing to delete`,
-  no prompt, no lock. If the advisory check finds a mapping or `default_profile` still naming it, a second
-  stderr line says so (`note: still referenced by <list>; unlink it`), because the invariant of V3 §31 was
-  already violated by hand-editing and silence would hide it. Exit stays 0. (My call, §9.)
+  no prompt, no lock. If the advisory check finds a mapping or `default_profile` still naming it, stderr says
+  so (`note: still referenced by <mappings>; unlink it before deleting` for mappings, and a separate `note:
+  default_profile in config.toml still names it; edit it to change the default`), because the invariant of
+  V3 §31 was already violated by hand-editing and silence would hide it. Exit stays 0. (My call, §9.)
 - Known limit, stated not solved: launch takes no lock (SP2 §4.4), so a launch or a `create` racing a delete can
   re-materialise the directory. Mappings cannot dangle (the lock covers `link`); a freshly launched profile
   can reappear. V3 §16.2 accepts that deletion does not enumerate running processes.

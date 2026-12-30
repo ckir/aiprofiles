@@ -1129,13 +1129,21 @@ fn run_delete(
     match lifecycle::delete_target(root, agent, profile)? {
         None => {
             write_lines(&[output::missing_profile_line(agent.as_str(), profile)])?;
-            // A profile whose directories are gone can still be blocked by a mapping, which the user
-            // cannot delete and must unlink first (SP5a design §3).
-            if !references.is_empty() {
+            // A profile whose directories are gone can still be named by a mapping, which the user must
+            // unlink, or by `default_profile`, which only an edit of config.toml changes (SP5a design §3).
+            let (mappings, default) = lifecycle::split_default(&references);
+            if !mappings.is_empty() {
                 let _ = writeln!(
                     io::stderr(),
                     "agent-profile: note: still referenced by {}; unlink it before deleting",
-                    references.join(", ")
+                    mappings.join(", ")
+                );
+            }
+            if default {
+                let _ = writeln!(
+                    io::stderr(),
+                    "agent-profile: note: default_profile in config.toml still names it; edit it to change \
+                     the default"
                 );
             }
             Ok(0)
