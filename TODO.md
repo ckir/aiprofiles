@@ -144,6 +144,11 @@ code — a metadata edit plus an `off-ci` transcript:
       for another platform (`DOCKER_DEFAULT_PLATFORM`, Rosetta x86_64 default) gets the wrong binary. Pass the
       engine's build architecture instead if that setup is needed.
 
+- [ ] The superpowers executing-plans `task-done` script (a development tool outside this repository) records
+      the last line of the test output, and `just test` ends with the doctest run, so every plan-ledger completion
+      line reads `test result: ok. 0 passed` instead of the nextest count. Pass a test command that ends with the
+      nextest summary (for example `cargo nextest run --workspace --no-tests=pass`), or report it upstream.
+
 ## Scaffold follow-ups
 
 - [ ] Run `lefthook install` in each clone
