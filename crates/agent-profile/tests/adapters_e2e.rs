@@ -245,14 +245,20 @@ fn aider_conflict_is_reported_even_when_aider_is_not_installed() {
 #[test]
 fn aider_conflict_inside_a_cluster_of_value_less_flags_is_refused() {
     let root = Root::empty();
-    let output =
-        root.agent_profile(["aider", "work", "--", "-vc", "f"]).env("PATH", "").output().unwrap();
-    assert_eq!(output.status.code(), Some(2), "{}", stderr(&output));
-    assert!(
-        stderr(&output).contains("`-c` conflicts with how agent-profile selects the aider profile"),
-        "{}",
-        stderr(&output)
-    );
+    for cluster in ["-vc", "-hc"] {
+        let output = root
+            .agent_profile(["aider", "work", "--", cluster, "f"])
+            .env("PATH", "")
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(2), "{cluster}: {}", stderr(&output));
+        assert!(
+            stderr(&output)
+                .contains("`-c` conflicts with how agent-profile selects the aider profile"),
+            "{cluster}: {}",
+            stderr(&output)
+        );
+    }
     let output = root
         .agent_profile(["aider", "work", "--", "--", "-vc", "f"])
         .env("PATH", "")
