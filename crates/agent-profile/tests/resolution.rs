@@ -343,6 +343,23 @@ fn an_unknown_agents_mapping_can_be_unlinked_and_a_typo_still_cannot() {
     assert!(stderr(&output).contains("unknown agent `gone`"), "{}", stderr(&output));
 }
 
+/// `unlink` accepts an unknown agent word only when it is a well-formed agent id; anything else is still an
+/// unknown agent, never a crash and never a change to `config.toml`.
+#[test]
+fn a_malformed_agent_word_before_unlink_is_an_unknown_agent() {
+    let root = Root::new();
+    let (_dir, base) = scratch();
+    let repository = base.join("acme");
+    git_dir(&repository);
+    configure(&root, None, &mapping(&repository, "agents = { gone = \"work\" }"));
+    let before = fs::read(root.path().join("config.toml")).unwrap();
+
+    let output = run(&root, &repository, &["UPPER", "unlink"]);
+    assert_eq!(output.status.code(), Some(2), "{}", stderr(&output));
+    assert!(stderr(&output).contains("unknown agent `UPPER`"), "{}", stderr(&output));
+    assert_eq!(fs::read(root.path().join("config.toml")).unwrap(), before);
+}
+
 #[test]
 fn a_repository_unlink_names_the_agent_mappings_it_leaves_behind() {
     let root = Root::new();
