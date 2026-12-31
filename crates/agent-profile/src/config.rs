@@ -1378,6 +1378,50 @@ mod tests {
         assert_eq!(Config::load(&root).unwrap().agent_executable("fake"), Some(Path::new(exe)));
     }
 
+    /// A file with no line ending at all has no CRLF to keep: "every line ending was CRLF" must not hold
+    /// vacuously, or an empty or one-line file would come back with CRLF endings.
+    #[test]
+    fn a_file_with_no_line_ending_stays_lf_after_a_write() {
+        let other = host("/src/other", r"C:\src\other");
+        for original in ["", "default_profile = \"work\""] {
+            let (_dir, root) = temp_root();
+            fs::write(root.config_path(), original).unwrap();
+            assert_eq!(
+                link(&root, Path::new(other), None, &name("other")).unwrap(),
+                LinkOutcome::Linked
+            );
+            let written = fs::read(root.config_path()).unwrap();
+            assert!(
+                written.contains(&b'\n'),
+                "{original:?}: {:?}",
+                String::from_utf8_lossy(&written)
+            );
+            assert!(
+                !written.contains(&b'\r'),
+                "{original:?} came back with CR: {:?}",
+                String::from_utf8_lossy(&written)
+            );
+        }
+    }
+
+    /// The byte-order mark is kept on its own, not only together with CRLF.
+    #[test]
+    fn a_changing_write_keeps_the_byte_order_mark_of_an_lf_file() {
+        let (_dir, root) = temp_root();
+        let other = host("/src/other", r"C:\src\other");
+        fs::write(root.config_path(), "\u{FEFF}default_profile = \"work\"\n").unwrap();
+        assert_eq!(
+            link(&root, Path::new(other), None, &name("other")).unwrap(),
+            LinkOutcome::Linked
+        );
+        let written = fs::read(root.config_path()).unwrap();
+        assert!(written.starts_with(b"\xef\xbb\xbf"), "{:?}", String::from_utf8_lossy(&written));
+        assert!(!written.contains(&b'\r'), "{:?}", String::from_utf8_lossy(&written));
+        let config = Config::load(&root).unwrap();
+        assert_eq!(config.default_profile(), Some(&name("work")));
+        assert_eq!(config.mapping(Path::new(other)).unwrap().profile, Some(name("other")));
+    }
+
     fn temp_files(root: &AppRoot) -> Vec<String> {
         fs::read_dir(root.path())
             .unwrap()
