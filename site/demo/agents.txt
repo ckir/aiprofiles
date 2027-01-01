@@ -102,7 +102,7 @@ version:      2026.12.29-c9d2c23 (verified 2026-12-30)
 isolation:    config: supported
                 measured: `+ f /home/agent/probe-target/cli-config.json` — the agent's one pre-network write followed CURSOR_CONFIG_DIR into the target, and the watched fallback location recorded `f /home/agent/.config/cursor  (absent)`, so the XDG fallback was not chosen
               credentials: unknown
-                unmeasured: where stored credentials live was not established (Q4) — no login/auth step ran and no credential-bearing file surfaced anywhere in the delta; `CURSOR_API_KEY` (strings: `documented CURSOR_API_KEY: present`) and `CURSOR_API_KEY_FILE` (help: `--api-key-file`) are the documented bypass variables, and no stored-credential observation was made
+                unmeasured: where stored credentials live was not established (Q4) — no login/auth step ran and no credential-bearing file surfaced anywhere in the delta; `CURSOR_API_KEY` (strings: `documented CURSOR_API_KEY: present`), `GROK_BUILD_API_KEY` (help: `--api-key`) and `CURSOR_API_KEY_FILE` (help: `--api-key-file`) are the documented bypass variables, and no stored-credential observation was made
               state: unknown
                 unmeasured: the agent wrote only `cli-config.json` before it needed network access, so no session/state file was observable — the delta tail names nothing beyond `+ f /home/agent/probe-target/cli-config.json`
 
