@@ -1,7 +1,7 @@
 custody: ci
-run-id: 40146391660
-run-url: https://github.com/ckir/aiprofiles/actions/runs/40146391660
-harness-commit: e51b7714ef11ba55e69db6cadbb4fd1bda676a00
+run-id: 52724684102
+run-url: https://github.com/ckir/aiprofiles/actions/runs/52724684102
+harness-commit: 320a20e6ba8ec3af894c9067a9f3f6b4fc770546
 ---
 install:
   npm install --global @ampcode/cli
@@ -15,8 +15,8 @@ exit-codes:
   candidate-3 0
 probe-exit: 0
 version:
-  0.0.1792872041-gb83e0b (released 2026-10-24T20:00:41.000Z, 4h ago)
-version-extracted: 0.0.1792872041-gb83e0b
+  0.0.1798617651-g9ff967 (released 2026-12-30T08:00:51.000Z, 1h ago)
+version-extracted: 0.0.1798617651-g9ff967
 help:
   Amp CLI
   
@@ -33,11 +33,21 @@ help:
     orb                                  Commands for Amp-managed orbs
       provider                           Run self-hosted orbs from inside your network by pulling lifecycle jobs from Amp
                                          over HTTPS
+        setup-url                        From a spawn hook, show the user an Open Setup Page card for this orb while the
+                                         spawn waits on them. Takes --token and --amp-url like amp orb provider.
+        create                           Create a self-hosted orb provider and save its token with your Amp credentials,
+                                         where amp orb provider reads it
+        set-default                      Make a self-hosted orb provider your Default Orb for new threads; pass builtin
+                                         for Amp's built-in orbs
+        ensure                           Create your personal self-hosted orb provider, or give it a new token when this
+                                         machine does not hold its current one, and save the token where amp orb provider
+                                         reads it
       bootstrap                          Connect this orb to its thread actor
       system-metrics                     Print historical orb system metrics for a thread URL or ID
       portal                             Register a portal for an existing process and print its URL; use "amp orb service
                                          start" for long-lived servers
         access                           Set portal access
+        list                             List the thread's portals that have a custom hostname or public access
       service                            [alias: services] Manage long-lived services (dev servers, watchers) as
                                          supervised processes that survive Amp CLI updates and restart on failure
         ensure                           Ensure every service declared in .amp/services.yaml is running and exposed at its
@@ -65,16 +75,32 @@ help:
       login-url                          Mint a single-use login URL (valid ~60s) that signs a non-browser client into an
                                          Amp portal URL; fetching it once sets the portal session cookie and redirects to
                                          the portal page
-    net                                  Amp Net: send an orb’s outbound traffic through an exit node on your own machine
-                                         (for example a residential connection)
+    net                                  Orb Network Routing: let an orb use your computer’s network connection, for sites
+                                         that block the cloud
       exit-node                          Run this machine as an exit node for your orbs: it appears in your runner list
                                          and any orb thread you own can route through it with `amp net route`
-      route                              In an orb: send this orb’s traffic through one of your exit nodes (by ID or
-                                         hostname). With no argument, list available exit nodes.
-      status                             In an orb: show whether Amp Net is configured and which exit node is connected
+      route                              In an orb: `on` sends this orb’s traffic through any of your computers that share
+                                         their network, switching when one goes offline, and uses the orb’s own network
+                                         while none is connected; `off` uses the orb’s own network; an exit node ID or
+                                         hostname pins one, and the orb’s web traffic fails while that computer is
+                                         offline. With no argument, list available exit nodes.
+      status                             In an orb: show whether it uses your computer’s network connection, and which
+                                         computer
       ping                               In an orb: measure the round trip from this orb to the connected exit node
       run                                In an orb: run one command with its network traffic sent through the exit node,
                                          without changing orb-wide configuration
+    profile                              Amp Profiles: the orb Desktop Chrome’s sign-ins, saved passwords, and site data,
+                                         saved by Amp so they follow you across orbs
+      list                               List your profiles with their IDs and mark the one this orb uses
+      create                             Create an empty profile
+      rename                             Rename a profile; threads using it keep using it
+      delete                             [alias: rm] Delete a profile with its saved sign-ins and site data; threads using
+                                         it switch to a clean profile
+      use                                Use a profile in this orb’s Chrome; Chrome restarts with it. Waits until it is
+                                         applied. Only profiles allowed for the agent in Settings › Profiles can be used
+                                         this way.
+      none                               Stop using a profile; Chrome restarts with a clean profile
+      status                             Show which profile this orb uses and when it was last saved
     runner                               Inspect and change the amp --no-tui runners on this machine
       list                               List the running runners on this machine and the directories they serve
       dirs                               Change the directories a running runner serves, without restarting it
@@ -90,18 +116,17 @@ help:
     git-setup                            Configure the Amp Git credential helper
     files                                Download and unpublish Amp files
       get                                Download a private Amp attachment
-      delete                             Unpublish a public artifact you published, so its URL stops working
+      delete                             Unpublish a file you published, so its public URL stops working
     top                                  Show live active threads
     last                                 [alias: l] Continue the last thread
     report-bug                           [alias: report, diagnostics] Report a bug with diagnostics from the amp --no-tui
-                                         runner in this directory
+                                         runner in this directory or from this orb thread
     threads                              [alias: t, thread] Manage threads
       new                                [alias: n] Create a new thread
       continue                           [alias: c] Continue an existing thread
       list                               [alias: l, ls] List all threads
       usage                              Show usage information for a thread
       context                            [alias: analyze-context] Analyze the current context for a thread
-      visibility                         [alias: v] Show or set default visibility for this repository
       search                             [alias: find] Search threads
       color                              Set a thread color
       label                              Add labels to a thread
@@ -114,7 +139,13 @@ help:
         detect                           Show which coding agents have conversations on this machine
         codex                            Import Codex conversations from this machine
         claude                           [alias: claude-code] Import Claude Code sessions from this machine
+        cursor                           Import Cursor chats from this machine
+        devin                            [alias: windsurf] Import Devin Local sessions (Devin Desktop, formerly Windsurf,
+                                         and the devin CLI)
         opencode                         Import OpenCode sessions from this machine
+        pi                               Import Pi sessions from this machine
+        antigravity                      Import Antigravity CLI conversations from this machine
+        conductor                        Import Conductor chats from this Mac
       rename                             [alias: r] Rename a thread
       archive                            Archive a thread
       delete                             Delete a thread
@@ -180,60 +211,27 @@ help:
         check-access                     Check which model provider serves a model by running a small inference
         add-router                       Add an AI model router and select the models routed through it
         edit-router                      Edit an AI model router
-        setup-guide                      Explain how to obtain the credential an AI model router needs
-        edit-key                         Edit a model provider API key name or model mapping
-        add-chatgpt-subscription         Link your ChatGPT subscription to Amp as a model provider by signing in with
-                                         ChatGPT in your browser
-        add-github-copilot-subscription  Connect your personal GitHub Copilot subscription in the browser
-      vocabulary                         Manage personal dictation vocabulary
-        show                             Show personal dictation vocabulary (default)
-        add                              Add terms without replacing existing vocabulary
-        set                              Replace personal dictation vocabulary; omit terms to clear it
-    domains                              Manage custom domains for sites
-      list                               List custom domains, statuses, and required DNS records
-      add                                Add a custom domain
-      check                              Request an immediate DNS and provisioning status check
-      remove                             [alias: rm] Remove a custom domain
-    projects                             Manage Amp projects
-      create                             Create an Amp-hosted project or map an existing Git repository
-      update                             Update project settings by ID, [@]namespace/name, or repository
-      list                               List projects accessible to you
-      status                             Show the project matched by this directory's git remotes
-      get                                Get a project by ID, [@]namespace/name, or repository
-      snapshots                          Manage a project’s shared orb snapshots
-        list                             List shared orb snapshots by project and orb size
-        delete                           [alias: rm] Delete all shared orb snapshots, or one orb size with --resource
-      gallery-media                      Manage a project’s Amp Store gallery media
-        get                              Print a project’s Amp Store gallery media as JSON
-        set                              Set a project’s Amp Store gallery media from a JSON array of
-                                         {"type":"image"|"video","url":"<Amp artifact URL>","width":N,"height":N} items
-      delete                             [alias: rm] Delete a project by ID, [@]namespace/name, or repository
-    oauth-clients                        Manage workspace External API OAuth clients
-      list                               List OAuth clients and client IDs
-      create                             Create a Sign in with Amp OAuth client
-      edit                               Edit a Sign in with Amp OAuth client
-    secrets                              Manage environment variables and secrets for orbs and perma-orbs
-      list                               List secret and environment variable names
-      history                            Show the change history of secrets and environment variables, including deletions
-                                         (values are never shown)
-      get                                Get an environment variable value (secret values are never returned)
-      set                                Add or update a secret or environment variable
+        add-key                          Add an Anthropic, OpenAI, Meta AI, or xAI API key, or an Anthropic or OpenAI
+                                         connection that authenticates with workload identity federation instead
+        setup-guide                      Explain how to obtain the credential a provider needs; for anthropic, openai,
+                                         openrouter, and custom-url, the API key and the workload identity federation
+                                         alternative
+        edit-key                         Edit a model provider API key: its name, model mapping, or, for anthropic and
+                                         openai, its credential
     [truncated: more than 200 lines]
 strings:
   # /home/agent/.local/bin/amp -> /home/agent/.local/lib/node_modules/@ampcode/cli/bin/amp
-  # scanned 10 file(s), 322179688 byte(s) under /home/agent/.local/lib/node_modules/@ampcode/cli
+  # scanned 10 file(s), 317674079 byte(s) under /home/agent/.local/lib/node_modules/@ampcode/cli
   documented AMP_API_KEY: present
   documented AMP_URL: present
   documented AMP_SETTINGS_FILE: present
   #
   # variable-shaped tokens that name a credential or a location, documented or not
   ABORT_ERRERR_ACCESS_DENIEDERR_AMBIGUOUS_ARGUMENTERR_ARG_NOT_ITERABLEERR_ASSERTIONERR_ASYNC_CALLBACKERR_ASYNC_TYPEERR_BODY_ALREADY_USEDERR_BORINGSSLERR_BROTLI_INVALID_PARAMERR_BUFFER_OUT_OF_BOUNDSERR_BUFFER_TOO_LARGEERR_CHILD_PROCESS_IPC_REQUIREDERR_CHILD_PROCESS_STDIO_MAXBUFFERERR_CLOSED_MESSAGE_PORTERR_CONSOLE_WRITABLE_STREAMERR_CONSTRUCT_CALL_INVALIDERR_CONSTRUCT_CALL_REQUIREDERR_CRYPTO_CUSTOM_ENGINE_NOT_SUPPORTEDERR_CRYPTO_ECDH_INVALID_FORMATERR_CRYPTO_ECDH_INVALID_PUBLIC_KEYERR_CRYPTO_HASH_F  [line truncated]
-  ACCESS_KEY_ID
   ADDRCONFIG
   AES_KEY_SETUP_FAILED
   AFTER_DOCTYPE_PUBLIC_KEYWORD
   AFTER_DOCTYPE_SYSTEM_KEYWORD
-  AGENT_PROXY_AUTH_TOKEN
   AI_GATEWAY_API_KEY
   AMP_API_KEY
   AMP_DEPLOYMENT_DATA_DIRECTORY
@@ -241,32 +239,27 @@ strings:
   AMP_DISABLE_SECRET_REDACTION
   AMP_GITHUB_BOOTSTRAP_TOKEN
   AMP_GIT_CREDENTIAL_HOSTS
+  AMP_GIT_PROFILE_PLACEHOLDER
+  AMP_GIT_SECRET_PROXY
+  AMP_GOOGLE_AI_ULTRA_AUTHORIZE_URL
   AMP_HEADLESS_OAUTH
   AMP_HOME
   AMP_INITIAL_AGENT_MODE_KEY
   AMP_KEYRING_ENTRY_CLASS__
+  AMP_LOCAL_APP_RUNNER_TOKEN_HASH
   AMP_MAC_SIDECAR_GATEWAY_TOKEN
   AMP_ORB_PROVIDER_TOKEN
   AMP_PORTAL_HAIRPIN_KEY
   AMP_SECRET_ENV_NAMES
+  AMP_SECRET_PROXY_FORWARDER_CONFIG
+  AMP_SECRET_PROXY_FORWARDER_PORT
+  AMP_SECRET_PROXY_FORWARDER_REVISION
   AMP_SETTINGS_FILE
   AMP_SIGNING_KEYCHAIN
   AMP_WORKLOAD_IDENTITY_REQUEST_TOKEN
   AMP_WORKLOAD_IDENTITY_TOKEN
-  ANDROID_HOME
   ANTHROPIC_API_KEY
-  ANTHROPIC_AUTH_TOKEN
-  ANTHROPIC_AWS_API_KEY
-  ANTHROPIC_CONFIG_DIR
-  ANTHROPIC_ENVIRONMENT_KEY
-  ANTHROPIC_FOUNDRY_API_KEY
-  ANTHROPIC_FOUNDRY_AUTH_TOKEN
-  ANTHROPIC_IDENTITY_TOKEN
-  ANTHROPIC_IDENTITY_TOKEN_FILE
-  ANTHROPIC_PROFILE
-  ANTHROPIC_WEBHOOK_SIGNING_KEY
   ANY_KEY__
-  API_KEY_URL
   APPLE_SIGNING_P12_PASSWORD
   ASC_KEY_ID
   ASC_KEY_PATH
@@ -286,24 +279,14 @@ strings:
   AUTHORIZED
   AUTHP
   AUTH_METHODS
-  AWS_ACCESS_KEY_ID
   AWS_ACCESS_KEY_IDS3_SECRET_ACCESS_KEYAWS_SECRET_ACCESS_KEYS3_REGIONAWS_REGIONS3_ENDPOINTAWS_ENDPOINTS3_BUCKETAWS_BUCKETAWS_SESSION_TOKEN
-  AWS_BEARER_TOKEN_BEDROCK
-  AWS_CONFIG_FILE
-  AWS_CONTAINER_AUTHORIZATION_TOKEN
-  AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE
-  AWS_CONTAINER_CREDENTIALS_FULL_URI
-  AWS_CONTAINER_CREDENTIALS_RELATIVE_URI
-  AWS_PROFILE
-  AWS_SECRET_ACCESS_KEY
-  AWS_SESSION_TOKEN
-  AWS_SHARED_CREDENTIALS_FILE
-  AWS_WEB_IDENTITY_TOKEN_FILE
   BAD_KEY_LENGTH
   BAD_PASSWORD_READ
   BAD_SRTP_PROTECTION_PROFILE_LIST
   BASETEN_API_KEY
   BLOCK_AS_IMPLICIT_KEY
+  BOUNDLESS_API_KEY
+  BOX_GIT_TOKEN
   BUN_CONFIG_DISABLE_
   BUN_CONFIG_DISABLE_COPY_FILE_RANGE
   BUN_CONFIG_DNS_TIME_TO_LIVE_SECONDS
@@ -327,89 +310,19 @@ strings:
   CANNOT_HAVE_BOTH_PRIVKEY_AND_METHOD
   CANNOT_RECOVER_MULTI_PRIME_KEY
   CANT_CHECK_DH_KEY
-  CCR_SESSION_PROFILE
   CERTIFICATE_AND_PRIVATE_KEY_MISMATCH
   CERTIFICATE_HAS_NO_KEYID
-  CLAUDE_AI_AUTHORIZE_URL
-  CLAUDE_BG_AUTH_SNAPSHOT_PATH
-  CLAUDE_BG_CLAIM_AUTH
-  CLAUDE_BG_PTY_AUTH
-  CLAUDE_BG_RV_AUTH
-  CLAUDE_BG_SOCKET_TOKENS_PATH
-  CLAUDE_BRIDGE_OAUTH_TOKEN
-  CLAUDE_CODE_AGENT_PROXY_GIT_CONFIG
-  CLAUDE_CODE_API_KEY_FILE_DESCRIPTOR
-  CLAUDE_CODE_API_KEY_HELPER_TTL_MS
-  CLAUDE_CODE_ARTIFACTS_API_TOKEN
-  CLAUDE_CODE_AUTH_FAIL_EXIT_MS
-  CLAUDE_CODE_BRIDGE_CHILD_MACHINE_SETTINGS
-  CLAUDE_CODE_CLIENT_KEY
-  CLAUDE_CODE_CLIENT_KEY_PASSPHRASE
-  CLAUDE_CODE_CUSTOM_OAUTH_URL
-  CLAUDE_CODE_DESIGN_OAUTH_CLIENT_ID
-  CLAUDE_CODE_ENABLE_PROXY_AUTH_HELPER
-  CLAUDE_CODE_ENABLE_TOKEN_USAGE_ATTACHMENT
-  CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS
-  CLAUDE_CODE_GATEWAY_TOKEN_FILE_DESCRIPTOR
-  CLAUDE_CODE_HFI_BEARER_TOKEN
-  CLAUDE_CODE_HIDE_SETTINGS_HINT
-  CLAUDE_CODE_HOME_SEED_HOLD_TIMEOUT_MS
-  CLAUDE_CODE_HOME_SEED_VERDICT_TIMEOUT_MS
-  CLAUDE_CODE_HOST_AUTH_ENV_VAR
-  CLAUDE_CODE_HOST_AUTH_REFRESH_TIMEOUT_MS
-  CLAUDE_CODE_IDLE_TOKEN_THRESHOLD
-  CLAUDE_CODE_MANAGED_SETTINGS_PATH
-  CLAUDE_CODE_MAX_CONTEXT_TOKENS
-  CLAUDE_CODE_MAX_OUTPUT_TOKENS
-  CLAUDE_CODE_MCP_SERVE_AUTH_TOKEN
-  CLAUDE_CODE_MEMORY_API_TOKEN
-  CLAUDE_CODE_MOCK_REMOTE_SETTINGS
-  CLAUDE_CODE_OAUTH_401_WAIT_MS
-  CLAUDE_CODE_OAUTH_CLIENT_ID
-  CLAUDE_CODE_OAUTH_REFRESH_TOKEN
-  CLAUDE_CODE_OAUTH_SCOPES
   CLAUDE_CODE_OAUTH_TOKEN
-  CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR
-  CLAUDE_CODE_POST_TURN_MEMORY_CONFIG
-  CLAUDE_CODE_PROFILE_STARTUP
-  CLAUDE_CODE_PROXY_AUTH_HELPER_TTL_MS
-  CLAUDE_CODE_REMOTE_SETTINGS_PATH
-  CLAUDE_CODE_REMOTE_SETTINGS_POLL_MS
-  CLAUDE_CODE_RESUME_TOKEN_THRESHOLD
-  CLAUDE_CODE_SDK_HAS_HOST_AUTH_REFRESH
-  CLAUDE_CODE_SDK_HAS_OAUTH_REFRESH
-  CLAUDE_CODE_SESSION_ACCESS_TOKEN
-  CLAUDE_CODE_SKIP_ANTHROPIC_AWS_AUTH
-  CLAUDE_CODE_SKIP_ANTHROPIC_GOOGLE_CLOUD_AUTH
-  CLAUDE_CODE_SKIP_BEDROCK_AUTH
-  CLAUDE_CODE_SKIP_FOUNDRY_AUTH
-  CLAUDE_CODE_SKIP_MANTLE_AUTH
-  CLAUDE_CODE_SKIP_VERTEX_AUTH
-  CLAUDE_CODE_SLACK_TAG_TOKEN
-  CLAUDE_CODE_TOTAL_TOKENS_REMINDER
-  CLAUDE_CODE_TOTAL_TOKENS_REMINDER_AFTER_USER_TURN
-  CLAUDE_CODE_TOTAL_TOKENS_REMINDER_BUDGET
-  CLAUDE_CODE_WEBSOCKET_AUTH_FILE_DESCRIPTOR
-  CLAUDE_CODE_WORKFLOW_SIZE_WARNING_TOKENS
   CLAUDE_CONFIG_DIR
-  CLAUDE_LOCAL_OAUTH_API_BASE
-  CLAUDE_LOCAL_OAUTH_APPS_BASE
-  CLAUDE_LOCAL_OAUTH_CONSOLE_BASE
-  CLAUDE_SECURESTORAGE_CONFIG_DIR
-  CLAUDE_SESSION_INGRESS_TOKEN_FILE
-  CLAUDE_TRUSTED_DEVICE_TOKEN
   CLIENT_EARLY_TRAFFIC_SECRET
   CLIENT_HANDSHAKE_TRAFFIC_SECRET
   CLIENT_TRAFFIC_SECRET_0
   CLOUDFLARE_API_TOKEN
-  CLOUDSDK_AUTH_ACCESS_TOKEN
-  CLOUDSDK_CONFIG
   CMAKE_CXX_COMPILER_LAUNCHERCMAKE_C_COMPILER_LAUNCHERNODE_TLS_REJECT_UNAUTHORIZEDBUN_CONFIG_NO_CLEAR_TERMINAL_ON_RELOADCITDDIUMGITHUB_ACTIONSJENKINS_URL
   CODEX_HOME
   CONFIG
   CONNECTION_TOKEN_CHARS
-  CONSOLE_AUTHORIZE_URL
-  CREATE_OAUTH_CLIENT_APPS
+  CURSOR_DATA_DIR
   CURSOR_USER_DATA_DIR
   CUSTOM_URL_API_KEY
   DASHSCOPE_API_KEY
@@ -420,6 +333,93 @@ strings:
   DEFAULT_SETTINGS_ENABLE_PUSH
   DEFAULT_SETTINGS_HEADER_TABLE_SIZE
   DEFAULT_SETTINGS_INITIAL_WINDOW_SIZE
+  DEFAULT_SETTINGS_MAX_CONCURRENT_STREAMS
+  DEFAULT_SETTINGS_MAX_FRAME_SIZE
+  DEFAULT_SETTINGS_MAX_HEADER_LIST_SIZE
+  DIFFERENT_KEY_TYPES
+  DIGEST_AND_KEY_TYPE_NOT_SUPPORTED
+  DIGEST_TOO_BIG_FOR_RSA_KEY
+  DOCKER_CONFIG
+  DUPLICATE_KEY
+  DUPLICATE_KEY_SHARE
+  ECH_SERVER_CONFIG_AND_PRIVATE_KEY_MISMATCH
+  ECH_SERVER_CONFIG_UNSUPPORTED_EXTENSION
+  ECH_SERVER_WOULD_HAVE_NO_RETRY_CONFIGS
+  EIOEADVEDOME2BIGEBADEEBADFEBADREBUSYECOMMEFBIGEIDRMEINTRELOOPENOSRENXIOEPERMEPIPEEROFSESRCHETIMEEXDEVEACCESEAGAINEBADFDEBFONTECHILDECHRNGEDQUOTEEXISTEFAULTEILSEQEINVALEISDIREISNAMEL2HLTEL3HLTEL3RSTELNRNGEMFILEEMLINKENFILEENOANOENOCSIENODEVENOENTENOKEYENOLCKENOMEMENOMSGENONETENOPKGENOSPCENOSTRENOSYSENOTTYEPROTOERANGEESPIPEESRMNTESTALEEUSERSEXFULLEBADMSGEBADRQCEBADSLTEDEADLKEDOTDOTEISCONNELIBACCELIBBADELIBMAXELIBSCNENAVAILENOBUFSENODATAENOEXECENOLINKENOTBLKENOTDIRENOTNAMENOTSUPEREMCHGEREMOTEERFKIL  [line truncated]
+  EMPTY_PUBLIC_KEY
+  ENGINE_METHOD_PKEY_ASN1_METHS
+  ENGINE_METHOD_PKEY_METHS
+  ERROR_CONVERTING_PRIVATE_KEY
+  ERR_CRYPTO_ECDH_INVALID_PUBLIC_KEY
+  ERR_CRYPTO_INCOMPATIBLE_KEY
+  ERR_CRYPTO_INCOMPATIBLE_KEY_OPTIONS
+  ERR_CRYPTO_INVALID_AUTH_TAG
+  ERR_CRYPTO_INVALID_KEYLEN
+  ERR_CRYPTO_INVALID_KEYPAIR
+  ERR_CRYPTO_INVALID_KEYTYPE
+  ERR_CRYPTO_INVALID_KEY_OBJECT_TYPE
+  ERR_CRYPTO_JWK_UNSUPPORTED_KEY_TYPE
+  ERR_CRYPTO_SIGN_KEY_REQUIRED
+  ERR_HTTP2_CONNECT_AUTHORITY
+  ERR_HTTP2_INVALID_PACKED_SETTINGS_LENGTH
+  ERR_HTTP2_MAX_PENDING_SETTINGS_ACK
+  ERR_HTTP2_TOO_MANY_CUSTOM_SETTINGS
+  ERR_INVALID_HTTP_TOKEN
+  ERR_INVALID_REPL_EVAL_CONFIG
+  ERR_KEY_GENERATION_JOB_FAILED
+  ERR_MYSQL_MISSING_AUTH_DATAERR_MYSQL_AUTHENTICATION_FAILEDERR_MYSQL_FAILED_TO_ENCRYPT_PASSWORDERR_MYSQL_INVALID_PUBLIC_KEYERR_MYSQL_PUBLIC_KEY_RETRIEVAL_NOT_ALLOWEDERR_MYSQL_UNSUPPORTED_AUTH_PLUGINERR_MYSQL_UNSUPPORTED_PROTOCOL_VERSIONERR_MYSQL_OVERFLOWERR_MYSQL_QUERY_CANCELLEDERR_MYSQL_WRONG_NUMBER_OF_PARAMETERS_PROVIDEDERR_MYSQL_UNSUPPORTED_COLUMN_TYPEERR_MYSQL_INVALID_AUTH_SWITCH_REQUESTERR_MYSQL_INVALID_RESULT_ROWERR_MYSQL_INVALID_BINARY_VALUEERR_MYSQL_INVALID_ENCODED_INTEGERERR_MYSQL_INVALI  [line truncated]
+  ERR_POSTGRES_AUTHENTICATION_FAILED_PBKDF2
+  ERR_POSTGRES_INVALID_BACKEND_KEY_DATA
+  ERR_POSTGRES_INVALID_SERVER_KEY
+  ERR_POSTGRES_UNKNOWN_AUTHENTICATION_METHOD
+  ERR_POSTGRES_UNSUPPORTED_AUTHENTICATION_METHOD
+  ERR_PROXY_INVALID_CONFIG
+  ERR_REDIS_AUTHENTICATION_FAILED
+  ERR_REDIS_INVALID_PASSWORD
+  ERR_S3_INVALID_SESSION_TOKEN
+  ERR_S3_INVALID_SESSION_TOKENI
+  ERR_S3_MISSING_CREDENTIALS
+  ERR_S3_MISSING_CREDENTIALSM
+  ERR_SECRETS_ACCESS_DENIED
+  ERR_SECRETS_AUTH_FAILED
+  ERR_SECRETS_INTERACTION_NOT_ALLOWED
+  ERR_SECRETS_INTERACTION_REQUIRED
+  ERR_SECRETS_NOT_FOUND
+  ERR_SECRETS_PLATFORM_ERROR
+  ERR_SECRETS_USER_CANCELED
+  ERR_UNKNOWN_CREDENTIAL
+  ESLINT_USE_FLAT_CONFIG
+  EXPECTING_AN_RSA_KEY
+  EXPECTING_A_DH_KEY
+  EXPECTING_A_DSA_KEY
+  EXPECTING_A_EC_KEY
+  EXPORTER_SECRET
+  EXTENDED_KEY_USAGE
+  FIREWORKS_API_KEY
+  GEMINI_API_KEY
+  GITHUB_ACCESS_TOKEN
+  GITHUB_API_DOMAINGITHUB_TOKENGITHUB_ACCESS_TOKEN
+  GITHUB_TOKEN
+  GIT_AUTHOR_DATE
+  GIT_AUTHOR_EMAIL
+  GIT_AUTHOR_NAME
+  GIT_CONFIG
+  GIT_CONFIG_COUNT
+  GIT_CONFIG_GLOBAL
+  GIT_CONFIG_KEY_
+  GIT_CONFIG_KEY_0
+  GIT_CONFIG_NOSYSTEM
+  GIT_CONFIG_PARAMETERS
+  GIT_CONFIG_SYSTEM
+  GIT_CONFIG_VALUE_
+  GIT_CONFIG_VALUE_0
+  GIT_SECRET_PROXY
+  GNOME_KEYRING_CONTROL
+  GNOME_KEYRING_PID
+  HKEYS
+  HKEYSF
+  HOME
+  HOMEDRIVE
     [truncated: more than 200 lines]
 baseline-flagfile---settings-file:
   # /home/agent/probe-target
@@ -473,37 +473,40 @@ container-delta:
   A /home/agent/.npm/_cacache
   A /home/agent/.npm/_cacache/content-v2
   A /home/agent/.npm/_cacache/content-v2/sha512
-  A /home/agent/.npm/_cacache/content-v2/sha512/0d
-  A /home/agent/.npm/_cacache/content-v2/sha512/0d/d3
-  A /home/agent/.npm/_cacache/content-v2/sha512/0d/d3/c0e781b60e7b1e3195b99fa886b0f9db7c0e9d5142d7fb41ce0b331aefca95ae859679f543a0b401ca69fe3ae008cee19deb8e25d4363d7b106d63bfb58a
-  A /home/agent/.npm/_cacache/content-v2/sha512/1a
-  A /home/agent/.npm/_cacache/content-v2/sha512/1a/2f
-  A /home/agent/.npm/_cacache/content-v2/sha512/1a/2f/e98194c225bf4ddcdc3b9ab5cc213bfde4b514de80e5b05f941e3e95b216e391541ed5d9cf0a2e51897943bea1104dc7e6bdadd9efb093e942bcec3e15a3
-  A /home/agent/.npm/_cacache/content-v2/sha512/53
-  A /home/agent/.npm/_cacache/content-v2/sha512/53/13
-  A /home/agent/.npm/_cacache/content-v2/sha512/53/13/ab1bcfe59c37d1fe112208749537e5a586d755c890e0397169073b0752d5ba0d93403b7b7d950daa1afe0ebf3134e834d03ae3d0860cccfa150cf47da763
-  A /home/agent/.npm/_cacache/content-v2/sha512/62
-  A /home/agent/.npm/_cacache/content-v2/sha512/62/69
-  A /home/agent/.npm/_cacache/content-v2/sha512/62/69/933e0a6d7bbbf990a486772dacdd18c275dd66f86fdd011caa0031e1e824a7816da6a01185605abf1a685a4bf9328098b072e94617eea596d255b1c1fc4f
-  A /home/agent/.npm/_cacache/content-v2/sha512/92
-  A /home/agent/.npm/_cacache/content-v2/sha512/92/59
-  A /home/agent/.npm/_cacache/content-v2/sha512/92/59/402c145c108fb23576944c447854b6b11af46751d2b65a5d6c87cc377072f0244d6515be2a57253b92e6a58c68fc721aa53420ca0ebf8d6c3602424e5214
-  A /home/agent/.npm/_cacache/content-v2/sha512/ad
-  A /home/agent/.npm/_cacache/content-v2/sha512/ad/52
-  A /home/agent/.npm/_cacache/content-v2/sha512/ad/52/f1aecfd76d68cf74f29af708d7c29565d7888073e384901620fd0ba9f8d12ee8fc47485b99f1851895767e38c668216ab787a386884e44bd74eeb8fe6e9c
-  A /home/agent/.npm/_cacache/content-v2/sha512/bc
-  A /home/agent/.npm/_cacache/content-v2/sha512/bc/bb
-  A /home/agent/.npm/_cacache/content-v2/sha512/bc/bb/73ca3282edea5c53c72427a6a2fb61a3346051893a41591efe3ef98aae52d286cb2399370ff8b7d84565fc941589695c3e9b3150cd1d0ae35fdb82023eab
-  A /home/agent/.npm/_cacache/content-v2/sha512/c9
-  A /home/agent/.npm/_cacache/content-v2/sha512/c9/24
-  A /home/agent/.npm/_cacache/content-v2/sha512/c9/24/ed63286daab5847a6d0d6d5ee0fc7682cf7d934bad0870f1deccf07bc1337ed0f41315a5ce1c9f0bcebc73fe39da65ec6d3ec4fd3544a17d20148b22ac1a
+  A /home/agent/.npm/_cacache/content-v2/sha512/02
+  A /home/agent/.npm/_cacache/content-v2/sha512/02/e8
+  A /home/agent/.npm/_cacache/content-v2/sha512/02/e8/283e1b20eb21eb3dab4c763f15dd76c875e7fe3e40ae41f2c77673e60b2d78470046fef82f4997f1d22dd40c77b6a9a81e476e5f3ee748108280a1482794
+  A /home/agent/.npm/_cacache/content-v2/sha512/0c
+  A /home/agent/.npm/_cacache/content-v2/sha512/0c/02
+  A /home/agent/.npm/_cacache/content-v2/sha512/0c/02/eec77b69e2e9117a3f36bfb83787e5ffe4c00872706a637efde3b099af3192c2d37d6f38719ff3e1f4b26a901499417cc47b7afc9d300c581386d1ae80b1
+  A /home/agent/.npm/_cacache/content-v2/sha512/3f
+  A /home/agent/.npm/_cacache/content-v2/sha512/3f/1c
+  A /home/agent/.npm/_cacache/content-v2/sha512/3f/1c/83b7bc28288c5a6b1ce9cb32a0ed18aa12360a775ea5dd603a8b9c27e526b2d6a999dcc9a7c123e12621600188a82a3b6120151bb87e87bac4d1f40cbd77
+  A /home/agent/.npm/_cacache/content-v2/sha512/75
+  A /home/agent/.npm/_cacache/content-v2/sha512/75/ac
+  A /home/agent/.npm/_cacache/content-v2/sha512/75/ac/2f625930168114d379547248c53d3d413987a28eb623a6cac9bbb29c4e391181bfce21945fa96b512eb02f351d717aa8b4f5bd6644af7a79258295b51b61
+  A /home/agent/.npm/_cacache/content-v2/sha512/9e
+  A /home/agent/.npm/_cacache/content-v2/sha512/9e/25
+  A /home/agent/.npm/_cacache/content-v2/sha512/9e/25/bdff73d9744ab08d4453539e59aaf45b6eb68467ff57da45e5b86533896b267af77e25e01879960b8b960212c3e772faad3d76089c393f92640001847981
+  A /home/agent/.npm/_cacache/content-v2/sha512/a3
+  A /home/agent/.npm/_cacache/content-v2/sha512/a3/a7
+  A /home/agent/.npm/_cacache/content-v2/sha512/a3/a7/3f55e44544c41c283c5fcb5fb41b807a498e751d16a234d54a3f2dc6043e204b935178254f6333429fc9d6d51e00b70dd57d26eead78254261f61896217e
+  A /home/agent/.npm/_cacache/content-v2/sha512/d0
+  A /home/agent/.npm/_cacache/content-v2/sha512/d0/e4
+  A /home/agent/.npm/_cacache/content-v2/sha512/d0/e4/3755e4b69b56d3fcae96197cda70eb19a967e7548686911f3ab0c1631ad29662c92f18fbe611dfe2afb1998023679946fe51a5dfa2f70c59cf6a48307015
+  A /home/agent/.npm/_cacache/content-v2/sha512/db
+  A /home/agent/.npm/_cacache/content-v2/sha512/db/92
+  A /home/agent/.npm/_cacache/content-v2/sha512/db/92/c9f4bb4ce7b014dbc5b674def6638fa1e412879e63f45b0886d7e93884a489e5c4978eeaa3f219707a1be85ef826fc01b40cb97c92adb62a4d89a03a498a
   A /home/agent/.npm/_cacache/index-v5
   A /home/agent/.npm/_cacache/index-v5/02
   A /home/agent/.npm/_cacache/index-v5/02/c5
   A /home/agent/.npm/_cacache/index-v5/02/c5/faf7106c9d6d6c8cfd8b0738f17d2542ca24dcaeaac5dd58e3d06b24e3ff
-  A /home/agent/.npm/_cacache/index-v5/58
-  A /home/agent/.npm/_cacache/index-v5/58/54
-  A /home/agent/.npm/_cacache/index-v5/58/54/93b57b7c79bc66e9fad7e090c2fb89bea26c300fcee09b388ceeaed7c85c
+  A /home/agent/.npm/_cacache/index-v5/16
+  A /home/agent/.npm/_cacache/index-v5/16/b2
+  A /home/agent/.npm/_cacache/index-v5/16/b2/831c1a99665e96e22171c26edcd799069b2b27b544ba3e354e23c2b47da0
+  A /home/agent/.npm/_cacache/index-v5/38
+  A /home/agent/.npm/_cacache/index-v5/38/72
+  A /home/agent/.npm/_cacache/index-v5/38/72/5d82111ab7190ffb558c077a174c14a050739591f590a5ec48bbf60dae7c
   A /home/agent/.npm/_cacache/index-v5/5b
   A /home/agent/.npm/_cacache/index-v5/5b/eb
   A /home/agent/.npm/_cacache/index-v5/5b/eb/72be895465ac289bdf331f992c36a93f794f4d8c44d6414d14dab5ddfc9c
@@ -516,15 +519,12 @@ container-delta:
   A /home/agent/.npm/_cacache/index-v5/9f
   A /home/agent/.npm/_cacache/index-v5/9f/27
   A /home/agent/.npm/_cacache/index-v5/9f/27/1e8d43a2512db858e6b27eaa62ffc5f2300bd1237375b268fcabc67fc170
-  A /home/agent/.npm/_cacache/index-v5/a4
-  A /home/agent/.npm/_cacache/index-v5/a4/81
-  A /home/agent/.npm/_cacache/index-v5/a4/81/7abf083b4d21ce2767622c6a519ab4c4fd0a36bc8e705abf9a9e2b8ca9e6
   A /home/agent/.npm/_cacache/index-v5/a9
   A /home/agent/.npm/_cacache/index-v5/a9/fb
   A /home/agent/.npm/_cacache/index-v5/a9/fb/35f53a704aeb87f34674a61ae401938206d576db49770f67854ee84e9cb8
   A /home/agent/.npm/_cacache/tmp
   A /home/agent/.npm/_logs
-  A /home/agent/.npm/_logs/2026-10-25T00_22_59_503Z-debug-0.log
+  A /home/agent/.npm/_logs/2026-12-30T09_50_59_160Z-debug-0.log
   A /home/agent/.npm/_update-notifier-last-checked
   A /home/agent/probe-target
   A /home/agent/probe-target/settings.json
