@@ -25,8 +25,8 @@ static METADATA: AdapterMetadata = AdapterMetadata {
     support: SupportLevel::Proven,
     evidence: AdapterEvidence {
         mechanism_id: "opencode-config-dir-v1",
-        verified_at: "2026-12-07",
-        upstream_version: "v2.5.1",
+        verified_at: "2026-12-30",
+        upstream_version: "v2.7.0",
         source_url: "https://opencode.ai/docs/cli/",
         notes: "the config-side service.json followed OPENCODE_CONFIG_DIR into the target while \
                 session/state data (opencode.db with -shm/-wal, opencode.log) stayed at \

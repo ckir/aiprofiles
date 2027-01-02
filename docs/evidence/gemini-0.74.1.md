@@ -1,7 +1,7 @@
 custody: ci
-run-id: 49457167905
-run-url: https://github.com/ckir/aiprofiles/actions/runs/49457167905
-harness-commit: 0c4810806d08d99ee98258de19e0de78d0139bce
+run-id: 52724684102
+run-url: https://github.com/ckir/aiprofiles/actions/runs/52724684102
+harness-commit: 320a20e6ba8ec3af894c9067a9f3f6b4fc770546
 ---
 install:
   npm install --global @google/gemini-cli
@@ -12,8 +12,8 @@ exit-codes:
   behaviour-env-GEMINI_CLI_HOME 0
 probe-exit: 0
 version:
-  0.73.0
-version-extracted: 0.73.0
+  0.74.1
+version-extracted: 0.74.1
 help:
   Usage: gemini [options] [command]
   
@@ -64,7 +64,7 @@ help:
     -h, --help                      Show help  [boolean]
 strings:
   # /home/agent/.local/bin/gemini -> /home/agent/.local/lib/node_modules/@google/gemini-cli/bundle/gemini.js
-  # scanned 831 file(s), 102730439 byte(s) under /home/agent/.local/lib/node_modules/@google/gemini-cli
+  # scanned 849 file(s), 126099350 byte(s) under /home/agent/.local/lib/node_modules/@google/gemini-cli
   documented GEMINI_API_KEY: present
   documented GOOGLE_API_KEY: present
   documented GOOGLE_APPLICATION_CREDENTIALS: present
@@ -269,10 +269,10 @@ baseline-env-GEMINI_CLI_HOME:
   d /home/agent/probe-target
   # /home/agent/.gemini
   d /home/agent/.gemini
-  f /home/agent/.gemini/projects.json.1fb9cd18-9d93-4f3b-a8a2-80be9d85ccfd.tmp
-  f /home/agent/.gemini/projects.json.a6d3dfd7-5c3d-4cdf-b65b-d508dbbee21a.tmp
-  f /home/agent/.gemini/projects.json.a83625fd-fce3-4570-b5a2-f3fe2dbe1a8c.tmp
-  f /home/agent/.gemini/projects.json.f7be680b-80d0-44e9-a5e2-137317b2b4fd.tmp
+  f /home/agent/.gemini/projects.json.357cbf6a-0777-4487-86b9-1467ea1b2d42.tmp
+  f /home/agent/.gemini/projects.json.552eeaae-5e99-4326-80db-c491b9393ecc.tmp
+  f /home/agent/.gemini/projects.json.6b4471e8-6936-4af6-8f84-5350e45cdf38.tmp
+  f /home/agent/.gemini/projects.json.a3736a06-964d-4c9e-a08d-f32718f0ffe5.tmp
 delta-env-GEMINI_CLI_HOME:
   + d /home/agent/probe-target/.gemini
   + d /home/agent/probe-target/.gemini/history
