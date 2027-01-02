@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.6](https://github.com/ckir/aiprofiles/compare/v0.1.5...v0.1.6) - 2027-01-02
+
+### Fixed
+
+- *(lifecycle)* say to edit default_profile, not unlink it, when the default blocks delete ([#110](https://github.com/ckir/aiprofiles/pull/110))
+- *(adapter)* catch Aider's -c inside a cluster of value-less short flags
+- *(config)* refuse an unlink --repo that matches two stored mappings
+- *(exe)* treat a Windows .com as native and prefer it to an .exe beside it
+- *(config)* refuse verbatim drive and UNC repository keys that can never match
+- *(cli)* let unlink remove a mapping for an agent this build does not know
+- *(adapter)* keep Codex's logged-out note while its home directory is empty
+- *(config)* keep LF in a config.toml with mixed line endings
+- *(config)* do not double the CR of a multi-line string when keeping CRLF
+- *(config)* keep config.toml's byte-order mark and CRLF line endings on rewrite
+
+### Tests
+
+- *(adapter)* pin Aider's -h as a cluster flag before -c
+- *(cli)* pin that a malformed agent word before unlink is an unknown agent
+- *(config)* pin LF for a file with no line ending and the BOM on an LF file
+
 ## [0.1.5](https://github.com/ckir/aiprofiles/compare/v0.1.4...v0.1.5) - 2026-12-30
 
 ### Other
