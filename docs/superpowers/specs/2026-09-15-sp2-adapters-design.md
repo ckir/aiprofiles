@@ -107,7 +107,9 @@ pub struct PlanContext<'a> {                   // the agent id is always `metada
 pub struct AdapterMetadata {
     pub id: &'static str,
     pub executable: &'static str,              // base name, without `.exe`
-    pub mechanism_summary: &'static str,       // path-free, e.g. "argument --config <file>"; used in messages
+    pub mechanism: Mechanism,                  // SP4a (#24) replaced `mechanism_summary: &'static str`; its
+                                               // `Display` is the path-free text used in messages, e.g.
+                                               // "argument --config <file>"
     pub support: SupportLevel,
     pub evidence: AdapterEvidence,
     pub capabilities: &'static [CapabilityClaim],
@@ -229,7 +231,7 @@ contract suite (§8.1) enforces that every variable a plan sets is declared, and
 ### 5.1 Claude Code (`claude`)
 
 - **Mechanism:** `CLAUDE_CONFIG_DIR=<root>/profiles/<p>/claude` via `env_dir_plan`. Report `mechanism`:
-  `environment variable CLAUDE_CONFIG_DIR`; `mechanism_summary`: `environment variable CLAUDE_CONFIG_DIR`.
+  `environment variable CLAUDE_CONFIG_DIR`; message form (`Mechanism`'s `Display`): `environment variable CLAUDE_CONFIG_DIR`.
 - **Conflicts:** none. `--settings`, `--mcp-config` and `--strict-mcp-config` layer over the directory.
 - **Notes:** none.
 - **Evidence:** `claude-config-dir-v1`, 2026-09-15, 2.1.270, https://code.claude.com/docs/en/authentication.
@@ -245,7 +247,7 @@ contract suite (§8.1) enforces that every variable a plan sets is declared, and
 
 - **Mechanism:** `CODEX_HOME=<root>/profiles/<p>/codex` via `env_dir_plan`. Codex treats a missing
   `CODEX_HOME` as fatal, so the directory is always ensured before launch. Report `mechanism` and
-  `mechanism_summary`: `environment variable CODEX_HOME`.
+  message form (`Mechanism`'s `Display`): `environment variable CODEX_HOME`.
 - **Conflicts:** none. A user's `-p/--profile <name>` layers `<name>.config.toml` inside the selected home.
 - **Notes:** when the home directory did not exist, or was empty, at plan time (an unreadable home gets no note): `new profile starts logged out; run codex
   login with this profile`.
@@ -262,7 +264,7 @@ contract suite (§8.1) enforces that every variable a plan sets is declared, and
 ### 5.3 Aider (`aider`)
 
 - **Mechanism:** `--config <root>/profiles/<p>/aider/.aider.conf.yml` prepended via `config_file_arg_plan`.
-  Report `mechanism`: `argument --config <that path>`; `mechanism_summary`: `argument --config <file>`.
+  Report `mechanism`: `argument --config <that path>`; message form (`Mechanism`'s `Display`): `argument --config <file>`.
 - **Initialization:** the directory, then `.aider.conf.yml` containing `{}\n` (D5); an existing file is never
   modified.
 - **Conflicts:** `ConflictOption { long: &["--config", "--confi", "--conf", "--con"], short: Some('c') }`.
@@ -280,7 +282,7 @@ contract suite (§8.1) enforces that every variable a plan sets is declared, and
 
 - **Mechanism:** `FAKE_AGENT_HOME=<root>/profiles/<p>/fake` via `env_dir_plan`, executable `fake-agent`
   (unchanged from SP1, so SP1's exact-env and report-line-count tests stay valid). Report `mechanism` and
-  `mechanism_summary`: `environment variable FAKE_AGENT_HOME`.
+  message form (`Mechanism`'s `Display`): `environment variable FAKE_AGENT_HOME`.
 - **Conflicts:** `ConflictOption { long: &["--fake-profile"], short: None }`, so the conflict path has an
   end-to-end test without a real agent.
 - **Capabilities:** all `Unknown`, basis `test fixture`. **Evidence:** `fake-home-v1`, 2026-09-15, upstream
@@ -297,9 +299,9 @@ value-less short flags as its evidence shows them (Aider: `h`, `v`, from the 0.8
 is refused like `-c f`. The error still prints only `-c`.
 
 - The scan stops at the first `--` among the opaque arguments; later arguments are positional for the agent.
-- The first match fails with `Error::ArgumentConflict { agent: String, option: String, mechanism: &'static str }`
+- The first match fails with `Error::ArgumentConflict { agent: String, option: String, mechanism: String }`
   (`option` is the matched spelling from `ConflictOption::matched_spelling`, `mechanism` from
-  `metadata().mechanism_summary`), exit 2:
+  `metadata().mechanism.to_string()`), exit 2:
   `` `--conf` conflicts with how agent-profile selects the aider profile (argument --config <file>); remove it
   from the agent arguments ``.
 - `option` is **the spelling that matched, never the argument**: `--conf=s3cret` prints `--conf` and `-cs3cret`

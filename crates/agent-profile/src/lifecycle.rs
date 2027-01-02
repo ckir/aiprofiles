@@ -80,9 +80,25 @@ pub fn blocking_references(config: &Config, agent: &AgentId, profile: &ProfileNa
         .default_profile()
         .is_some_and(|name| name.as_str().eq_ignore_ascii_case(profile.as_str()))
     {
-        references.push("default_profile".to_owned());
+        references.push(DEFAULT_PROFILE.to_owned());
     }
     references
+}
+
+/// The label `blocking_references` uses for the global default. A mapping label is a stored repository
+/// key, which is absolute, so it can never equal this.
+const DEFAULT_PROFILE: &str = "default_profile";
+
+/// `blocking_references` split into the mapping labels, which `unlink` removes, and whether the global
+/// default is among them, which only an edit of config.toml changes.
+pub fn split_default(references: &[String]) -> (Vec<&str>, bool) {
+    let mappings: Vec<&str> = references
+        .iter()
+        .map(String::as_str)
+        .filter(|reference| *reference != DEFAULT_PROFILE)
+        .collect();
+    let default = mappings.len() != references.len();
+    (mappings, default)
 }
 
 /// The profile directory `delete` would remove: `<root>/profiles/<P>/<agent>`, shown to the user

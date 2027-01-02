@@ -148,21 +148,26 @@ fn no_profile_message(agent: &str, config_file: &Path, in_repository: bool) -> S
     )
 }
 
-/// The suffix when the block includes the global default: config.toml is hand-edited, so no command
-/// rewrites it (SP3 design D3). The dash is ASCII, never an em dash (the repo has hit non-ASCII
-/// corruption in user-visible text before).
-fn profile_referenced_suffix() -> &'static str {
-    " - default_profile is set in config.toml; edit it to change the default"
-}
-
+/// V3 §16.1's refusal, extended to name each blocking reference (SP5a design §3). `default_profile` is
+/// kept out of the mapping list and out of "unlink": config.toml is hand-edited, so no command rewrites
+/// the default (SP3 design D3), and the message says to edit it instead. The dash is ASCII, never an em
+/// dash (the repo has hit non-ASCII corruption in user-visible text before).
 fn profile_referenced_message(agent: &str, profile: &str, references: &[String]) -> String {
+    let (mappings, default) = crate::lifecycle::split_default(references);
+    let head = format!("cannot delete profile '{profile}' for {agent}: it is referenced by");
+    if mappings.is_empty() && default {
+        return format!(
+            "{head} default_profile in config.toml; edit it to change the default, then retry deletion"
+        );
+    }
     let mut message = format!(
-        "cannot delete profile '{profile}' for {agent}: it is referenced by one or more repository \
-         mappings ({}); unlink the profile first, then retry deletion",
-        references.join(", ")
+        "{head} one or more repository mappings ({}); unlink the profile first, then retry deletion",
+        mappings.join(", ")
     );
-    if references.iter().any(|reference| reference == "default_profile") {
-        message.push_str(profile_referenced_suffix());
+    if default {
+        message.push_str(
+            " - default_profile in config.toml also names it; edit it to change the default",
+        );
     }
     message
 }

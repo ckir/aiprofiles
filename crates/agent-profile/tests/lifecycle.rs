@@ -166,7 +166,59 @@ fn delete_of_a_missing_profile_exits_zero_and_notes_a_dangling_reference() {
     root.write_config("default_profile = \"work\"\n");
     let out = root.agent_profile(["fake", "delete", "work", "--yes"]).output().unwrap();
     assert_eq!(out.status.code(), Some(0));
-    assert!(stderr(&out).contains("still referenced by default_profile"), "{}", stderr(&out));
+    // `unlink` cannot change `default_profile`, so the note says to edit it, not to unlink it.
+    assert_eq!(
+        stderr(&out),
+        "agent-profile: note: default_profile in config.toml still names it; edit it to change the default\n"
+    );
+}
+
+#[test]
+fn delete_names_default_profile_apart_from_the_mappings_it_tells_the_user_to_unlink() {
+    let root = Root::empty();
+    let (_dir, base) = scratch();
+    let repo = base.join("acme");
+    git_dir(&repo);
+    let maps = format!("{} (agents.fake)", repo.display());
+    let refused = "cannot delete profile 'work' for fake: it is referenced by";
+    let unlink = format!(
+        "one or more repository mappings ({maps}); unlink the profile first, then retry deletion"
+    );
+    let edit = "edit it to change the default";
+    for (config, message) in [
+        // V3 §16.1's text, unchanged, when only mappings block.
+        (mapping(&repo, "agents = { fake = \"work\" }"), format!("{refused} {unlink}")),
+        (
+            "default_profile = \"work\"\n".to_owned(),
+            format!("{refused} default_profile in config.toml; {edit}, then retry deletion"),
+        ),
+        (
+            format!(
+                "default_profile = \"work\"\n{}",
+                mapping(&repo, "agents = { fake = \"work\" }")
+            ),
+            format!("{refused} {unlink} - default_profile in config.toml also names it; {edit}"),
+        ),
+    ] {
+        created(&root, "fake", "work");
+        root.write_config(&config);
+        let out = root.agent_profile(["fake", "delete", "work", "--yes"]).output().unwrap();
+        assert_eq!(out.status.code(), Some(4), "{config}");
+        assert_eq!(stderr(&out), format!("agent-profile: error: {message}\n"), "{config}");
+        assert!(root.profile_dir("work").is_dir(), "{config}");
+    }
+
+    // A missing profile still named by both: one note for the mappings, one for the default.
+    std::fs::remove_dir_all(root.path().join("profiles")).unwrap();
+    let out = root.agent_profile(["fake", "delete", "work", "--yes"]).output().unwrap();
+    assert_eq!(out.status.code(), Some(0));
+    assert_eq!(
+        stderr(&out),
+        format!(
+            "agent-profile: note: still referenced by {maps}; unlink it before deleting\n\
+             agent-profile: note: default_profile in config.toml still names it; {edit}\n"
+        )
+    );
 }
 
 #[test]
