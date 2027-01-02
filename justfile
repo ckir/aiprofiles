@@ -37,9 +37,9 @@ typos:
 msrv:
     cargo +1.98 check --workspace --all-targets --locked
 
-# Every source file carries header.txt (target/ and .clavity/ are generated or scratch output)
+# Every source file carries header.txt (skips build output and git-ignored tool state: addlicense ignores .gitignore)
 license-check:
-    addlicense -check -f header.txt -ignore 'target/**' -ignore '.clavity/**' -ignore '.superpowers/**' .
+    addlicense -check -f header.txt -ignore 'target/**' -ignore '.clavity/**' -ignore '.superpowers/**' -ignore '.remember/**' .
 
 # Dependency advisories, licences, bans and sources
 deny:
